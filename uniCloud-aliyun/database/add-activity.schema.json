@@ -1,0 +1,37 @@
+// 文档教程: https://uniapp.dcloud.net.cn/uniCloud/schema
+// 文档教程: https://uniapp.dcloud.net.cn/uniCloud/schema
+{
+	"bsonType": "object",
+	"required": [],
+	"permission": {
+		"read": false,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"properties": {
+		"_id": {
+			"description": "ID，系统自动生成"
+		}
+	},
+	"titleimg":{
+		"bsonType": "string",
+		"title": "封面图地址"
+	},
+	"username":{
+		"bsonType": "string",
+		"title": "用户"
+	},
+	"lookper":{ 
+		"bsonType": "string",
+		"title": "招募多少人"
+		
+	},
+	"comment_date": {
+		"bsonType": "timestamp",
+		"description": "评论发表时间",
+		"forceDefaultValue": {
+			"$env": "now"
+		}
+	}
+}

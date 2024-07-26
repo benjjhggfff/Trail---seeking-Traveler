@@ -1,0 +1,66 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 4477678 */
+  src: url('//at.alicdn.com/t/c/font_4477678_qa89pt3wf8n.woff2?t=1711086192709') format('woff2'),
+       url('//at.alicdn.com/t/c/font_4477678_qa89pt3wf8n.woff?t=1711086192709') format('woff'),
+       url('//at.alicdn.com/t/c/font_4477678_qa89pt3wf8n.ttf?t=1711086192709') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-shanchu:before {
+  content: "\e62b";
+}
+
+.icon-zhuye:before {
+  content: "\e62a";
+}
+
+.icon-quanqiu:before {
+  content: "\e62c";
+}
+
+.icon-dingwei:before {
+  content: "\e62d";
+}
+
+.icon-faxian:before {
+  content: "\e62e";
+}
+
+.icon-sousuo:before {
+  content: "\e62f";
+}
+
+.icon-wode:before {
+  content: "\e630";
+}
+
+.icon-shoucang:before {
+  content: "\e631";
+}
+
+.icon-xiangji:before {
+  content: "\e632";
+}
+
+.icon-bi:before {
+  content: "\e633";
+}
+
+.icon-liuyan:before {
+  content: "\e634";
+}
+
+.icon-zan:before {
+  content: "\e635";
+}
+
+.icon-shezhi:before {
+  content: "\e636";
+}

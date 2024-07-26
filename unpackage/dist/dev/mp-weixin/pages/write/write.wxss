@@ -1,0 +1,1118 @@
+@charset "UTF-8";
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+.lookfor input {
+  position: absolute;
+  top: 8rpx;
+  left: 30rpx;
+  width: 360rpx;
+}
+.img image {
+  position: relative;
+  left: -150rpx;
+  margin-top: -5rpx;
+  width: 60rpx;
+  height: 60rpx;
+}
+.lookfor {
+  position: absolute;
+  top: 1080rpx;
+  background-color: #fff;
+  border-radius: 50rpx;
+  border: darkgrey solid 1rpx;
+  margin-left: 30rpx;
+  height: 60rpx;
+  width: 550rpx;
+  margin-bottom: 140rpx;
+}
+.lookfor text {
+  margin-left: -90rpx;
+  position: absolute;
+  top: 8rpx;
+}
+.temperature {
+  margin-left: 600rpx;
+  position: absolute;
+  width: 70rpx;
+  top: -8rpx;
+}
+.Mapfullup {
+  position: absolute;
+  border: #bcbcbc solid 1rpx;
+  width: 170rpx;
+  top: 35rpx;
+  left: 340rpx;
+}
+.row-item image {
+  margin-top: 90rpx;
+  display: flex;
+  margin-left: 33rpx;
+  width: 70rpx;
+  height: 70rpx;
+  flex-direction: column;
+}
+.img image {
+  margin-left: 640rpx;
+  margin-top: 6rpx;
+  width: 50rpx;
+  height: 50rpx;
+}
+.row-item {
+  flex: 1 1  25%;
+  text-align: center;
+  height: 150rpx;
+  line-height: 80rpx;
+}
+.row-parent {
+  margin-left: 30rpx;
+  position: absolute;
+  top: 765rpx;
+  width: 700rpx;
+  height: 150rpx;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-content: center;
+  height: 1000rpx;
+}
+.back-button {
+  z-index: 9;
+  position: fixed;
+  top: 95rpx;
+  left: 30rpx;
+  height: 50rpx;
+  width: 50rpx;
+  border-radius: 50%;
+  background-color: #FFA500;
+  /* box-shadow: 0 9.375rpx 28.125rpx 9.375rpx rgba(106, 66, 0, 0.2); */
+}
+.order-map {
+  width: 100%;
+  height: 100%;
+}
+.order-box {
+  position: fixed;
+  bottom: 0rpx;
+  left: 0rpx;
+  width: 100%;
+  text-align: left;
+  background-color: #FFFFFF;
+  border-top-right-radius: 10rpx;
+  border-top-left-radius: 10rpx;
+  box-sizing: border-box;
+  padding: 18rpx;
+  padding-bottom: 80rpx;
+  box-shadow: 0 9.375rpx 28.125rpx 9.375rpx rgba(106, 66, 0, 0.2);
+  /*box-shadow: 0 9.375rpx 28.125rpx 9.375rpx rgba(106, 66, 0, 0.2);*/
+}
+.order-box .send-btn {
+  margin-top: 30rpx;
+  width: 100%;
+  color: white;
+  background-color: #ffa602;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  box-sizing: border-box;
+  border-radius: 12rpx;
+  text-align: center;
+}
+.order-box .search-start {
+  font-size: 30rpx;
+  padding-left: 15rpx;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+}
+.order-box .search-start .start-name {
+  width: 550rpx;
+  padding-left: 10rpx;
+  overflow: hidden;
+  /*文本不会换行*/
+  white-space: nowrap;
+  /*当文本溢出包含元素时，以省略号表示超出的文本*/
+  text-overflow: ellipsis;
+}
+.order-box .search-start .custom-style {
+  margin-right: 10rpx;
+  border-radius: 6rpx;
+  border: 1rpx solid #ebedf0;
+  font-size: 24rpx;
+  padding: 8rpx 24rpx;
+}
+.order-box .search-start .custom-style:last-child {
+  margin-right: 0;
+}
+.order-box .search-start .custom-style.active {
+  color: #FFFFFF;
+  background-color: #ffa602;
+  border-color: #ffa602;
+}
+.order-box .search-box {
+  background-color: #f3f3f3;
+  border-radius: 36rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 25rpx;
+}
+.order-box .search-box .search-placeholder {
+  font-size: 28rpx;
+  color: #bbb9b9;
+  padding-left: 15rpx;
+}
+.addH {
+  height: 420rpx;
+  /*+100*/
+}
+.row {
+  display: flex;
+  flex-direction: row;
+}
+.bot {
+  margin-bottom: 10rpx;
+}
+.license {
+  position: relative;
+  left: 30rpx;
+  height: 110rpx;
+  font-weight: bold;
+  font-size: 38rpx;
+  line-height: 130rpx;
+  letter-spacing: 1.125rpx;
+  /* border: 0.01rem solid #555555; */
+}
+.time-icon {
+  height: 16rpx;
+  width: 16rpx;
+  position: relative;
+  left: 190rpx;
+  top: 59rpx;
+}
+.time-text {
+  height: 110rpx;
+  line-height: 130rpx;
+  position: relative;
+  left: 200rpx;
+  font-size: 30rpx;
+  color: #666666;
+  /* border: 0.01rem solid #555555; */
+}
+.route-icon {
+  height: 12rpx;
+  width: 12rpx;
+  position: relative;
+  left: 42rpx;
+  top: 30rpx;
+}
+.route-text {
+  height: 65rpx;
+  width: 478rpx;
+  line-height: 65rpx;
+  position: relative;
+  left: 50rpx;
+  font-size: 30rpx;
+  color: #666666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* border: 0.01rem solid #555555; */
+}
+.amt-box {
+  width: calc(100% - 558rpx);
+  margin-left: 40rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  /* border: 1rpx solid #555555; */
+}
+.amt-icon {
+  margin-top: 5rpx;
+  line-height: 65rpx;
+  height: 20rpx;
+  width: 20rpx;
+}
+.amt {
+  margin-left: 10rpx;
+  line-height: 65rpx;
+  /*line-height: 80rpx;*/
+  font-size: 30rpx;
+  color: #666666;
+}
+.todo {
+  position: relative;
+  height: 165rpx;
+  width: 640rpx;
+  margin-left: 30rpx;
+  border-top: 0.375rpx solid #E9EAEC;
+}
+.todo-item {
+  height: 100%;
+  width: 50%;
+  text-align: center;
+  align-content: center;
+  /* border: 0.01rem solid #555555; */
+}
+.todo-item > image {
+  height: 60rpx;
+  width: 60rpx;
+  margin-top: 30rpx;
+}
+.todo-item > view {
+  color: #3F3F3F;
+  font-size: 30rpx;
+  letter-spacing: 0.375rpx;
+  /* border: 0.01rem solid #555555; */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* *************************************** */
+.customCallout {
+	box-sizing: border-box;
+	background-color: #fff;
+	border: 1px solid #ccc;
+	border-radius: 30px;
+	padding: 5px 10px;
+}
+.customCalloutContent {
+	font-size: 20rpx;
+	word-wrap: break-word;
+}
+

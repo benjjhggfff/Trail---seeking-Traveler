@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "点亮城市",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "uni-notice-bar": "/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar",
+    "uni-rate": "/uni_modules/uni-rate/components/uni-rate/uni-rate"
+  }
+}

@@ -1,0 +1,1 @@
+<view><movable-area class="movable-area"><movable-view class="movable-view" x="{{x}}" y="{{y}}" direction="all"><image src="/static/images/赞.png"></image></movable-view></movable-area></view>

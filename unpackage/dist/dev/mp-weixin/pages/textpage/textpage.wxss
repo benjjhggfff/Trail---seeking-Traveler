@@ -1,0 +1,34 @@
+
+.page.data-v-0008ba06 {
+  position: relative;
+  height: 100vh; /* 确保页面占满视口高度 */
+  overflow: hidden; /* 防止抽屉内容滚动时页面整体滚动 */
+}
+.drawer.data-v-0008ba06 {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: unset;
+  height: 60vh; /* 抽屉高度设置为视口高度的60% */
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: -webkit-transform 0.3s;
+  transition: transform 0.3s;
+  transition: transform 0.3s, -webkit-transform 0.3s;
+  -webkit-transform: translateY(100%);
+          transform: translateY(100%);
+}
+.drawer.show.data-v-0008ba06 {
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
+.drawer-content.data-v-0008ba06 {
+  height: calc(100% - 20px); /* 减去边框或内边距的高度 */
+  overflow-y: auto; /* 允许垂直滚动 */
+  background-color: #FFFFFF;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  padding: 10px; /* 内边距 */
+  box-sizing: border-box; /* 边框计算在宽度和高度内 */
+}
+

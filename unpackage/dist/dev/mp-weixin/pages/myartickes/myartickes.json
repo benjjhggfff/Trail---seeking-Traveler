@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的游记",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "pubu": "/components/TPlus-waterfall/TPlus-waterfall"
+  }
+}

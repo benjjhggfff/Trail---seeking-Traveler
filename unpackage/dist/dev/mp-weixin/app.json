@@ -1,0 +1,101 @@
+{
+  "pages": [
+    "pages/first/first",
+    "pages/write/write",
+    "pages/my/my",
+    "pages/wheretogo/wheretogo",
+    "pages/lookfor/lookfor",
+    "pages/lookforresult/lookforresult",
+    "pages/guanzhu/guanzhu",
+    "pages/youjidetail/youjidetail",
+    "pages/videofull/videofull",
+    "pages/userdetail/userdetail",
+    "pages/moreWeather/moreWeather",
+    "pages/chat/chat",
+    "pages/modifyinfo/modifyinfo",
+    "pages/fujinclass/fujinclass",
+    "pages/userlist/userlist",
+    "pages/deliverytext/deliverytext",
+    "pages/shezhi/shezhi",
+    "pages/mylove11/mylove11",
+    "pages/likeandcomment/likeandcomment",
+    "myartcles/myartcles",
+    "pages/myartickes/myartickes",
+    "pages/photo/photo",
+    "pages/history/history",
+    "pages/AIchat/AIchat",
+    "pages/lightcity/lightcity",
+    "pages/gotomytrip/gotomytrip",
+    "pages/login/login",
+    "pages/activity/activity",
+    "pages/articledetail/articledetail",
+    "pages/addactivity/addactivity",
+    "pages/myActivity/myActivity",
+    "pages/joinactivity/joinactivity",
+    "pages/myshoping/myshoping",
+    "pages/tokephoto/tokephoto",
+    "pages/tokevideo/tokevideo",
+    "pages/textpage/textpage",
+    "pages/out/out",
+    "pages/deliverGuide/deliverGuide",
+    "pages/firstDetail/firstDetail",
+    "pages/makeSign/makeSign",
+    "pages/viewdetail/viewdetail",
+    "pages/ShareVlog/ShareVlog",
+    "pages/videofull2/videofull2",
+    "pages/newAlbum/newAlbum",
+    "pages/photoDetail/photoDetail"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "selectedColor": "#2a7dac",
+    "list": [
+      {
+        "pagePath": "pages/first/first",
+        "text": "首页",
+        "iconPath": "/static/images/主页.png",
+        "selectedIconPath": "/static/images/主页.png"
+      },
+      {
+        "pagePath": "pages/wheretogo/wheretogo",
+        "text": "Vlog",
+        "iconPath": "/static/images/目的地.png",
+        "selectedIconPath": "/static/images/目的地.png"
+      },
+      {
+        "pagePath": "pages/write/write",
+        "text": "周边",
+        "iconPath": "/static/images/写游记.png",
+        "selectedIconPath": "/static/images/写游记.png"
+      },
+      {
+        "pagePath": "pages/guanzhu/guanzhu",
+        "text": "动态",
+        "iconPath": "/static/images/收藏.png",
+        "selectedIconPath": "/static/images/收藏.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "/static/images/我的.png",
+        "selectedIconPath": "/static/images/我的.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "测试"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "usingComponents": {}
+}

@@ -1,0 +1,33 @@
+
+.con {
+	height: 490rpx;
+	background: #EDEDED;
+	position: relative;
+}
+.list-box {
+	display: flex;
+	flex-wrap: wrap;
+}
+.list {
+	height: 75rpx;
+	width: 10%;
+	text-align: center;
+	line-height: 75rpx;
+	font-size: 50rpx;
+}
+.del {
+	width: 120rpx;
+	height: 75rpx;
+	background: #fff;
+	position: absolute;
+	right: 10rpx;
+	bottom: 40rpx;
+	border-radius: 10rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.del-img {
+	width: 60rpx;
+}
+
