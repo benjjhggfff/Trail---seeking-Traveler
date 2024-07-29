@@ -1,41 +1,42 @@
 <template>
 	<view>
-
-		<view class="cu-chat" v-for="(item,index) in recore" :key="index">
-			<view class="cu-item self" v-if="item.openid===openidB">
-				<view class=" main">
-					<view class="content shadow" style="background-color: azure;">
-						<text>{{item.content}}</text>
+		<scroll-view scroll-y="true" @scroll="handleScroll" ref="scrollView">
+			<view class="cu-chat" v-for="(item,index) in recore" :key="index">
+				<view class="cu-item self" v-if="item.openid===openidB">
+					<view class=" main">
+						<view class="content shadow" style="background-color: azure;">
+							<text>{{item.content}}</text>
+						</view>
 					</view>
-				</view>
-				<view class="cu-avatar radius" :style="[{ backgroundImage:'url(' + avatarUrlB + ')' }]">
-				</view>
-				<view class="date">{{item.time}}</view>
-			</view>
-			<view class="cu-item" v-if="item.openid!=openidB">
-				<view class="" style="">
-					<image :src="avatarUrl" mode="" class="cu-avatar radius">
-					</image>
-				</view>
-				<view class="main">
-					<view class="content shadow">
-
-						<text v-if="item.content.data">{{item.content.data}}</text>
-						<text v-if="!item.content.data">{{item.content}}</text>
-
+					<view class="cu-avatar radius" :style="[{ backgroundImage:'url(' + avatarUrlB + ')' }]">
 					</view>
+					<view class="date">{{item.time}}</view>
 				</view>
-				<view class="date "> </view>
+				<view class="cu-item" v-if="item.openid!=openidB">
+					<view class="" style="">
+						<image :src="avatarUrl" mode="" class="cu-avatar radius">
+						</image>
+					</view>
+					<view class="main">
+						<view class="content shadow">
+
+							<text v-if="item.content.data">{{item.content.data}}</text>
+							<text v-if="!item.content.data">{{item.content}}</text>
+
+						</view>
+						<view class="date">{{item.time}}</view>
+					</view>
+					<view class="date "> </view>
+				</view>
+
 			</view>
-
-		</view>
-
+		</scroll-view>
 		<!-- <view class="cu-bar foot input" :style="[{bottom:InputBottom+'px'}]"> -->
 
 
 		<view :class="!Showemoj?'fixed-input':'fixed-input2'">
 
-			<input v-model="message" placeholder="" @input="InputFocus"
+			<input v-model="message" @input="InputFocus"
 				style="margin-left: 20rpx;margin-top: 10rpx;border: 1rpx gray solid; border-radius: 20rpx;width: 70%;height: 4vh;"></input>
 			<text class="cuIcon-emojifill text-grey" @click="showemoji"
 				style="font-size: 60rpx;margin-left: 8rpx;margin-top: 4rpx;"></text>
@@ -106,6 +107,7 @@
 			this.openidA = e.openid
 			this.avatarUrl = e.avatarUrl
 			this.getData();
+
 			uni.setNavigationBarTitle({
 				title: e.nickName
 			})
@@ -113,13 +115,21 @@
 
 			this.openidB = value
 			this.getinfodetail()
-			this.getallchat()
+
+			this.fetchNewMessages(); // 初始获取聊天记录
+			this.intervalId = setInterval(() => {
+				this.fetchNewMessages();
+			}, 9000); // 每5秒刷新一次聊天记录
+			this.scrollToBottom()
+
 		},
-		onBackPress() {
-			uni.navigateTo({
-				url: '/pages/myshoping/myshoping'
-			})
+		onUnload() {
+			clearInterval(this.intervalId);
 		},
+		onHide() {
+			clearInterval(this.intervalId);
+		},
+
 		methods: {
 			getallchat() {
 
@@ -131,6 +141,9 @@
 					}
 
 				})
+			},
+			fetchNewMessages() {
+				this.getallchat();
 			},
 
 			getinfodetail() {
@@ -223,6 +236,8 @@
 
 			},
 
+
+
 			getData() { //表情可以去这里复制https://geekerline.com/emoji/
 				this.data = [
 					"😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "😊", "😇", "🙂", "🙃", "😉", "😌", "😍", "🥰",
@@ -257,10 +272,22 @@
 					success: (res) => {
 						console.log(res);
 						this.recore = res.data.data[0].recore
+						this.message = ''
 					}
 				})
+			},
+			scrollToBottom() {
+				this.$nextTick(function() {
+					setTimeout(() => {
+						uni.pageScrollTo({
+							scrollTop: 99999,
+							duration: 0
+						})
+					}, 500) // 要加点延迟, 不然有可能不生效
+				});
 			}
 		},
+
 
 
 	}

@@ -95,8 +95,8 @@
 			<view class="" style="display: flex; margin-left: 80rpx; margin-top: 30rpx;text-align: justify;">
 				<view class="">
 					<navigator :url="`/pages/myshoping/myshoping?openid=${openid}`">
-						<image src="/static/images/报名参观.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
-						<view class="">
+						<image src="/static/images/评论.png" mode="" style="height: 80rpx; width: 80rpx;"></image>
+						<view class="" style="text-align: center;">
 							聊天
 						</view>
 					</navigator>
@@ -104,21 +104,15 @@
 
 
 				<view class="" style="margin-left: 106rpx;">
-					<navigator url="/pages/myshoping/myshoping">
-						<image src="/static/images/logo.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
-						<view class="" style="margin-left: -15rpx;">
-							审核/查询
+					<navigator url="">
+						<image src="/static/images/新朋友.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
+						<view class="" style="margin-left: -15rpx;margin-top: 10rpx;text-align: center;">
+							朋友
 						</view>
 					</navigator>
 				</view>
-				<view class="" style="margin-left: 95rpx;">
-					<navigator url="/pages/myshoping/myshoping">
-						<image src="../../static/images/点评.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
-						<view class="">
-							草稿
-						</view>
-					</navigator>
-				</view>
+
+
 			</view>
 
 		</view>
@@ -168,10 +162,10 @@
 					</navigator>
 				</view>
 				<view class="" style="margin-left: 105rpx;">
-					<navigator :url="`/pages/myActivity/myActivity?openid=${openid}`">
-						<image src="../../static/images/选手管理.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
+					<navigator url="">
+						<image src="/static/images/写文章.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
 						<view class="" style="text-align: center;">
-							活动
+							草稿
 						</view>
 					</navigator>
 				</view>

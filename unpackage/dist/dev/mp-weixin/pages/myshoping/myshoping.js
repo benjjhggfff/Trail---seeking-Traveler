@@ -187,6 +187,8 @@ var _vue = __webpack_require__(/*! vue */ 25);
 //
 //
 //
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -199,8 +201,18 @@ var _default = {
     };
   },
   onLoad: function onLoad(e) {
+    var _this = this;
     this.openid = e.openid;
-    this.getchatshow();
+    this.fetchNewMessages(); // 初始获取聊天记录
+    this.intervalId = setInterval(function () {
+      _this.fetchNewMessages();
+    }, 5000); // 每5秒刷新一次聊天记录
+  },
+  onUnload: function onUnload() {
+    clearInterval(this.intervalId);
+  },
+  onHide: function onHide() {
+    clearInterval(this.intervalId);
   },
   methods: {
     // ListTouch触摸开始
@@ -220,30 +232,42 @@ var _default = {
       }
       this.listTouchDirection = null;
     },
+    fetchNewMessages: function fetchNewMessages() {
+      this.getchatshow();
+    },
     // 获取我的聊天页面
     getchatshow: function getchatshow() {
-      var _this = this;
+      var _this2 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getchatShow?openid=' + this.openid,
         success: function success(res) {
           console.log(res);
-          _this.showlist = res.data.data.show;
-          _this.userlist = res.data.data.users;
+          _this2.showlist = res.data.data.show;
+          _this2.userlist = res.data.data.users;
         }
       });
     },
     tochat: function tochat(e) {
-      var _this2 = this;
+      var _this3 = this;
       var item = e.currentTarget.dataset.item;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/readThemsg?openidB=' + this.openid + '&&openidA=' + item.openid,
         success: function success(res) {
           console.log(res);
-          _this2.getchatshow();
+          _this3.getchatshow();
         }
       });
       uni.navigateTo({
         url: '/pages/chat/chat?openid=' + item.openid + '&&nickName=' + item.nickName + '&&avatarUrl=' + item.avatarUrl
+      });
+    },
+    delect: function delect(e) {
+      var item = e.currentTarget.dataset.item;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/delectShow?openidB=' + this.openid + '&&openidA=' + item.openid,
+        success: function success(res) {
+          console.log(res);
+        }
       });
     }
   }

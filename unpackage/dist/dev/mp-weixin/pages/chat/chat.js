@@ -187,6 +187,7 @@ var _default = {
     }
   },
   onLoad: function onLoad(e) {
+    var _this = this;
     this.openidA = e.openid;
     this.avatarUrl = e.avatarUrl;
     this.getData();
@@ -196,29 +197,37 @@ var _default = {
     var value = uni.getStorageSync('openid');
     this.openidB = value;
     this.getinfodetail();
-    this.getallchat();
+    this.fetchNewMessages(); // 初始获取聊天记录
+    this.intervalId = setInterval(function () {
+      _this.fetchNewMessages();
+    }, 9000); // 每5秒刷新一次聊天记录
+    this.scrollToBottom();
   },
-  onBackPress: function onBackPress() {
-    uni.navigateTo({
-      url: '/pages/myshoping/myshoping'
-    });
+  onUnload: function onUnload() {
+    clearInterval(this.intervalId);
+  },
+  onHide: function onHide() {
+    clearInterval(this.intervalId);
   },
   methods: {
     getallchat: function getallchat() {
-      var _this = this;
+      var _this2 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallchatWiithfriend?openidA=' + this.openidA + '&&openidB=' + this.openidB,
         success: function success(res) {
-          _this.recore = res.data.data[0].recore;
+          _this2.recore = res.data.data[0].recore;
         }
       });
     },
+    fetchNewMessages: function fetchNewMessages() {
+      this.getallchat();
+    },
     getinfodetail: function getinfodetail() {
-      var _this2 = this;
+      var _this3 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getSingleUser?openid=' + this.openidB,
         success: function success(res) {
-          _this2.avatarUrlB = res.data.data[0].avatarUrl;
+          _this3.avatarUrlB = res.data.data[0].avatarUrl;
         }
       });
     },
@@ -274,7 +283,7 @@ var _default = {
     },
     // 翻译
     translate: function translate(e) {
-      var _this3 = this;
+      var _this4 = this;
       console.log(e);
       this.tapindex = e.target.dataset.index;
       var content = e.target.dataset.content;
@@ -283,10 +292,10 @@ var _default = {
         url: "https://api.oioweb.cn/api/txt/QQFanyi?sourceText=".concat(encodeURIComponent(content)),
         success: function success(res) {
           console.log(res);
-          if (_this3.translateconyent === res.data.result.targetText) {
-            _this3.translateconyent = '';
+          if (_this4.translateconyent === res.data.result.targetText) {
+            _this4.translateconyent = '';
           } else {
-            _this3.translateconyent = res.data.result.targetText;
+            _this4.translateconyent = res.data.result.targetText;
           }
         }
       });
@@ -301,7 +310,7 @@ var _default = {
       return regExp.test(str);
     },
     chat: function chat() {
-      var _this4 = this;
+      var _this5 = this;
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       this.nowTime = timeStr.split(',')[0];
       uni.request({
@@ -315,8 +324,19 @@ var _default = {
         },
         success: function success(res) {
           console.log(res);
-          _this4.recore = res.data.data[0].recore;
+          _this5.recore = res.data.data[0].recore;
+          _this5.message = '';
         }
+      });
+    },
+    scrollToBottom: function scrollToBottom() {
+      this.$nextTick(function () {
+        setTimeout(function () {
+          uni.pageScrollTo({
+            scrollTop: 99999,
+            duration: 0
+          });
+        }, 500); // 要加点延迟, 不然有可能不生效
       });
     }
   }
