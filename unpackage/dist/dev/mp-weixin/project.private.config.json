@@ -9,6 +9,20 @@
       "list": [
         {
           "name": "",
+          "pathName": "pages/my/my",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/myshoping/myshoping",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
           "pathName": "pages/chat/chat",
           "query": "",
           "launchMode": "default",
@@ -51,13 +65,6 @@
         },
         {
           "name": "",
-          "pathName": "pages/tokevideo/tokevideo",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "",
           "pathName": "pages/deliverGuide/deliverGuide",
           "query": "",
           "launchMode": "default",
@@ -66,13 +73,6 @@
         {
           "name": "",
           "pathName": "pages/first/first",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "",
-          "pathName": "pages/my/my",
           "query": "",
           "launchMode": "default",
           "scene": null

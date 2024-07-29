@@ -94,7 +94,7 @@
 			</view>
 			<view class="" style="display: flex; margin-left: 80rpx; margin-top: 30rpx;text-align: justify;">
 				<view class="">
-					<navigator url="/pages/myshoping/myshoping">
+					<navigator :url="`/pages/myshoping/myshoping?openid=${openid}`">
 						<image src="/static/images/报名参观.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
 						<view class="">
 							聊天

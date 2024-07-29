@@ -115,6 +115,11 @@
 			this.getinfodetail()
 			this.getallchat()
 		},
+		onBackPress() {
+			uni.navigateTo({
+				url: '/pages/myshoping/myshoping'
+			})
+		},
 		methods: {
 			getallchat() {
 
@@ -237,6 +242,8 @@
 
 
 			chat() {
+				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+				this.nowTime = timeStr.split(',')[0];
 				uni.request({
 					method: 'POST',
 					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/chatFirend',

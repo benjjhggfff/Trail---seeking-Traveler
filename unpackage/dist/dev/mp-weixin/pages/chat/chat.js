@@ -198,6 +198,11 @@ var _default = {
     this.getinfodetail();
     this.getallchat();
   },
+  onBackPress: function onBackPress() {
+    uni.navigateTo({
+      url: '/pages/myshoping/myshoping'
+    });
+  },
   methods: {
     getallchat: function getallchat() {
       var _this = this;
@@ -297,6 +302,8 @@ var _default = {
     },
     chat: function chat() {
       var _this4 = this;
+      var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+      this.nowTime = timeStr.split(',')[0];
       uni.request({
         method: 'POST',
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/chatFirend',
