@@ -44,23 +44,24 @@
 					<view style=" margin-left: -40rpx;position: absolute;  left: 44px;width:740rpx; " v-if="value===0">
 						<view class=" grid col-4 grid-square" style="width: 700rpx; height: auto;;">
 							<view class="bg-img" v-for="(item,index) in imgList2" :key="index" @tap="ViewImage2"
-								:data-url="imgList2[index]" style="height: 230rpx; width: 226rpx; margin-left: -15rpx;">
+								:data-url="imgList2[index]"
+								style="height: 230rpx; width: 226rpx; margin-left: -15rpx;margin-top: 15rpx;">
 								<image :src="imgList2[index]" mode="aspectFill"></image>
 								<view class="cu-tag bg-red" @tap.stop="DelImg2" :data-index="index">
 									<text class='cuIcon-close'></text>
 								</view>
 							</view>
 
-							<view class="solids" @tap="ChooseImage2" v-if="imgList2.length<1"
-								style="margin-left: -10rpx;">
-								<text class='cuIcon-cameraadd'></text>
+							<view class="solids" @tap="ChooseImage2" style="margin-left: -10rpx;margin-top: 50rpx;"
+								v-if="!imgList2[0]">
+								<text class='cuIcon-cameraadd' style="margin-top: 10rpx;"></text>
 							</view>
 						</view>
 
 					</view>
 
 					<view class="">
-						<view class="" style="display: flex;margin-top: 240rpx;" v-if="value===0">
+						<view class="" style="display: flex;margin-top: 270rpx;" v-if="value===0">
 							<view class=""
 								style="background-color: lightsteelblue; width: 20rpx;height: 20rpx;border-radius: 100rpx;margin-top: 10rpx;">
 
@@ -204,6 +205,63 @@
 					}
 				});
 			},
+			uploadmsg() {
+
+				let promises = this.imgList.map((filePath, index) => {
+					return new Promise((resolve, reject) => {
+						// 
+						uniCloud.uploadFile({
+							filePath,
+							cloudPath: `${Date.now()}.jpg`,
+							success: (res) => {
+								// 更新this.imgList的引用
+								this.imgList[index] = res.fileID
+
+
+
+								console.log("Image uploaded:", res.fileID);
+								resolve(res); // 解决Promise
+							},
+							fail: (err) => {
+								console.error("Failed to upload image:", err);
+								reject(err); // 拒绝Promise
+							}
+						});
+					});
+				});
+
+				// 返回一个处理所有Promise的Promise
+				return Promise.all(promises);
+			},
+			uploadmsg2() {
+
+				let promises = this.imgList2.map((filePath, index) => {
+					return new Promise((resolve, reject) => {
+						// 
+						uniCloud.uploadFile({
+							filePath,
+							cloudPath: `${Date.now()}.jpg`,
+							success: (res) => {
+								// 更新this.imgList的引用
+								this.imgList2[index] = res.fileID
+
+
+
+								console.log("Image uploaded:", res.fileID);
+								resolve(res); // 解决Promise
+							},
+							fail: (err) => {
+								console.error("Failed to upload image:", err);
+								reject(err); // 拒绝Promise
+							}
+						});
+					});
+				});
+
+				// 返回一个处理所有Promise的Promise
+				return Promise.all(promises);
+			},
+
 			DelImg(e) {
 
 				this.imgList.splice(e.currentTarget.dataset.index, 1)
@@ -252,7 +310,10 @@
 			},
 
 
-			create() {
+
+			async create() {
+				await this.uploadmsg()
+				await this.uploadmsg2()
 				uni.request({
 					method: 'POST',
 					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/newlAbum',

@@ -2,11 +2,30 @@
 	<view>
 		<view class="" style="background-color: #fff; height: 100rpx;">
 			<!-- 搜索 -->
-			<view class="lookfor" @click="lookfor()">
+			<view class="lookfor">
 
 				<view class="img">
 					<image src="../../static/images/搜索.png" mode=""></image>
-					<input type="text" placeholder="搜索">
+					<input type="text" placeholder="搜索" @input="autoSearch" v-model="value">
+				</view>
+
+			</view>
+			<view class="guessyourloke">
+
+				<view class="title" v-for="(item,index) in allArea" :key="index" v-html="item.addressHtml"
+					style="margin-left: 50rpx;">
+					<navigator :url="'/pages/youjidetail/youjidetail?id='+item._id">
+						<view class="cu-item" :class="menuArrow?'arrow':''">
+
+							<text class="cuIcon-discoverfill text-orange"></text>
+							<text class="text-grey">{{item.address}}</text>
+
+						</view>
+
+					</navigator>
+					<navigator :url="'/pages/youjidetail/youjidetail?id='+item._id">
+						{{item.username}}
+					</navigator>
 				</view>
 
 			</view>
@@ -67,28 +86,56 @@
 		<view class="" style="font-size: 40rpx;font-weight: 600rpx; margin-left: 40rpx; margin-top: 20rpx;">
 			热门推荐
 		</view>
-		<view class=" video">
+		<view class=" video" v-if="TabCur===0">
 
 
 
 			<view class="video-item" v-for="(item,index) in videolist" :key="index"
-				style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;" @click="gotoful">
-				<navigator :url="'/pages/videofull/videofull?id='+item._id">
-					<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
-					<image :src="item.imgList[0]" mode=""
-						style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
-					</image>
+				style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
+				<view class="">
+					<navigator :url="'/pages/videofull/videofull?id='+item._id">
+						<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
+						<image :src="item.imgList[0]" mode=""
+							style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+						</image>
 
-					</video>
-					<view class="title" style="text-align: center;">
-						{{item.title}}
-					</view>
-				</navigator>
+
+						<view class="title"
+							style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
+							{{item.title}}
+						</view>
+					</navigator>
+				</view>
+
 			</view>
 
+		</view>
+		<view class=" video" v-if="TabCur!=0">
 
+
+
+			<view class="video-item" v-for="(item,index) in typevlog" :key="index"
+				style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
+				<view class="">
+					<navigator :url="'/pages/videofull/videofull?id='+item._id">
+						<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
+						<image :src="item.imgList[0]" mode=""
+							style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+						</image>
+
+
+						<view class="title"
+							style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
+							{{item.title}}
+						</view>
+					</navigator>
+				</view>
+
+			</view>
 
 		</view>
+
+
 	</view>
 </template>
 
@@ -99,6 +146,8 @@
 				cardCur: 0,
 
 				dotStyle: false,
+				value: '',
+				allArea: [],
 				towerStart: 0,
 				direction: '',
 				UserInfo: [],
@@ -118,7 +167,8 @@
 					square: false, // 是否正方形布局
 					clickable: true, // 是否可点击
 				},
-				scorllTop: 0 //当前滚动距离
+				scorllTop: 0, //当前滚动距离
+				typevlog: []
 
 			};
 		},
@@ -146,6 +196,14 @@
 				this.TabCur = e.currentTarget.dataset.id;
 				console.log(e.currentTarget.dataset.id);
 				this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getTypeVlog?type=' + e
+						.currentTarget.dataset.id,
+					success: (res) => {
+						console.log(res);
+						this.typevlog = res.data.data
+					}
+				})
 			},
 			cardSwiper(e) {
 				this.cardCur = e.detail.current
@@ -189,6 +247,7 @@
 			},
 			getvlog() {
 				let that = this;
+				let status = 1;
 				uni.request({
 					method: 'POST',
 					url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/vlog/get",
@@ -208,7 +267,43 @@
 
 				this.scorllTop = e.detail.scorllTop //获得滚动距离
 
-			}
+			},
+			//模糊搜索
+			autoSearch() {
+				if (this.value) {
+					this.hotcity = []
+				} else {
+					this.hotcity = this.Gethotcity
+				}
+
+				// 清空搜索结果数组
+				this.allArea = [];
+
+				// 关键词过滤
+				const searchKeyword = this.value.toLowerCase().trim();
+				if (searchKeyword !== '') {
+					// 使用数组的 filter 方法，将过滤后的结果重新赋值给 this.allArea
+					this.allArea = this.videolist.filter(item =>
+
+						item.title.toLowerCase().includes(searchKeyword)
+					);
+				}
+
+				this.$forceUpdate();
+				this.changeColor(this.allArea)
+			},
+			changeColor(result) {
+				if (this.value) {
+					let replaceReg = new RegExp(this.value, "ig");
+					result.forEach((item, index) => {
+						result[index].addressHtml = item.title.replace(replaceReg,
+							`<span style="color: #4d91cc">$&</span>`);
+						// 如果需要，也可以对用户名进行相同的处理
+						// result[index].usernameHtml = item.username.replace(replaceReg, `<span style="color: #FDAD4E">$&</span>`);
+					});
+				}
+				return result;
+			},
 		}
 	}
 </script>
@@ -255,7 +350,7 @@
 	}
 
 	.text-green {
-		color: #D86B3A;
+		color: lightsteelblue;
 		/* 绿色字体颜色 */
 		font-size: 34rpx;
 	}

@@ -236,11 +236,60 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
       cardCur: 0,
       dotStyle: false,
+      value: '',
+      allArea: [],
       towerStart: 0,
       direction: '',
       UserInfo: [],
@@ -265,7 +314,9 @@ var _default = {
         clickable: true // 是否可点击
       },
 
-      scorllTop: 0 //当前滚动距离
+      scorllTop: 0,
+      //当前滚动距离
+      typevlog: []
     };
   },
   onLoad: function onLoad() {
@@ -289,9 +340,17 @@ var _default = {
       this.UserInfo = value;
     },
     tabSelect: function tabSelect(e) {
+      var _this2 = this;
       this.TabCur = e.currentTarget.dataset.id;
       console.log(e.currentTarget.dataset.id);
       this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getTypeVlog?type=' + e.currentTarget.dataset.id,
+        success: function success(res) {
+          console.log(res);
+          _this2.typevlog = res.data.data;
+        }
+      });
     },
     cardSwiper: function cardSwiper(e) {
       this.cardCur = e.detail.current;
@@ -303,13 +362,13 @@ var _default = {
     },
     // 导航
     getscondnav: function getscondnav() {
-      var _this2 = this;
+      var _this3 = this;
       uni.request({
         method: 'POST',
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/scondnav/get",
         success: function success(res) {
           if (res && res.data && Array.isArray(res.data.data)) {
-            _this2.scondnav = res.data.data;
+            _this3.scondnav = res.data.data;
           } else {
             console.error('API 返回的数据格式不正确');
           }
@@ -317,13 +376,13 @@ var _default = {
       });
     },
     getswiper: function getswiper() {
-      var _this3 = this;
+      var _this4 = this;
       uni.request({
         method: 'POST',
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/swiper/get",
         success: function success(res) {
           if (res && res.data && Array.isArray(res.data.data)) {
-            _this3.swiper = res.data.data;
+            _this4.swiper = res.data.data;
           } else {
             console.error('API 返回的数据格式不正确');
           }
@@ -333,6 +392,7 @@ var _default = {
     },
     getvlog: function getvlog() {
       var that = this;
+      var status = 1;
       uni.request({
         method: 'POST',
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/vlog/get",
@@ -350,6 +410,40 @@ var _default = {
     },
     onListScroll: function onListScroll(e) {
       this.scorllTop = e.detail.scorllTop; //获得滚动距离
+    },
+    //模糊搜索
+    autoSearch: function autoSearch() {
+      if (this.value) {
+        this.hotcity = [];
+      } else {
+        this.hotcity = this.Gethotcity;
+      }
+
+      // 清空搜索结果数组
+      this.allArea = [];
+
+      // 关键词过滤
+      var searchKeyword = this.value.toLowerCase().trim();
+      if (searchKeyword !== '') {
+        // 使用数组的 filter 方法，将过滤后的结果重新赋值给 this.allArea
+        this.allArea = this.videolist.filter(function (item) {
+          return item.title.toLowerCase().includes(searchKeyword);
+        });
+      }
+      this.$forceUpdate();
+      this.changeColor(this.allArea);
+    },
+    changeColor: function changeColor(result) {
+      if (this.value) {
+        var replaceReg = new RegExp(this.value, "ig");
+        result.forEach(function (item, index) {
+          result[index].addressHtml = item.title.replace(replaceReg, "<span style=\"color: #4d91cc\">$&</span>");
+          // 如果需要，也可以对用户名进行相同的处理
+          // result[index].usernameHtml = item.username.replace(replaceReg, `<span style="color: #FDAD4E">$&</span>`);
+        });
+      }
+
+      return result;
     }
   }
 };

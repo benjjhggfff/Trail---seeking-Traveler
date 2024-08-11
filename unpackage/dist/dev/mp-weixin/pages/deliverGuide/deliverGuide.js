@@ -102,7 +102,7 @@ var components
 try {
   components = {
     spEditor: function () {
-      return Promise.all(/*! import() | uni_modules/sp-editor/components/sp-editor/sp-editor */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/sp-editor/components/sp-editor/sp-editor")]).then(__webpack_require__.bind(null, /*! @/uni_modules/sp-editor/components/sp-editor/sp-editor.vue */ 446))
+      return Promise.all(/*! import() | uni_modules/sp-editor/components/sp-editor/sp-editor */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/sp-editor/components/sp-editor/sp-editor")]).then(__webpack_require__.bind(null, /*! @/uni_modules/sp-editor/components/sp-editor/sp-editor.vue */ 450))
     },
   }
 } catch (e) {
@@ -170,12 +170,16 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {
+/* WEBPACK VAR INJECTION */(function(uni, uniCloud) {
 
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 28));
+var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 31));
+//
 //
 //
 //
@@ -287,16 +291,22 @@ var _default = {
       },
       openid: '',
       imgList: [],
-      mediaQueryOb: null // 响应式媒体查询
+      mediaQueryOb: null,
+      // 响应式媒体查询
+      id: ''
     };
   },
   mounted: function mounted() {
     this.testMediaQueryObserver();
   },
-  onLoad: function onLoad() {
+  onLoad: function onLoad(e) {
     uni.setNavigationBarTitle({
       title: '轮播模式'
     });
+    this.id = e._id;
+    if (this.id) {
+      this.showdetail();
+    }
     this.getStorageopenid();
   },
   destroyed: function destroyed() {
@@ -327,24 +337,62 @@ var _default = {
       this.content = e.detail.value;
     },
     //轮播式发表
-    deliverofimg: function deliverofimg() {
+    deliverofimg: function deliverofimg(status) {
       var _this = this;
-      uni.request({
-        method: 'POST',
-        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addmyarticle',
-        data: {
-          openid: this.openid,
-          avatar: this.imgList,
-          title: this.title,
-          content: this.content
-        },
-        success: function success(res) {
-          console.log(res.data.id);
-          _this.LoadModal(res.data.id);
-        }
-      });
+      return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
+        return _regenerator.default.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _context.next = 2;
+                return _this.uploadmsg();
+              case 2:
+                if (_this.id) {
+                  console.log('编辑');
+                  //编辑
+                  uni.request({
+                    method: 'POST',
+                    url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addmyarticle',
+                    data: {
+                      avatar: _this.imgList,
+                      _id: _this.id,
+                      title: _this.title,
+                      content: _this.content,
+                      status: status,
+                      type: 1
+                    },
+                    success: function success(res) {
+                      console.log(res);
+                      _this.LoadModal(res.data.id, status);
+                    }
+                  });
+                } else {
+                  uni.request({
+                    method: 'POST',
+                    url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addmyarticle',
+                    data: {
+                      openid: _this.openid,
+                      avatar: _this.imgList,
+                      title: _this.title,
+                      content: _this.content,
+                      status: status
+                    },
+                    success: function success(res) {
+                      console.log();
+                      console.log(res.data.id);
+                      _this.LoadModal(res.data.id, status);
+                    }
+                  });
+                }
+              case 3:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
     },
-    LoadModal: function LoadModal(e) {
+    LoadModal: function LoadModal(e, status) {
       var _this2 = this;
       var id = e;
       this.loadModal = true; // 显示加载模态框
@@ -352,9 +400,15 @@ var _default = {
         _this2.loadModal = false; // 关闭加载模态框
 
         if (!_this2.loadModal) {
-          uni.navigateTo({
-            url: '/pages/articledetail/articledetail?id=' + id
-          });
+          if (status == 1) {
+            uni.navigateTo({
+              url: '/pages/articledetail/articledetail?id=' + id
+            });
+          } else {
+            uni.switchTab({
+              url: '/pages/first/first'
+            });
+          }
         }
       }, 2000); // 设置延迟时间为2000毫秒（2秒）
     },
@@ -380,8 +434,46 @@ var _default = {
         }
       });
     },
+    uploadmsg: function uploadmsg() {
+      var _this4 = this;
+      var promises = this.imgList.map(function (filePath, index) {
+        return new Promise(function (resolve, reject) {
+          // 
+          uniCloud.uploadFile({
+            filePath: filePath,
+            cloudPath: "".concat(Date.now(), ".jpg"),
+            success: function success(res) {
+              // 更新this.imgList的引用
+              _this4.imgList[index] = res.fileID;
+              console.log("Image uploaded:", res.fileID);
+              resolve(res); // 解决Promise
+            },
+
+            fail: function fail(err) {
+              console.error("Failed to upload image:", err);
+              reject(err); // 拒绝Promise
+            }
+          });
+        });
+      });
+
+      // 返回一个处理所有Promise的Promise
+      return Promise.all(promises);
+    },
     DelImg: function DelImg(e) {
       this.imgList.splice(e.currentTarget.dataset.index, 1);
+    },
+    showdetail: function showdetail() {
+      var _this5 = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/edit1?type=1&&_id=' + this.id,
+        success: function success(res) {
+          console.log(res);
+          _this5.imgList = res.data[0].avatar;
+          _this5.content = res.data[0].content;
+          _this5.title = res.data[0].title;
+        }
+      });
     },
     ViewImage: function ViewImage(e) {
       uni.previewImage({
@@ -393,7 +485,7 @@ var _default = {
      * 媒体查询 - 响应式处理一些东西
      */
     testMediaQueryObserver: function testMediaQueryObserver() {
-      var _this4 = this;
+      var _this6 = this;
       this.mediaQueryOb = uni.createMediaQueryObserver(this);
       this.mediaQueryOb.observe({
         minWidth: 0,
@@ -403,9 +495,9 @@ var _default = {
         console.log('==== 开启媒体查询 :', matches);
         if (matches) {
           // 页面宽度在0-500px时
-          _this4.toolbarConfig.iconColumns = 12;
+          _this6.toolbarConfig.iconColumns = 12;
         } else {
-          _this4.toolbarConfig.iconColumns = 16;
+          _this6.toolbarConfig.iconColumns = 16;
         }
       });
     },
@@ -519,7 +611,7 @@ var _default = {
   }
 };
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 27)["default"]))
 
 /***/ }),
 

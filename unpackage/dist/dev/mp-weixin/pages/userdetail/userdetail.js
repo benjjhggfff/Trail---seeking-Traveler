@@ -285,6 +285,7 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
 var _default = {
   data: function data() {
     return {
@@ -304,8 +305,6 @@ var _default = {
       myfriend: '',
       Tab: [{
         classname: "作品"
-      }, {
-        classname: "草稿"
       }, {
         classname: "喜欢"
       }, {
@@ -335,8 +334,9 @@ var _default = {
     },
     getvlog: function getvlog() {
       var _this = this;
+      var status = 1;
       uni.request({
-        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getUserAllVlog?openid=' + this.openid,
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getUserAllVlog?openid=' + this.openid + '&&status=' + status,
         success: function success(res) {
           console.log(res.data.data);
           _this.vlogList = res.data.data;

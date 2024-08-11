@@ -242,6 +242,8 @@ exports.default = void 0;
 //
 //
 //
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -260,7 +262,8 @@ var _default = {
       allpeople: '',
       authorname: '',
       Myphone: '',
-      allActivity: []
+      allActivity: [],
+      id: ''
     };
   },
   onLoad: function onLoad(e) {
@@ -274,6 +277,10 @@ var _default = {
       });
     }
     this.getStorageopenid();
+    this.id = e._id;
+    if (this.id) {
+      this.showdetail();
+    }
   },
   methods: {
     getStorageopenid: function getStorageopenid() {
@@ -337,6 +344,25 @@ var _default = {
     },
     mynameinput: function mynameinput(e) {
       this.authorname = e.detail.value;
+    },
+    // 查
+    showdetail: function showdetail() {
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/edit1?type=4&&_id=' + this.id,
+        success: function success(res) {
+          console.log(res);
+          // this.tripcity=res.data.
+          // this.roadlist,
+          // this.imgList,
+          // this.delinetime,
+          // this.starttime,
+          // this.endtime,
+          // this.peoplemoney,
+          // this.allpeople,
+          // this.authorname,
+          // this.Myphone,
+        }
+      });
     },
     deliverAcitivity: function deliverAcitivity() {
       var _this2 = this;

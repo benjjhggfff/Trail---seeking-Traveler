@@ -55,7 +55,7 @@
   font-size: 30rpx;
 }
 .text-green {
-  color: #D86B3A;
+  color: lightsteelblue;
   /* 绿色字体颜色 */
   font-size: 34rpx;
 }

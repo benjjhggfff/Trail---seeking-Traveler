@@ -14,7 +14,7 @@
 		},
 		data() {
 			return {
-				Artcles: [],
+
 				UserInfo: [],
 				openid: '',
 				list: [],
@@ -34,9 +34,10 @@
 		},
 		methods: {
 			getArtcles() {
+				let status = 1;
 				uni.request({
 					url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyallarticle?openid=" +
-						this.openid,
+						this.openid + '&&status=' + status,
 					success: (res) => {
 						console.log(res);
 						this.requiredData = res.data.data

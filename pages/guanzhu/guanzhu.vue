@@ -30,7 +30,7 @@
 				<view class="cu-list menu-avatar" v-if="item.openid===openid">
 					<view class="" v-for="(item2,index1) in alluserinfo" :key="index1">
 						<!-- 我的信息 -->
-						<view class="" v-if="item2.openid===openid">
+						<view class="" v-if="item2.openid===openid&&item.status===1">
 							<view style="display: flex;">
 								<image :src="item2.avatarUrl" mode="" class="cu-avatar round "
 									style="margin-top: 70rpx;width: 110rpx;height: 110rpx; margin-left: 23rpx;"></image>
@@ -110,7 +110,7 @@
 				<view class="cu-list menu-avatar" v-if="item.openid===openid">
 					<view class="" v-for="(item2,index1) in alluserinfo" :key="index1">
 						<!-- 我的信息 -->
-						<view class="" v-if="item2.openid===openid">
+						<view class="" v-if="item2.openid===openid&&item.status===1">
 							<view style="display: flex;">
 								<image :src="item2.avatarUrl" mode="" class="cu-avatar round "
 									style="margin-top: 70rpx;width: 110rpx;height: 110rpx; margin-left: 23rpx;"></image>
@@ -195,7 +195,7 @@
 			<view class="title" style="margin-left: 30rpx; ">
 				新用户
 			</view>
-			<view class="padding" v-if="TabCur==2">
+			<view class="padding" v-if="TabCur==2" style="margin-top: -120rpx;">
 				<view class="avatar-container" v-for="(item,index) in newuser" :key="index">
 					<navigator
 						:url="`/pages/userdetail/userdetail?openid=${item.openid}&&nickName=${item.nickName}&&avatarUrl=${item.avatarUrl}`">
@@ -212,10 +212,14 @@
 				<view class="cu-list menu-avatar">
 					<view class="" v-for="(item2,index1) in alluserinfo" :key="index1">
 						<!-- 我的信息 -->
-						<view class="" v-if="item2.openid===item.openid">
+						<view class="" v-if="item2.openid===item.openid&&item.status===1">
 							<view style="display: flex;">
-								<image :src="item2.avatarUrl" mode="" class="cu-avatar round "
-									style="margin-top: 70rpx;width: 110rpx;height: 110rpx; margin-left: 23rpx;"></image>
+								<navigator
+									:url="`/pages/userdetail/userdetail?openid=${item.openid}&&nickName=${item.nickName}&&avatarUrl=${item.avatarUrl}`">
+									<image :src="item2.avatarUrl" mode="" class="cu-avatar round "
+										style="margin-top: 70rpx;width: 110rpx;height: 110rpx; margin-left: 23rpx;">
+									</image>
+								</navigator>
 								<view class="content flex-sub" style="margin-top: 100rpx;margin-left: 30rpx;">
 									<view>{{item2.nickName}}</view>
 									<view class="" style="color: gainsboro;">
@@ -287,6 +291,12 @@
 		</view>
 
 
+
+
+		<uni-fab ref="fab" :pattern="pattern" :horizontal="horizontal" :vertical="vertical" :direction="direction"
+			@fabClick="fabClick" />
+		<!-- <image src="../../static/images/添加活动.png" mode="" style="height: 70rpx; width: 70rpx;margin-left:470rpx;" ></image> -->
+
 	</view>
 </template>
 
@@ -316,16 +326,7 @@
 						classname: "广场"
 					}
 				],
-				avatar: [
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg',
-				],
+
 				x: 320, //x坐标
 				y: 560,
 
@@ -363,8 +364,23 @@
 					type: 'image',
 					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big99008.jpg'
 				}],
+				title: 'uni-fab',
+				directionStr: '垂直',
+				horizontal: 'right',
+				vertical: 'bottom',
+				direction: 'horizontal',
+				pattern: {
+					color: '#7A7E83',
+					backgroundColor: '#fff',
+					selectedColor: '#a1ccff',
+					buttonColor: '#a1ccff',
+					iconColor: '#fff'
+				},
+				is_color_type: false,
+
 
 			}
+
 		},
 		mounted() {
 			this.screenWidth = uni.getSystemInfoSync().screenWidth;
@@ -381,6 +397,11 @@
 			tabSelect(e) {
 				this.TabCur = e.currentTarget.dataset.id;
 				this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60
+			},
+			fabClick() {
+				uni.navigateTo({
+					url: '/pages/deliverytext/deliverytext'
+				})
 			},
 			//获取我的openid
 			getStorage() {

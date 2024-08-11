@@ -1037,7 +1037,7 @@ to {
 	border-top: 6rpx solid rgba(0, 0, 0, 0.05);
 	border-right: 6rpx solid rgba(0, 0, 0, 0.05);
 	border-bottom: 6rpx solid rgba(0, 0, 0, 0.05);
-	border-left: 6rpx solid #f37b1d;
+	border-left: 6rpx solid lightskyblue;
 	-webkit-animation: cuIcon-spin 1s infinite linear;
 	        animation: cuIcon-spin 1s infinite linear;
 	z-index: -1;
@@ -2252,10 +2252,10 @@ to {
 	-webkit-transform: translateX(0%);
 	        transform: translateX(0%);
 }
-.cu-modal .cu-dialog>.cu-bar:first-child .action{
-  min-width: 100rpx;
-  margin-right: 0;
-  min-height: 100rpx;
+.cu-modal .cu-dialog>.cu-bar:first-child .action {
+	min-width: 100rpx;
+	margin-right: 0;
+	min-height: 100rpx;
 }
 /* ==================
          轮播

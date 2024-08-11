@@ -142,7 +142,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var pubu = function pubu() {
   __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
-    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 403));
+    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 407));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {
@@ -151,7 +151,6 @@ var _default = {
   },
   data: function data() {
     return {
-      Artcles: [],
       UserInfo: [],
       openid: '',
       list: [],
@@ -170,8 +169,9 @@ var _default = {
   methods: {
     getArtcles: function getArtcles() {
       var _this2 = this;
+      var status = 1;
       uni.request({
-        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyallarticle?openid=" + this.openid,
+        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyallarticle?openid=" + this.openid + '&&status=' + status,
         success: function success(res) {
           console.log(res);
           _this2.requiredData = res.data.data;

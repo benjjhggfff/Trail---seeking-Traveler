@@ -9,6 +9,13 @@
       "list": [
         {
           "name": "",
+          "pathName": "pages/deliverytext/deliverytext",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
           "pathName": "pages/my/my",
           "query": "",
           "launchMode": "default",
@@ -17,13 +24,6 @@
         {
           "name": "",
           "pathName": "pages/myshoping/myshoping",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "",
-          "pathName": "pages/chat/chat",
           "query": "",
           "launchMode": "default",
           "scene": null
@@ -80,5 +80,5 @@
       ]
     }
   },
-  "libVersion": "2.15.0"
+  "libVersion": "2.17.0"
 }

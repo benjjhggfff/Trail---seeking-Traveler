@@ -288,9 +288,9 @@
 			}
 		},
 		{
-			"path": "pages/videofull2/videofull2",
+			"path": "pages/chaogao/chaogao",
 			"style": {
-				"navigationBarTitleText": "",
+				"navigationBarTitleText": "草稿箱",
 				"enablePullDownRefresh": false
 			}
 		},

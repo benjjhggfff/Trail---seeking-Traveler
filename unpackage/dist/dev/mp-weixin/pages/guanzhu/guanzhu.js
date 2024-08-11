@@ -99,6 +99,29 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
 var components
+try {
+  components = {
+    uniFab: function () {
+      return __webpack_require__.e(/*! import() | uni_modules/uni-fab/components/uni-fab/uni-fab */ "uni_modules/uni-fab/components/uni-fab/uni-fab").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-fab/components/uni-fab/uni-fab.vue */ 428))
+    },
+  }
+} catch (e) {
+  if (
+    e.message.indexOf("Cannot find module") !== -1 &&
+    e.message.indexOf(".vue") !== -1
+  ) {
+    console.error(e.message)
+    console.error("1. 排查组件名称拼写是否正确")
+    console.error(
+      "2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"
+    )
+    console.error(
+      "3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件"
+    )
+  } else {
+    throw e
+  }
+}
 var render = function () {
   var _vm = this
   var _h = _vm.$createElement
@@ -112,7 +135,7 @@ var render = function () {
               ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
                   var $orig = _vm.__get_orig(item2)
                   var l0 =
-                    item2.openid === _vm.openid
+                    item2.openid === _vm.openid && item.status === 1
                       ? _vm.__map(item.imgList, function (item3, index2) {
                           var $orig = _vm.__get_orig(item3)
                           var g0 = item3.imgList.length
@@ -147,7 +170,7 @@ var render = function () {
               ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
                   var $orig = _vm.__get_orig(item2)
                   var l3 =
-                    item2.openid === _vm.openid
+                    item2.openid === _vm.openid && item.status === 1
                       ? _vm.__map(item.imgList, function (item3, index2) {
                           var $orig = _vm.__get_orig(item3)
                           var g2 = item3.imgList.length
@@ -182,7 +205,7 @@ var render = function () {
               ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
                   var $orig = _vm.__get_orig(item2)
                   var l6 =
-                    item2.openid === item.openid
+                    item2.openid === item.openid && item.status === 1
                       ? _vm.__map(item.imgList, function (item3, index2) {
                           var $orig = _vm.__get_orig(item3)
                           var g4 = item3.imgList.length
@@ -551,6 +574,16 @@ var _request = _interopRequireDefault(__webpack_require__(/*! ../../common/reque
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -570,7 +603,6 @@ var _default = {
       }, {
         classname: "广场"
       }],
-      avatar: ['https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg'],
       x: 320,
       //x坐标
       y: 560,
@@ -606,7 +638,20 @@ var _default = {
         id: 6,
         type: 'image',
         url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big99008.jpg'
-      }]
+      }],
+      title: 'uni-fab',
+      directionStr: '垂直',
+      horizontal: 'right',
+      vertical: 'bottom',
+      direction: 'horizontal',
+      pattern: {
+        color: '#7A7E83',
+        backgroundColor: '#fff',
+        selectedColor: '#a1ccff',
+        buttonColor: '#a1ccff',
+        iconColor: '#fff'
+      },
+      is_color_type: false
     };
   },
   mounted: function mounted() {
@@ -623,6 +668,11 @@ var _default = {
     tabSelect: function tabSelect(e) {
       this.TabCur = e.currentTarget.dataset.id;
       this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60;
+    },
+    fabClick: function fabClick() {
+      uni.navigateTo({
+        url: '/pages/deliverytext/deliverytext'
+      });
     },
     //获取我的openid
     getStorage: function getStorage() {

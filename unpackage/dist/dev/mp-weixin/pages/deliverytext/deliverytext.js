@@ -147,19 +147,16 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {
+/* WEBPACK VAR INJECTION */(function(uni, uniCloud) {
 
 var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 28));
+var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 31));
 var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/getdateTime.js */ 142));
-//
-//
-//
-//
-//
 //
 //
 //
@@ -236,7 +233,9 @@ var _default = {
       openid: '',
       content: '',
       imgList: [],
-      mediaQueryOb: null // 响应式媒体查询
+      mediaQueryOb: null,
+      // 响应式媒体查询
+      id: ''
     };
   },
   mounted: function mounted() {
@@ -247,7 +246,11 @@ var _default = {
     this.mediaQueryOb = null;
     console.log('==== destroyed :');
   },
-  onLoad: function onLoad() {
+  onLoad: function onLoad(e) {
+    this.id = e._id;
+    if (this.id) {
+      this.showdetail();
+    }
     this.getStorage();
   },
   methods: {
@@ -287,6 +290,7 @@ var _default = {
             _this2.imgList = _this2.imgList.concat(res.tempFilePaths);
           } else {
             _this2.imgList = res.tempFilePaths;
+            console.log(res.tempFilePaths);
           }
         }
       });
@@ -320,31 +324,105 @@ var _default = {
         }
       });
     },
-    deliver: function deliver() {
+    uploadmsg: function uploadmsg() {
       var _this4 = this;
-      var timeStr = _getdateTime.default.dateTimeStr('y-m-d h:i:s'); // y:年 m:月 d:日 h:时 i:分 s:秒 中间的分割符号可更改
-      this.nowTime = timeStr;
-      if (this.nowTime) {
-        uni.request({
-          method: 'POST',
-          url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addmydongTAI",
-          data: {
-            openid: this.openid,
-            imgList: this.imgList,
-            content: this.content,
-            time: this.nowTime
-          },
-          success: function success(res) {
-            console.log(res);
-            _this4.LoadModal();
-          }
+      var promises = this.imgList.map(function (filePath, index) {
+        return new Promise(function (resolve, reject) {
+          // 
+          uniCloud.uploadFile({
+            filePath: filePath,
+            cloudPath: "".concat(Date.now(), ".jpg"),
+            success: function success(res) {
+              // 更新this.imgList的引用
+              _this4.imgList[index] = res.fileID;
+              console.log("Image uploaded:", res.fileID);
+              resolve(res); // 解决Promise
+            },
+
+            fail: function fail(err) {
+              console.error("Failed to upload image:", err);
+              reject(err); // 拒绝Promise
+            }
+          });
         });
-      }
+      });
+
+      // 返回一个处理所有Promise的Promise
+      return Promise.all(promises);
+    },
+    deliver: function deliver(status) {
+      var _this5 = this;
+      return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
+        var timeStr;
+        return _regenerator.default.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _context.next = 2;
+                return _this5.uploadmsg();
+              case 2:
+                timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // y:年 m:月 d:日 h:时 i:分 s:秒 中间的分割符号可更改
+                _this5.nowTime = timeStr.split(',')[0];
+                _this5.nowTime = timeStr;
+                if (_this5.nowTime) {
+                  if (_this5.id) {
+                    uni.request({
+                      method: 'POST',
+                      url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addmydongTAI",
+                      data: {
+                        imgList: _this5.imgList,
+                        content: _this5.content,
+                        time: _this5.nowTime,
+                        status: status,
+                        type: 2,
+                        _id: _this5.id
+                      },
+                      success: function success(res) {
+                        console.log(res);
+                        _this5.LoadModal();
+                      }
+                    });
+                  } else {
+                    uni.request({
+                      method: 'POST',
+                      url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addmydongTAI",
+                      data: {
+                        openid: _this5.openid,
+                        imgList: _this5.imgList,
+                        content: _this5.content,
+                        time: _this5.nowTime,
+                        status: status
+                      },
+                      success: function success(res) {
+                        console.log(res);
+                        _this5.LoadModal();
+                      }
+                    });
+                  }
+                }
+              case 6:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    showdetail: function showdetail() {
+      var _this6 = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/edit1?type=2&&_id=' + this.id,
+        success: function success(res) {
+          console.log(res);
+          _this6.imgList = res.data[0].imgList[0].imgList;
+          _this6.content = res.data[0].content;
+        }
+      });
     }
   }
 };
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 27)["default"]))
 
 /***/ }),
 

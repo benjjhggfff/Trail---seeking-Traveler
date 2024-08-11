@@ -188,6 +188,7 @@ exports.default = void 0;
 //
 //
 //
+//
 var _default = {
   data: function data() {
     return {
@@ -221,6 +222,10 @@ var _default = {
       if (value) {
         this.avatarUrl = value.avatarUrl;
         this.nickName = value.nickName;
+        uni.setStorage({
+          key: 'UserInfo',
+          data: value
+        });
       }
     },
     // 获取头像
@@ -237,51 +242,59 @@ var _default = {
     },
     getUserInfo: function getUserInfo() {
       var _this2 = this;
-      uni.showModal({
-        title: "使用微信一键登录",
-        showCancel: true,
-        cancelColor: "#000000",
-        confirmColor: "#42b983",
-        success: function success(_success) {
-          if (_success.confirm) {
-            uni.showLoading({
-              title: '登录中...'
-            });
-            uni.getUserProfile({
-              desc: '获取用户信息，进行登录',
-              success: function success(res) {
-                //调用登录函数
-                _this2.UserInfo = res.userInfo;
-                if (_this2.UserInfo.nickName == "微信用户") {
-                  if (_this2.nickName && _this2.avatarUrl) {
-                    _this2.UserInfo.nickName = _this2.nickName, _this2.UserInfo.avatarUrl = _this2.avatarUrl;
-                  } else {
-                    uni.showToast({
-                      title: '头像昵称不能为空',
-                      icon: 'none',
-                      duration: 2000
+      if (this.avatarUrl) {
+        this.getLogin(this.UserInfo);
+      } else {
+        uni.showModal({
+          title: "使用微信一键登录",
+          showCancel: true,
+          cancelColor: "#000000",
+          confirmColor: "#42b983",
+          success: function success(_success) {
+            if (_success.confirm) {
+              uni.showLoading({
+                title: '登录中...'
+              });
+              uni.getUserProfile({
+                desc: '获取用户信息，进行登录',
+                success: function success(res) {
+                  //调用登录函数
+                  _this2.UserInfo = res.userInfo;
+                  if (_this2.UserInfo.nickName == "微信用户") {
+                    if (_this2.nickName && _this2.avatarUrl) {
+                      _this2.UserInfo.nickName = _this2.nickName, _this2.UserInfo.avatarUrl = _this2.avatarUrl;
+                    } else {
+                      uni.showToast({
+                        title: '头像昵称不能为空',
+                        icon: 'none',
+                        duration: 2000
+                      });
+                    }
+                  }
+                  if (_this2.UserInfo.nickName != "微信用户") {
+                    _this2.getLogin(_this2.UserInfo);
+                    //存储用户信息
+                    uni.setStorage({
+                      key: 'UserInfo',
+                      data: _this2.UserInfo
                     });
                   }
                 }
-                if (_this2.UserInfo.nickName != "微信用户") {
-                  _this2.getLogin(_this2.UserInfo);
-                }
-              }
-            });
+              });
+            }
+            if (_success.cancel) {
+              uni.showToast({
+                title: '用户取消登录!',
+                icon: 'none',
+                duration: 2000
+              });
+            }
           }
-          if (_success.cancel) {
-            uni.showToast({
-              title: '用户取消登录!',
-              icon: 'none',
-              duration: 2000
-            });
-          }
-        }
-      });
+        });
+      }
     },
     // 微信登录
     getLogin: function getLogin(userInfo) {
-      var _this3 = this;
       uni.login({
         provider: 'weixin',
         success: function success(res) {
@@ -295,12 +308,11 @@ var _default = {
               code: res.code
             }
           }).then(function (ress) {
-            console.log(ress);
+            console.log("ress", ress);
             console.log();
             //判断是否返回了用户数据
             if (ress.result.affectedDocs != 0) {
               console.log(ress.result.data);
-              //存储用户信息
 
               // 存储token
               uni.setStorage({
@@ -315,10 +327,6 @@ var _default = {
               // 设置默认的过期时长，例如24小时
               var defaultExpiresIn = 3 * 3600 * 1000;
               uni.setStorageSync("expiresIn", new Date().getTime() + defaultExpiresIn);
-              uni.setStorage({
-                key: 'UserInfo',
-                data: _this3.UserInfo
-              });
               uni.showToast({
                 title: '登录成功',
                 icon: 'none',

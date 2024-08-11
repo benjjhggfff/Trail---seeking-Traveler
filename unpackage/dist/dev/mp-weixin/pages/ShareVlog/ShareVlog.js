@@ -145,14 +145,34 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {
+/* WEBPACK VAR INJECTION */(function(uni, uniCloud) {
 
 var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 28));
+var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 31));
 var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/getdateTime.js */ 142));
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -230,12 +250,14 @@ var _default = {
         iconColumns: 10
       },
       readOnly: true,
+      title: '',
       nowTime: '',
       loadModal: false,
       openid: '',
       content: '',
       vlogURl: '',
       imgList: [],
+      id: '',
       mediaQueryOb: null // 响应式媒体查询
     };
   },
@@ -249,6 +271,10 @@ var _default = {
   },
   onLoad: function onLoad(e) {
     this.vlogURl = e.url;
+    this.id = e._id;
+    if (this.id) {
+      this.showdetail();
+    }
     this.getStorage();
   },
   methods: {
@@ -295,6 +321,32 @@ var _default = {
         }
       });
     },
+    uploadmsg: function uploadmsg() {
+      var _this3 = this;
+      var promises = this.imgList.map(function (filePath, index) {
+        return new Promise(function (resolve, reject) {
+          // 
+          uniCloud.uploadFile({
+            filePath: filePath,
+            cloudPath: "".concat(Date.now(), ".jpg"),
+            success: function success(res) {
+              // 更新this.imgList的引用
+              _this3.imgList[index] = res.fileID;
+              console.log("Image uploaded:", res.fileID);
+              resolve(res); // 解决Promise
+            },
+
+            fail: function fail(err) {
+              console.error("Failed to upload image:", err);
+              reject(err); // 拒绝Promise
+            }
+          });
+        });
+      });
+
+      // 返回一个处理所有Promise的Promise
+      return Promise.all(promises);
+    },
     DelImg: function DelImg(e) {
       this.imgList.splice(e.currentTarget.dataset.index, 1);
     },
@@ -308,7 +360,7 @@ var _default = {
      * 媒体查询 - 响应式处理一些东西
      */
     testMediaQueryObserver: function testMediaQueryObserver() {
-      var _this3 = this;
+      var _this4 = this;
       this.mediaQueryOb = uni.createMediaQueryObserver(this);
       this.mediaQueryOb.observe({
         minWidth: 0,
@@ -318,39 +370,101 @@ var _default = {
         console.log('==== 开启媒体查询 :', matches);
         if (matches) {
           // 页面宽度在0-500px时
-          _this3.toolbarConfig.iconColumns = 12;
+          _this4.toolbarConfig.iconColumns = 12;
         } else {
-          _this3.toolbarConfig.iconColumns = 16;
+          _this4.toolbarConfig.iconColumns = 16;
         }
       });
     },
-    deliver: function deliver() {
-      var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // y:年 m:月 d:日 h:时 i:分 s:秒 中间的分割符号可更改
+    deliver: function deliver(status) {
+      var _this5 = this;
+      return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
+        var timeStr;
+        return _regenerator.default.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _context.next = 2;
+                return _this5.uploadmsg();
+              case 2:
+                _this5.loadModal = true;
+                timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // y:年 m:月 d:日 h:时 i:分 s:秒 中间的分割符号可更改
+                _this5.nowTime = timeStr.split(',')[0];
+                if (_this5.nowTime) {
+                  if (_this5.id) {
+                    uni.request({
+                      method: 'POST',
+                      url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addvlog ",
+                      data: {
+                        vlogurl: _this5.vlogURl,
+                        imgList: _this5.imgList,
+                        title: _this5.title,
+                        content: _this5.content,
+                        time: _this5.nowTime,
+                        status: status,
+                        type: 3,
+                        _id: _this5.id
+                      },
+                      success: function success(res) {
+                        _this5.loadModal = false;
+                        console.log(res);
+                        uni.switchTab({
+                          url: "/pages/wheretogo/wheretogo"
+                        });
 
-      this.nowTime = timeStr.split(',')[0];
-      if (this.nowTime) {
-        uni.request({
-          method: 'POST',
-          url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addvlog ",
-          data: {
-            openid: this.openid,
-            vlogurl: this.vlogURl,
-            imgList: this.imgList,
-            title: this.title,
-            content: this.content,
-            time: this.nowTime
-          },
-          success: function success(res) {
-            console.log(res);
-            // this.LoadModal()
+                        // this.LoadModal()
+                      }
+                    });
+                  } else {
+                    uni.request({
+                      method: 'POST',
+                      url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addvlog ",
+                      data: {
+                        openid: _this5.openid,
+                        vlogurl: _this5.vlogURl,
+                        imgList: _this5.imgList,
+                        title: _this5.title,
+                        content: _this5.content,
+                        time: _this5.nowTime,
+                        status: status
+                      },
+                      success: function success(res) {
+                        _this5.loadModal = false;
+                        console.log(res);
+                        uni.switchTab({
+                          url: "/pages/wheretogo/wheretogo"
+                        });
+
+                        // this.LoadModal()
+                      }
+                    });
+                  }
+                }
+              case 6:
+              case "end":
+                return _context.stop();
+            }
           }
-        });
-      }
+        }, _callee);
+      }))();
+    },
+    showdetail: function showdetail() {
+      var _this6 = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/edit1?type=3&&_id=' + this.id,
+        success: function success(res) {
+          console.log(res);
+          _this6.imgList = res.data[0].imgList;
+          _this6.content = res.data[0].content;
+          _this6.title = res.data[0].title;
+          _this6.vlogURl = res.data[0].vlogURl;
+        }
+      });
     }
   }
 };
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 27)["default"]))
 
 /***/ }),
 

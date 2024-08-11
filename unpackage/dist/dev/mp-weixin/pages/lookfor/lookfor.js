@@ -102,7 +102,7 @@ var components
 try {
   components = {
     uniRate: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/uni-rate/components/uni-rate/uni-rate */ "uni_modules/uni-rate/components/uni-rate/uni-rate").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-rate/components/uni-rate/uni-rate.vue */ 417))
+      return __webpack_require__.e(/*! import() | uni_modules/uni-rate/components/uni-rate/uni-rate */ "uni_modules/uni-rate/components/uni-rate/uni-rate").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-rate/components/uni-rate/uni-rate.vue */ 421))
     },
   }
 } catch (e) {
@@ -167,7 +167,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var pubu = function pubu() {
   __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
-    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 403));
+    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 407));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {
@@ -202,12 +202,12 @@ var _default = {
     getsuershare: function getsuershare() {
       var _this2 = this;
       uni.request({
-        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getshare/getshare",
+        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallArticle?status=1",
         method: "POST",
         success: function success(res) {
           console.log(res);
           // this.allArea=res.data.data,
-          _this2.allNewArea = res.data.data;
+          _this2.allNewArea = res.data.articles;
         }
       });
     },
@@ -240,7 +240,7 @@ var _default = {
       if (searchKeyword !== '') {
         // 使用数组的 filter 方法，将过滤后的结果重新赋值给 this.allArea
         this.allArea = this.allNewArea.filter(function (item) {
-          return item.address.toLowerCase().includes(searchKeyword) || item.username.toLowerCase().includes(searchKeyword);
+          return item.title.toLowerCase().includes(searchKeyword);
         });
       }
       this.$forceUpdate();
@@ -250,7 +250,7 @@ var _default = {
       if (this.value) {
         var replaceReg = new RegExp(this.value, "ig");
         result.forEach(function (item, index) {
-          result[index].addressHtml = item.address.replace(replaceReg, "<span style=\"color: #2C3A4F\">$&</span>");
+          result[index].addressHtml = item.title.replace(replaceReg, "<span style=\"color: #4d91cc\">$&</span>");
           // 如果需要，也可以对用户名进行相同的处理
           // result[index].usernameHtml = item.username.replace(replaceReg, `<span style="color: #FDAD4E">$&</span>`);
         });

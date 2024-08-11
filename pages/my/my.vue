@@ -162,7 +162,7 @@
 					</navigator>
 				</view>
 				<view class="" style="margin-left: 105rpx;">
-					<navigator url="">
+					<navigator :url="`/pages/chaogao/chaogao?openid=${openid}`">
 						<image src="/static/images/写文章.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
 						<view class="" style="text-align: center;">
 							草稿

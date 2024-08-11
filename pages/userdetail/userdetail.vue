@@ -71,9 +71,9 @@
 					+&nbsp;添加标签
 				</view>
 			</view>
-			<view class="justify" style="margin-top: 60rpx; display: flex;">
+			<view class="justify" style="margin-top: 30rpx; display: flex;margin-left: 100rpx">
 				<navigator :url="`/pages/modifyinfo/modifyinfo?openid=${openid}`">
-					<view class="" v-if="openidB==openid" style="margin-left: 100rpx;width: 200rpx; text-align: center">
+					<view class="" v-if="openidB==openid" style=";width: 200rpx; text-align: center;height: 70rpx;">
 						编辑资料
 					</view>
 				</navigator>
@@ -84,9 +84,10 @@
 					开启聊天
 				</view>
 
-				<view class="" v-if="openidB!=openid" @click="startchat">
+				<view class="" v-if="openidB!=openid" @click="startchat" style="margin-left: -90rpx
+				;">
 					<view class=""
-						style="margin-left: 30rpx; width: 150rpx; text-align: center;border: #9d9ea5 1rpx solid;border-radius: 20rpx;height: 50rpx; ">
+						style="width: 150rpx; text-align: center;border: #9d9ea5 1rpx solid;border-radius: 20rpx;height: 50rpx; ">
 						开启聊天
 					</view>
 				</view>
@@ -95,9 +96,9 @@
 			</view>
 
 		</view>
-		<scroll-view scroll-x class="bg-white nav text-center" style="margin-top: 260rpx;">
+		<scroll-view scroll-x class="bg-white nav text-center" style="margin-top: 280rpx;">
 			<view class="cu-item" :class="index==TabCur?'text-blue cur':''" v-for="(item,index) in Tab" :key="index"
-				@tap="tabSelect" :data-id="index" style="margin-top: 30rpx;margin-left: 45rpx;">
+				@tap="tabSelect" :data-id="index" style="margin-top: 30rpx;">
 				{{item.classname}}
 
 			</view>
@@ -106,8 +107,8 @@
 
 			<view class="video-item" v-for="(item,index) in vlogList" :key="index">
 				<navigator :url="`/pages/videofull/videofull?id=${item._id}`">
-					<view class="">
-						<image :src="item.imgList" class="video"></image>
+					<view class="" style="margin-top: 20rpx;">
+						<image :src="item.imgList" style="height: 360rpx;"></image>
 					</view>
 				</navigator>
 
@@ -163,9 +164,7 @@
 				Tab: [{
 						classname: "作品"
 					},
-					{
-						classname: "草稿"
-					},
+
 					{
 						classname: "喜欢"
 					},
@@ -204,9 +203,10 @@
 			},
 
 			getvlog() {
+				let status = 1;
 				uni.request({
 					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getUserAllVlog?openid=' +
-						this.openid,
+						this.openid + '&&status=' + status,
 					success: (res) => {
 						console.log(res.data.data);
 						this.vlogList = res.data.data
@@ -343,7 +343,7 @@
 	}
 
 	.text-blue {
-		color: #D86B3A;
+		color: lightsteelblue;
 		/* 绿色字体颜色 */
 		font-size: 32rpx;
 		margin-left: 20rpx;
@@ -359,11 +359,11 @@
 
 	.video-item {
 
-		width: calc(32.33% - 0px);
+		width: calc(31.33% - 0px);
 		/* 一列三个，设置间距为10px */
-		margin-left: 5rpx;
+		margin-left: 12rpx;
 		margin-bottom: -16 rpx;
-		height: 400rpx;
+		height: 370rpx;
 
 	}
 

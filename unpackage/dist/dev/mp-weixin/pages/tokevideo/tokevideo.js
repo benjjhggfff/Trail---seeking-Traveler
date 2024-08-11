@@ -134,12 +134,28 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {
+/* WEBPACK VAR INJECTION */(function(uni, uniCloud) {
 
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 28));
+var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 31));
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -188,6 +204,7 @@ var _default = {
     return {
       cameraContext: null,
       showCamera: true,
+      loadModal: false,
       srcUrl: null,
       timer: 0,
       totalSeconds: 0,
@@ -278,15 +295,64 @@ var _default = {
         }
       });
     },
+    uploadmsg: function uploadmsg() {
+      var _this4 = this;
+      this.loadModal = true;
+      var promises = this.srcUrl;
+      return new Promise(function (resolve, reject) {
+        // 
+        uniCloud.uploadFile({
+          filePath: _this4.srcUrl,
+          cloudPath: "".concat(Date.now(), ".mp4"),
+          success: function success(res) {
+            // 更新this.imgList的引用
+            _this4.srcUrl = res.fileID;
+            _this4.loadModal = false;
+            console.log("Image uploaded:", res.fileID);
+            console.log(_this4.srcUrl);
+            resolve(res); // 解决Promise
+          },
+
+          fail: function fail(err) {
+            console.error("Failed to upload image:", err);
+            reject(err); // 拒绝Promise
+          }
+        });
+      });
+
+      // 返回一个处理所有Promise的Promise
+      return Promise.all(promises);
+    },
     shareVlog: function shareVlog() {
-      uni.navigateTo({
-        url: '/pages/ShareVlog/ShareVlog?url=' + this.srcUrl
+      var _this5 = this;
+      return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
+        return _regenerator.default.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _context.next = 2;
+                return _this5.uploadmsg();
+              case 2:
+                uni.navigateTo({
+                  url: '/pages/ShareVlog/ShareVlog?url=' + _this5.srcUrl
+                });
+              case 3:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    returnbar: function returnbar() {
+      uni.switchTab({
+        url: "/pages/wheretogo/wheretogo"
       });
     }
   }
 };
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/uni-cloud/dist/index.js */ 27)["default"]))
 
 /***/ })
 

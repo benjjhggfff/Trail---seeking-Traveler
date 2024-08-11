@@ -33,7 +33,7 @@
   font-size: 30rpx;
 }
 .text-blue {
-  color: #D86B3A;
+  color: lightsteelblue;
   /* 绿色字体颜色 */
   font-size: 32rpx;
   margin-left: 20rpx;
@@ -44,11 +44,11 @@
   height: 390rpx;
 }
 .video-item {
-  width: calc(32.33% - 0px);
+  width: calc(31.33% - 0px);
   /* 一列三个，设置间距为10px */
-  margin-left: 5rpx;
+  margin-left: 12rpx;
   margin-bottom: -16 rpx;
-  height: 400rpx;
+  height: 370rpx;
 }
 .video video {
   margin-left: 10rpx;
