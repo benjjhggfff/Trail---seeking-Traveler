@@ -126,6 +126,24 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
+  var l0 = !_vm.value
+    ? _vm.__map(_vm.record, function (item, index) {
+        var $orig = _vm.__get_orig(item)
+        var m0 = _vm.getColor(index)
+        return {
+          $orig: $orig,
+          m0: m0,
+        }
+      })
+    : null
+  _vm.$mp.data = Object.assign(
+    {},
+    {
+      $root: {
+        l0: l0,
+      },
+    }
+  )
 }
 var recyclableRender = false
 var staticRenderFns = []
@@ -182,6 +200,8 @@ var _default = {
       hotcity: [],
       Gethotcity: [],
       id: '',
+      record: [],
+      Gussyoulaike: [],
       avatar: ['https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg', 'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg'],
       rateValue: 0
     };
@@ -189,38 +209,137 @@ var _default = {
   onLoad: function onLoad() {
     var _this = this;
     this.getsuershare();
+    this.getrecord();
+    this.gussyoulaike();
     this.gethotcity();
     setTimeout(function () {
       _this.rateValue = 3;
     }, 1000);
   },
   methods: {
+    // 获取本都搜索记录
+    getrecord: function getrecord() {
+      var _this2 = this;
+      // 检查this.record是否已定义且不为null
+      if (this.record === undefined || this.record === null) {
+        // 如果this.record未定义或为null，初始化为空数组
+        this.record = [];
+        // 同时，将空数组存储到本地存储，以确保键存在
+        uni.setStorage({
+          key: 'record',
+          data: this.record
+        });
+      } else {
+        // 如果this.record已定义，尝试从本地存储获取数据
+        uni.getStorage({
+          key: 'record',
+          // 确保key是字符串类型
+          success: function success(res) {
+            // 如果存储中存在数据，更新this.record
+            _this2.record = res.data;
+          },
+          fail: function fail(err) {
+            console.error('Error getting storage:', err);
+            // 处理获取存储失败的情况，例如重新初始化this.record
+            _this2.record = [];
+          }
+        });
+      }
+    },
+    // 搜索
+    gotoguiderDetail: function gotoguiderDetail(id) {
+      var _this3 = this;
+      var exists = that.record.some(function (item) {
+        return item === that.value;
+      });
+      if (!exists) {
+        that.record.push(that.value);
+      }
+      uni.navigateTo({
+        url: '/pages/articledetail/articledetail?_id=' + id,
+        success: function success(res) {
+          uni.setStorage({
+            key: 'record',
+            data: _this3.record
+          });
+        }
+      });
+    },
+    clearRecord: function clearRecord() {
+      // 清空 record 数组
+      this.record = [];
+      // 更新本地存储
+      uni.setStorage({
+        key: 'record',
+        data: this.record
+      });
+      // 可以添加额外的逻辑，例如发送请求或更新 UI
+    },
+    // 获取颜色
+    getColor: function getColor(index) {
+      // 使用 index 来决定颜色，周期为三
+      var colors = ['orange', 'olive', 'blue'];
+      return colors[Math.floor(index / 3) % colors.length];
+    },
+    valuefor: function valuefor(item) {
+      var that = this;
+      if (item) {
+        that.value = item;
+      }
+      var exists = that.record.some(function (item) {
+        return item === that.value;
+      });
+      if (!exists) {
+        that.record.push(that.value);
+      }
+      uni.navigateTo({
+        url: '/pages/lookforresult/lookforresult?value=' + that.value,
+        success: function success() {
+          uni.setStorage({
+            key: 'record',
+            data: that.record
+          });
+        }
+      });
+    },
     getvalue: function getvalue(e) {
       console.log(e.target.value);
       this.value = e.target.value;
     },
     getsuershare: function getsuershare() {
-      var _this2 = this;
+      var _this4 = this;
       uni.request({
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallArticle?status=1",
         method: "POST",
         success: function success(res) {
           console.log(res);
           // this.allArea=res.data.data,
-          _this2.allNewArea = res.data.articles;
+          _this4.allNewArea = res.data.articles;
         }
       });
     },
     gethotcity: function gethotcity() {
-      var _this3 = this;
+      var _this5 = this;
       uni.request({
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/hotcity/get",
         method: "POST",
         success: function success(res) {
           console.log(res);
           // this.allArea=res.data.data,
-          _this3.Gethotcity = res.data.data;
-          _this3.hotcity = res.data.data;
+          _this5.Gethotcity = res.data.data;
+          _this5.hotcity = res.data.data;
+        }
+      });
+    },
+    gussyoulaike: function gussyoulaike() {
+      var _this6 = this;
+      uni.request({
+        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/hotcity/get",
+        method: "POST",
+        success: function success(res) {
+          console.log(res);
+          // this.allArea=res.data.data,
+          _this6.Gussyoulaike = res.data.data;
         }
       });
     },

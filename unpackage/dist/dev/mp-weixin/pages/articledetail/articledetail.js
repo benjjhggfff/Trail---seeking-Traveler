@@ -159,7 +159,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/getdateTime.js */ 142));
+var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/getdateTime.js */ 120));
 //
 //
 //
@@ -434,13 +434,10 @@ var _default = {
           }
         },
         success: function success(res) {
-          console.log(res);
+          console.log(res.data.data[0]);
           _this4.content = ''; // 清空输入框
-          // 如果服务器返回新的评论列表，更新 this.article
-          // 假设服务器返回的评论列表在 res.data.comments
-          if (res.data && res.data.comments) {
-            _this4.article.comments = res.data.comments;
-          }
+
+          _this4.article = res.data.data[0];
           _this4.Showemoj = false;
         },
         fail: function fail(err) {
@@ -503,16 +500,16 @@ var _default = {
       this.Showemoj = !this.Showemoj;
     },
     change: function change(emoji) {
-      this.msg += emoji;
+      this.content += emoji;
     },
     delMsg: function delMsg() {
       //删除	
-      if (!this.msg) return;
-      var lastTwoChars = this.msg.slice(-2);
+      if (!this.content) return;
+      var lastTwoChars = this.content.slice(-2);
       if (this.isEmoji(lastTwoChars)) {
-        this.msg = this.msg.substring(0, this.msg.length - 2);
+        this.content = this.content.substring(0, this.content.length - 2);
       } else {
-        this.msg = this.msg.substring(0, this.msg.length - 1);
+        this.content = this.content.substring(0, this.content.length - 1);
       }
     },
     getData: function getData() {

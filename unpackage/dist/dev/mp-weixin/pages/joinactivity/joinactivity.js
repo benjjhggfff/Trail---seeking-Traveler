@@ -149,10 +149,29 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 /* WEBPACK VAR INJECTION */(function(uni) {
 
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/getdateTime.js */ 120));
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -323,6 +342,7 @@ var _default = {
       phonenumber: '',
       name: '',
       sex: '',
+      nowTime: '',
       joinpeople: [],
       collectionlength: 0
     };
@@ -431,13 +451,20 @@ var _default = {
     //活动收藏
     collection: function collection() {
       var _this4 = this;
+      var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+      if (!timeStr) {
+        console.error('Failed to get date time string');
+        return;
+      }
+      this.nowTime = timeStr.split(',')[0];
       uni.request({
         method: 'POST',
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/collectAcitivity',
         data: {
           activityid: this.id,
           authoropenid: this.authoropenid,
-          openid: this.openid
+          openid: this.openid,
+          time: this.nowTime
         },
         success: function success(res) {
           _this4.collectionlength = res.data.data.article.data[0].collect;

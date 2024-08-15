@@ -40,7 +40,7 @@
 					共{{item.comment.length}}条评论
 				</view>
 				<!-- 内容 -->
-				<view class="cu-list menu-avatar" v-for="(itemcomment,index1) in item.comment || []" :key="index1"
+				<view class="cu-list menu-avatar" v-for="(itemcomment,index1) in item.comment " :key="index1"
 					style="margin-top: 15rpx;width: 720rpx;">
 					<view v-for="(iteminfo,indexinfo) in UserInfo || []" :key="indexinfo">
 						<!-- 判断 -->
@@ -143,6 +143,7 @@
 
 <script>
 	import getdateTime from '../../common/getdateTime.js'
+
 	// import emoKeyboard from '@/components/emoKeyboard.vue';
 	export default {
 		data() {
@@ -276,13 +277,12 @@
 						}
 					},
 					success: (res) => {
-						console.log(res);
+						console.log(res.data.data[0]);
 						this.content = ''; // 清空输入框
-						// 如果服务器返回新的评论列表，更新 this.article
-						// 假设服务器返回的评论列表在 res.data.comments
-						if (res.data && res.data.comments) {
-							this.article.comments = res.data.comments;
-						}
+
+
+						this.article = res.data.data[0];
+
 						this.Showemoj = false;
 					},
 					fail: (err) => {
@@ -350,15 +350,15 @@
 				this.Showemoj = !this.Showemoj
 			},
 			change(emoji) {
-				this.msg += emoji
+				this.content += emoji
 			},
 			delMsg() { //删除	
-				if (!this.msg) return
-				const lastTwoChars = this.msg.slice(-2);
+				if (!this.content) return
+				const lastTwoChars = this.content.slice(-2);
 				if (this.isEmoji(lastTwoChars)) {
-					this.msg = this.msg.substring(0, this.msg.length - 2);
+					this.content = this.content.substring(0, this.content.length - 2);
 				} else {
-					this.msg = this.msg.substring(0, this.msg.length - 1);
+					this.content = this.content.substring(0, this.content.length - 1);
 				}
 			},
 			getData() { //表情可以去这里复制https://geekerline.com/emoji/

@@ -83,7 +83,7 @@
 							<view class="" style="margin-top: 16rpx;">
 								<view class="" v-for="(item4,index4) in comment" :key="index4">
 									<!-- 判断内篇动态 -->
-									<view class="" v-if="item._id===item4.articleid">
+									<view class="" v-if="item._id===item4.id">
 										<view class="name" v-if="item4.openid===item2.openid"
 											style="margin-left: 24rpx; color: #2f597d;">
 											{{item2.nickName}}:&nbsp;{{item4.comment}}
@@ -163,7 +163,7 @@
 							<view class="" style="margin-top: 16rpx;">
 								<view class="" v-for="(item4,index4) in comment" :key="index4">
 									<!-- 判断内篇动态 -->
-									<view class="" v-if="item._id===item4.articleid">
+									<view class="" v-if="item._id===item4.id">
 										<view class="name" v-if="item4.openid===item2.openid"
 											style="margin-left: 24rpx; color: #2f597d;">
 											{{item2.nickName}}:&nbsp;{{item4.comment}}
@@ -271,8 +271,8 @@
 									<!-- 判断内篇动态 -->
 
 
-									<view class="" v-if="item._id===item4.articleid"
-										v-for="(itemitem,index) in alluserinfo" :key="index">
+									<view class="" v-if="item._id===item4.id" v-for="(itemitem,index) in alluserinfo"
+										:key="index">
 
 										<view class="name" v-if="item4.openid===itemitem.openid"
 											style="margin-left: 24rpx; color: #2f597d;">
@@ -302,11 +302,13 @@
 
 <script>
 	import request from '../../common/request.js';
+	import getdateTime from '../../common/getdateTime.js'
 
 	export default {
 
 		data() {
 			return {
+				nowTime: '',
 				TabCur: 0,
 				scrollLeft: 0,
 				article: [],
@@ -459,6 +461,12 @@
 			},
 			//发表评论
 			delivercomment(e) {
+				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+				if (!timeStr) {
+					console.error('Failed to get date time string');
+					return;
+				}
+				this.nowTime = timeStr.split(',')[0];
 				var that = this
 				console.log(e);
 				var authoropenid = e.target.dataset.authoropenid;
@@ -472,7 +480,8 @@
 						openid: that.openid,
 						authoropenid: authoropenid,
 						articleid: articleid,
-						comment: comment
+						comment: comment,
+						time: this.nowTime
 					},
 					success: (res) => {
 						console.log(res);
@@ -493,6 +502,13 @@
 			},
 			//点赞
 			givelike(e) {
+				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+				if (!timeStr) {
+					console.error('Failed to get date time string');
+					return;
+				}
+				this.nowTime = timeStr.split(',')[0];
+
 				var authoropenid = e.target.dataset.authoropenid;
 				var articleid = e.target.dataset.articleid;
 
@@ -503,7 +519,9 @@
 						openid: this.openid,
 						authoropenid: authoropenid,
 						articleid: articleid,
-						comment: "给你点了赞"
+						comment: "给你点了赞",
+						time: this.nowTime
+
 					},
 					success: (res) => {
 						this.article = res.data.data.article.data

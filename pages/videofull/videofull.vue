@@ -97,7 +97,7 @@
 						<view class="drawer-content" @click.stop><!-- 阻止事件冒泡 -->
 
 							<view v-for="(comment, index3) in Comment" :key="index3" style="margin-bottom: 50rpx;">
-								<view class="" v-if="comment.vlogid===item._id">
+								<view class="" v-if="comment.id===item._id">
 									<view class="" v-for="(userInfo,index4) in alluserInfo" :key="index4">
 										<view class="" v-if="comment.openid===userInfo.openid">
 											<!--  -->
@@ -190,11 +190,13 @@
 </template>
 
 <script>
+	import getdateTime from '../../common/getdateTime.js'
 	export default {
 
 
 		data() {
 			return {
+				nowTime: '',
 				isDrawerShow: false, //控制抽屉
 				Comment: [],
 				comment: '',
@@ -454,6 +456,12 @@
 			},
 			//点赞视频
 			givelike(e) {
+				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+				if (!timeStr) {
+					console.error('Failed to get date time string');
+					return;
+				}
+				this.nowTime = timeStr.split(',')[0];
 				// console.log(e);
 				var authoropenid = e.currentTarget.dataset.authoropenid
 				var vlogid = e.currentTarget.dataset.vlogid
@@ -463,7 +471,8 @@
 					data: {
 						openid: this.openid,
 						authoropenid: authoropenid,
-						vlogid: vlogid
+						vlogid: vlogid,
+						time: this.nowTime
 					},
 					success: (res) => {
 						console.log(res);
@@ -473,13 +482,19 @@
 			},
 			// 收藏
 			collectVlog(e) {
+				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+				if (!timeStr) {
+					console.error('Failed to get date time string');
+					return;
+				}
+				this.nowTime = timeStr.split(',')[0];
 				var vlogid = e.currentTarget.dataset.vlogid
 				uni.request({
 					method: 'POST',
 					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/collectionVlog',
 					data: {
 						openid: this.openid,
-
+						time: this.nowTime,
 						vlogid: vlogid
 					},
 					success: (res) => {
@@ -502,6 +517,12 @@
 			},
 			// 评论
 			addcomment(e) {
+				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+				if (!timeStr) {
+					console.error('Failed to get date time string');
+					return;
+				}
+				this.nowTime = timeStr.split(',')[0];
 				var vlog = e.currentTarget.dataset.item;
 				console.log(vlog);
 				uni.request({
@@ -511,7 +532,8 @@
 						openid: this.openid,
 						authoropenid: vlog.openid,
 						vlogid: vlog._id,
-						comment: this.comment
+						comment: this.comment,
+						time: this.nowTime
 					},
 					success: (res) => {
 						console.log(res);

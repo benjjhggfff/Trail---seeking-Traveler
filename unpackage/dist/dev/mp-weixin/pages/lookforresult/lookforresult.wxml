@@ -1,1 +1,1 @@
-<view></view>
+<view><pubu class="vue-ref" vue-id="3a0dd070-1" list="{{allArea}}" user="{{alluer}}" data-ref="waterfall" bind:__l="__l"></pubu></view>

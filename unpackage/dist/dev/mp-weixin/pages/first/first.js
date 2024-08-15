@@ -143,7 +143,6 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _toConsumableArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/toConsumableArray */ 18));
 var _request = _interopRequireDefault(__webpack_require__(/*! ../../common/request.js */ 69));
 var pubu = function pubu() {
   __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
@@ -175,17 +174,9 @@ var _default = {
       _this.list = _this.requiredData;
     }, 500);
   },
-  onReachBottom: function onReachBottom() {
-    var _this2 = this;
-    // 模拟触底刷新
-    setTimeout(function () {
-      var _this2$requiredData;
-      (_this2$requiredData = _this2.requiredData).push.apply(_this2$requiredData, (0, _toConsumableArray2.default)(_this2.list));
-    }, 500);
-  },
   methods: {
     getData: function getData() {
-      var _this3 = this;
+      var _this2 = this;
       // 定义请求参数
       console.log("开始请求");
       var options = {
@@ -199,7 +190,7 @@ var _default = {
         success: function success(response) {
           // 请求成功处理
           // console.log('请求成功，返回数据：', response);
-          _this3.navclass = response.data;
+          _this2.navclass = response.data;
         },
         fail: function fail(error) {
           // 请求失败处理
@@ -218,12 +209,12 @@ var _default = {
       this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60, this.getNewsData();
     },
     getscondnav: function getscondnav() {
-      var _this4 = this;
+      var _this3 = this;
       uni.request({
         method: 'POST',
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/scondnav/get",
         success: function success(res) {
-          _this4.scondnav = res.data.data;
+          _this3.scondnav = res.data.data;
         }
       });
     },
@@ -233,26 +224,15 @@ var _default = {
       });
     },
     getsuershare: function getsuershare() {
-      var _this5 = this;
+      var _this4 = this;
       uni.request({
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallArticle?status=1",
         success: function success(res) {
           console.log(res);
-          _this5.requiredData = res.data.articles;
-          _this5.alluer = res.data.user;
+          _this4.requiredData = res.data.articles;
+          _this4.alluer = res.data.user;
         }
       });
-      setTimeout(function () {
-        var arr = [];
-        for (var i in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
-          arr.push({
-            name: "\u56FE\u7247-".concat(i),
-            src: "http://placehold.it//20".concat(i, "x2").concat(i, "0/").concat(i, "fff9").concat(i)
-          });
-        }
-        _this5.imgArr = arr; //需要再次加载的图片数组 （ 会触发imageLoad() ）
-        uni.hideLoading();
-      }, 500);
     },
     itemTap: function itemTap(item) {
       // console.log(item);

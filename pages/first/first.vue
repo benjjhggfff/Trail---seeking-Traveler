@@ -108,12 +108,7 @@
 
 
 		},
-		onReachBottom() {
-			// 模拟触底刷新
-			setTimeout(() => {
-				this.requiredData.push(...this.list);
-			}, 500)
-		},
+
 
 		methods: {
 
@@ -175,17 +170,7 @@
 						this.alluer = res.data.user
 					}
 				})
-				setTimeout(() => {
-					let arr = []
-					for (let i in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
-						arr.push({
-							name: `图片-${i}`,
-							src: `http://placehold.it//20${i}x2${i}0/${i}fff9${i}`
-						})
-					}
-					this.imgArr = arr; //需要再次加载的图片数组 （ 会触发imageLoad() ）
-					uni.hideLoading();
-				}, 500)
+
 			},
 			itemTap(item) {
 				// console.log(item);

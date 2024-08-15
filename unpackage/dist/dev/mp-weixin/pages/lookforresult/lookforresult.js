@@ -134,24 +134,88 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-
+/* WEBPACK VAR INJECTION */(function(uni) {
 
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-//
-//
-//
-//
-//
-//
+var pubu = function pubu() {
+  __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
+    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 407));
+  }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
+};
 var _default = {
+  components: {
+    pubu: pubu
+  },
   data: function data() {
-    return {};
+    return {
+      alluer: [],
+      allNewArea: [],
+      allArea: [],
+      value: '',
+      openid: '',
+      list: [],
+      imgArr: [],
+      requiredData: [] // 存放模拟加载的数据,
+    };
+  },
+  onLoad: function onLoad(e) {
+    var _this = this;
+    this.value = e.value;
+    this.getArtcles();
+    setTimeout(function () {
+      _this.list = _this.allArea;
+    }, 500);
+  },
+  methods: {
+    getArtcles: function getArtcles() {
+      var _this2 = this;
+      uni.request({
+        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallArticle?status=1",
+        method: "POST",
+        success: function success(res) {
+          console.log(res);
+          // this.allArea=res.data.data,
+          _this2.allNewArea = res.data.articles, _this2.alluer = res.data.user;
+          if (_this2.allNewArea) {
+            _this2.autoSearch(_this2.value);
+          }
+        }
+      });
+    },
+    autoSearch: function autoSearch(value) {
+      // 清空搜索结果数组
+      this.allArea = [];
+
+      // 关键词过滤
+      var searchKeyword = this.value.toLowerCase().trim();
+      if (searchKeyword !== '') {
+        // 使用数组的 filter 方法，将过滤后的结果重新赋值给 this.allArea
+        this.allArea = this.allNewArea.filter(function (item) {
+          return item.title.toLowerCase().includes(searchKeyword);
+        });
+      }
+      this.$forceUpdate();
+      this.changeColor(this.allArea);
+    },
+    changeColor: function changeColor(result) {
+      if (this.value) {
+        var replaceReg = new RegExp(this.value, "ig");
+        result.forEach(function (item, index) {
+          result[index].addressHtml = item.title.replace(replaceReg, "<span style=\"color: #4d91cc\">$&</span>");
+          // 如果需要，也可以对用户名进行相同的处理
+          // result[index].usernameHtml = item.username.replace(replaceReg, `<span style="color: #FDAD4E">$&</span>`);
+        });
+      }
+
+      return result;
+    }
   }
 };
 exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
 
 /***/ })
 

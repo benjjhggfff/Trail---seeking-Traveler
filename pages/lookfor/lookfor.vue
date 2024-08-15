@@ -9,10 +9,10 @@
 						<input type="text" @input="autoSearch" placeholder="搜索" v-model="value"
 							style="margin-left: 10rpx; ">
 					</view>
-					<navigator :url=" '/pages/lookresult/lookresult?value='+value">
-						<image src="../../static/images/搜索.png" mode=""
-							style="height: 80rpx; width: 80rpx; margin-left: 600rpx;margin-top: -10rpx;"></image>
-					</navigator>
+
+					<image src="../../static/images/搜索.png" mode="" @click="valuefor(value)"
+						style="height: 80rpx; width: 80rpx; margin-left: 600rpx;margin-top: -10rpx;"></image>
+
 
 
 				</view>
@@ -20,18 +20,32 @@
 
 
 			<view class="cu-item" :class="menuArrow?'arrow':''"
-				style="display: flex; margin-top: 10rpx; width: 710rpx; margin-left: 20rpx; border-radius: 30rpx; background-color: #fff;height: 230rpx;"
+				style=" margin-top: 10rpx; width: 710rpx; margin-left: 20rpx; border-radius: 30rpx; background-color: #fff;height: 230rpx;"
 				v-if="!value">
-				<view class="content" style="margin-left: 20rpx;margin-top: 10rpx;">
+				<view class="content"
+					style="margin-left: 20rpx;margin-top: 10rpx;width: 200rpx;height: 30rpx;display: flex;">
 					<!-- <text class="cuIcon-tagfill text-red  margin-right-xs"></text> -->
-					<text class="text-grey">搜索记录</text>
+					<view class="" style="width: 120rpx;">
+						<text class="text-grey">搜索记录</text>
+					</view>
+
+					<view class="cu-tag round bg-olive light" style="margin-top: -5rpx;margin-left: 15rpx;"
+						@click="clearRecord">
+						清空
+					</view>
 				</view>
-				<view class="action" style="margin-top: 65rpx; margin-left: -120rpx;">
-					<view class="cu-tag round bg-orange light">贵州</view>
-					<view class="cu-tag round bg-olive light">北京</view>
-					<view class="cu-tag round bg-blue light">南宁</view>
-					<view class="cu-tag round bg-olive light">清空</view>
+				<view class="" style="display: flex;flex-wrap: wrap ;margin-top: 25rpx;">
+					<view class="" style="margin-top: 0rpx;margin-left: 10rpx; height: 40rpx;display: flex; ;"
+						v-for="(item,index) in record" :key='index'>
+
+						<view class="cu-tag round" :class="['bg-' + getColor(index), 'light']" @click="valuefor(item)"
+							style="margin-left: 20rpx;">
+							{{ item }}
+						</view>
+					</view>
 				</view>
+
+
 			</view>
 
 		</view>
@@ -44,16 +58,16 @@
 
 			<view class="padding">
 				<view class="avatar-container">
-					<navigator url="/pages/userdetail/userdetail">
-						<view class="cu-avatar round lg margin-left" v-for="(item,index) in avatar" :key="index"
-							:style="[{ backgroundImage:'url(' + avatar[index] + ')' }]">
-							<!-- <view class="cu-tag badge" :class="index%2==0?'cuIcon-female bg-pink':'cuIcon-male bg-blue'">
+
+					<view class="cu-avatar round lg margin-left" v-for="(item,index) in Gussyoulaike" :key="index"
+						@click="valuefor(item.name)" :style="[{ backgroundImage:'url(' +item.scr + ')' }]">
+						<!-- <view class="cu-tag badge" :class="index%2==0?'cuIcon-female bg-pink':'cuIcon-male bg-blue'">
 					</view> -->
-							<view class="username">
-								可乐
-							</view>
+						<view class="username">
+							{{item.name}}
 						</view>
-					</navigator>
+					</view>
+
 				</view>
 			</view>
 
@@ -71,11 +85,11 @@
 
 		</view>
 
-		<view class="cu-list menu-avatar" v-for="(item,index) in hotcity" :key="index"
+		<view class="cu-list menu-avatar" v-for="(item,index) in hotcity" :key="index" v-if="!value"
 			style="margin-top: 0rpx;width: 710rpx;border-radius: 15rpx;margin-left: 20rpx;">
 			<view class="cu-item">
-				<view class="cu-avatar radius lg"
-					style="background-image:url(https://ossweb-img.qq.com/images/lol/img/champion/Morgana.png);"></view>
+				<view class="cu-avatar radius lg" :style="[{ backgroundImage:'url(' +item.scr + ')' }]"
+					@click="valuefor(item.name)"></view>
 				<view class="text-grey" style="display: flex;">
 					<view class="text-cut" style="margin-left: -550rpx;margin-top: -20rpx;color: #6295d8;">{{item.name}}
 					</view>
@@ -93,25 +107,23 @@
 
 
 
+		<!--搜索提示 -->
 
 
 
+		<view class="guessyourloke" v-for="(item,index) in allArea" :key="index">
 
-		<view class="guessyourloke">
-
-			<view class="title" v-for="(item,index) in allArea" :key="index" v-html="item.addressHtml"
+			<view class="title" v-html="item.addressHtml" @click="gotoguiderDetail(item._id)"
 				style="margin-left: 50rpx;">
-				<navigator :url="'/pages/youjidetail/youjidetail?id='+item._id">
-					<view class="cu-item" :class="menuArrow?'arrow':''">
 
-						<text class="cuIcon-discoverfill text-orange"></text>
-						<text class="text-grey">{{item.address}}</text>
+				<view class="cu-item" :class="menuArrow?'arrow':''">
 
-					</view>
+					<text class="cuIcon-discoverfill text-orange"></text>
+					<text class="text-grey">{{item.address}}</text>
 
-				</navigator>
-				<navigator :url="'/pages/youjidetail/youjidetail?id='+item._id">
-					{{item.username}}
+				</view>
+
+
 				</navigator>
 			</view>
 
@@ -140,6 +152,8 @@
 				hotcity: [],
 				Gethotcity: [],
 				id: '',
+				record: [],
+				Gussyoulaike: [],
 				avatar: [
 					'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg',
 					'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg',
@@ -156,13 +170,101 @@
 		},
 		onLoad() {
 			this.getsuershare();
+			this.getrecord()
+			this.gussyoulaike()
 			this.gethotcity();
 			setTimeout(() => {
 				this.rateValue = 3
 			}, 1000)
 		},
 		methods: {
+			// 获取本都搜索记录
+			getrecord() {
+				// 检查this.record是否已定义且不为null
+				if (this.record === undefined || this.record === null) {
+					// 如果this.record未定义或为null，初始化为空数组
+					this.record = [];
+					// 同时，将空数组存储到本地存储，以确保键存在
+					uni.setStorage({
+						key: 'record',
+						data: this.record
+					});
+				} else {
+					// 如果this.record已定义，尝试从本地存储获取数据
+					uni.getStorage({
+						key: 'record', // 确保key是字符串类型
+						success: (res) => {
+							// 如果存储中存在数据，更新this.record
+							this.record = res.data;
+						},
+						fail: (err) => {
+							console.error('Error getting storage:', err);
+							// 处理获取存储失败的情况，例如重新初始化this.record
+							this.record = [];
+						}
+					});
+				}
+			},
 
+			// 搜索
+			gotoguiderDetail(id) {
+
+				const exists = that.record.some(item => item === that.value);
+				if (!exists) {
+					that.record.push(that.value)
+				}
+				uni.navigateTo({
+					url: '/pages/articledetail/articledetail?_id=' + id,
+					success: (res) => {
+						uni.setStorage({
+							key: 'record',
+							data: this.record,
+						})
+					}
+				})
+
+
+			},
+			clearRecord() {
+				// 清空 record 数组
+				this.record = [];
+				// 更新本地存储
+				uni.setStorage({
+					key: 'record',
+					data: this.record
+				});
+				// 可以添加额外的逻辑，例如发送请求或更新 UI
+			},
+			// 获取颜色
+			getColor(index) {
+				// 使用 index 来决定颜色，周期为三
+				const colors = ['orange', 'olive', 'blue'];
+				return colors[Math.floor(index / 3) % colors.length];
+			},
+			valuefor(item) {
+				var that = this
+				if (item) {
+					that.value = item
+				}
+
+				const exists = that.record.some(item => item === that.value);
+				if (!exists) {
+					that.record.push(that.value)
+				}
+
+
+				uni.navigateTo({
+					url: '/pages/lookforresult/lookforresult?value=' + that.value,
+					success: () => {
+						uni.setStorage({
+							key: 'record',
+							data: that.record,
+						})
+
+					}
+				})
+
+			},
 
 			getvalue(e) {
 				console.log(e.target.value);
@@ -189,6 +291,19 @@
 						// this.allArea=res.data.data,
 						this.Gethotcity = res.data.data
 						this.hotcity = res.data.data
+					}
+
+				})
+			},
+			gussyoulaike() {
+				uni.request({
+					url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/hotcity/get",
+					method: "POST",
+					success: (res) => {
+						console.log(res);
+						// this.allArea=res.data.data,
+						this.Gussyoulaike = res.data.data
+
 					}
 
 				})

@@ -10,25 +10,8 @@
 				</view>
 
 			</view>
-			<view class="guessyourloke">
 
-				<view class="title" v-for="(item,index) in allArea" :key="index" v-html="item.addressHtml"
-					style="margin-left: 50rpx;">
-					<navigator :url="'/pages/youjidetail/youjidetail?id='+item._id">
-						<view class="cu-item" :class="menuArrow?'arrow':''">
 
-							<text class="cuIcon-discoverfill text-orange"></text>
-							<text class="text-grey">{{item.address}}</text>
-
-						</view>
-
-					</navigator>
-					<navigator :url="'/pages/youjidetail/youjidetail?id='+item._id">
-						{{item.username}}
-					</navigator>
-				</view>
-
-			</view>
 			<navigator url="/pages/userdetail/userdetail">
 				<view class="userphoto">
 					<image :src="UserInfo.avatarUrl" mode=""></image>
@@ -47,18 +30,18 @@
 				</view>
 			</navigator>
 		</view>
+		<view v-if="!value">
+			<scroll-view scroll-x class="bg-white nav" scroll-with-animation :scroll-left="scrollLeft"
+				style="margin-top: rpx;background-color: #fff; ">
+				<view class="cu-item" :class="index==TabCur?'text-green cur':''" v-for="(item,index) in scondnav"
+					:key="index" @tap="tabSelect" :data-id="index">
+					{{item.classname}}
+				</view>
+			</scroll-view>
 
-		<scroll-view scroll-x class="bg-white nav" scroll-with-animation :scroll-left="scrollLeft"
-			style="margin-top: rpx;background-color: #fff; ">
-			<view class="cu-item" :class="index==TabCur?'text-green cur':''" v-for="(item,index) in scondnav"
-				:key="index" @tap="tabSelect" :data-id="index">
-				{{item.classname}}
-			</view>
-		</scroll-view>
+			<!-- 视频瀑布流 -->
 
-		<!-- 视频瀑布流 -->
-
-		<!-- 	<view >
+			<!-- 	<view >
 			<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000"  class="swiper">
 				<swiper-item v-for="(item,index) in swiper" :key="index">
 					<view class="swiper-item" >
@@ -68,73 +51,89 @@
 			
 			</swiper>
 		</view> -->
-		<swiper :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true" :circular="true" :autoplay="true"
-			interval="5000" duration="500" @change="cardSwiper" indicator-color="#8799a3"
-			indicator-active-color="#0081ff" style="margin-left: 10rpx;height: 350rpx;">
-			<swiper-item v-for="(item,index) in swiper" :key="index" :class="cardCur==index?'cur':''"
-				v-if="TabCur===item.classnum-1">
-				<view class="swiper-item">
-					<image :src="item.swiperimg" mode="aspectFill" style="border-radius: 15rpx;margin-top: 10rpx;">
-					</image>
-					<video :src="item.url" autoplay loop muted :show-play-btn="false" :controls="false"
-						objectFit="cover" v-if="item.type=='video'"></video>
-				</view>
-			</swiper-item>
-		</swiper>
-
-
-		<view class="" style="font-size: 40rpx;font-weight: 600rpx; margin-left: 40rpx; margin-top: 20rpx;">
-			热门推荐
-		</view>
-		<view class=" video" v-if="TabCur===0">
-
-
-
-			<view class="video-item" v-for="(item,index) in videolist" :key="index"
-				style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
-				<view class="">
-					<navigator :url="'/pages/videofull/videofull?id='+item._id">
-						<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
-						<image :src="item.imgList[0]" mode=""
-							style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+			<swiper :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true" :circular="true" :autoplay="true"
+				interval="5000" duration="500" @change="cardSwiper" indicator-color="#8799a3"
+				indicator-active-color="#0081ff" style="margin-left: 10rpx;height: 350rpx;">
+				<swiper-item v-for="(item,index) in swiper" :key="index" :class="cardCur==index?'cur':''"
+					v-if="TabCur===item.classnum-1">
+					<view class="swiper-item">
+						<image :src="item.swiperimg" mode="aspectFill" style="border-radius: 15rpx;margin-top: 10rpx;">
 						</image>
+						<video :src="item.url" autoplay loop muted :show-play-btn="false" :controls="false"
+							objectFit="cover" v-if="item.type=='video'"></video>
+					</view>
+				</swiper-item>
+			</swiper>
 
 
-						<view class="title"
-							style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
-							{{item.title}}
-						</view>
-					</navigator>
+			<view class="" style="font-size: 40rpx;font-weight: 600rpx; margin-left: 40rpx; margin-top: 20rpx;">
+				热门推荐
+			</view>
+			<view class=" video" v-if="TabCur===0">
+
+
+
+				<view class="video-item" v-for="(item,index) in videolist" :key="index"
+					style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
+					<view class="">
+						<navigator :url="'/pages/videofull/videofull?id='+item._id">
+							<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
+							<image :src="item.imgList[0]" mode=""
+								style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+							</image>
+
+
+							<view class="title"
+								style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
+								{{item.title}}
+							</view>
+						</navigator>
+					</view>
+
 				</view>
 
 			</view>
-
-		</view>
-		<view class=" video" v-if="TabCur!=0">
+			<view class=" video" v-if="TabCur!=0">
 
 
 
-			<view class="video-item" v-for="(item,index) in typevlog" :key="index"
-				style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
-				<view class="">
-					<navigator :url="'/pages/videofull/videofull?id='+item._id">
-						<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
-						<image :src="item.imgList[0]" mode=""
-							style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
-						</image>
+				<view class="video-item" v-for="(item,index) in typevlog" :key="index"
+					style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
+					<view class="">
+						<navigator :url="'/pages/videofull/videofull?id='+item._id">
+							<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
+							<image :src="item.imgList[0]" mode=""
+								style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+							</image>
 
 
-						<view class="title"
-							style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
-							{{item.title}}
-						</view>
-					</navigator>
+							<view class="title"
+								style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
+								{{item.title}}
+							</view>
+						</navigator>
+					</view>
+
 				</view>
 
 			</view>
-
 		</view>
+		<view class="guessyourloke" v-for="(item,index) in allArea" :key="index"
+			style="position: absolute;left: 18%; background-color: #fff;width: 55%; border-radius: 4rpx;border: 1rpx solid darkgrey;margin-top: -10rpx;font-size: 30rpx;">
+			<navigator :url="`/pages/videofull/videofull?id=${item._id}`">
+				<view class="title" v-html="item.addressHtml" style="margin-left: 50rpx;">
 
+					<view class="cu-item" :class="menuArrow?'arrow':''">
+
+						<text class="cuIcon-discoverfill text-orange"></text>
+
+					</view>
+
+
+
+				</view>
+			</navigator>
+		</view>
 
 	</view>
 </template>

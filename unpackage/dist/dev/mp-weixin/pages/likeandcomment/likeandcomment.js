@@ -136,7 +136,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-
+/* WEBPACK VAR INJECTION */(function(uni) {
 
 Object.defineProperty(exports, "__esModule", {
   value: true
@@ -169,12 +169,40 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
-    return {};
+    return {
+      INFO: [],
+      openid: '',
+      allData: []
+    };
+  },
+  onLoad: function onLoad(e) {
+    this.openid = e.openid;
+    this.get();
+  },
+  methods: {
+    get: function get() {
+      var _this = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallLikeComment?openid=' + this.openid,
+        success: function success(res) {
+          console.log(res);
+          _this.INFO = res.data.data.user;
+          _this.allData = res.data.data.allData;
+        }
+      });
+    }
   }
 };
 exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
 
 /***/ }),
 

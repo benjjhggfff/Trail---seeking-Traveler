@@ -191,7 +191,7 @@
 					</navigator>
 				</view>
 				<view class="" style="margin-left: 55rpx;">
-					<navigator url="/pages/likeandcomment/likeandcomment">
+					<navigator :url="`/pages/likeandcomment/likeandcomment?openid=${openid}`">
 						<image src="../../static/images/赞或评论.png" mode=""
 							style="height: 70rpx; width: 80rpx;text-align: center;"></image>
 						<view class="">
