@@ -18,6 +18,11 @@
 					<img :src="author[0].avatarUrl" class="avatar" alt="Avatar"
 						style="margin-top: 20rpx;margin-left: 20rpx;">
 					<div class="username" style="margin-left: 10rpx;margin-top: 35rpx;">{{author[0].nickName}}</div>
+					<view class="" @click="Collect" style="margin-left: 340rpx;margin-top: 20rpx;">
+						<uni-icons :type="islike ? 'star-filled' : 'star'" color="#ffbb4c"
+							size="34"></uni-icons>{{item.like.length}}
+					</view>
+
 				</view>
 			</view>
 
@@ -35,13 +40,13 @@
 
 
 			<!-- 评论区 -->
-			<view class="" style="margin-top:3rpx; background-color: #fff;">
+			<view class="" style="margin-top:3rpx; background-color: #fff;;">
 				<view class="" style="margin-left: 20rpx;">
 					共{{item.comment.length}}条评论
 				</view>
 				<!-- 内容 -->
 				<view class="cu-list menu-avatar" v-for="(itemcomment,index1) in item.comment " :key="index1"
-					style="margin-top: 15rpx;width: 720rpx;">
+					style="margin-top: 15rpx;width: 720rpx;margin-bottom: 30rpx;">
 					<view v-for="(iteminfo,indexinfo) in UserInfo || []" :key="indexinfo">
 						<!-- 判断 -->
 						<view v-if="itemcomment.comment.openid===iteminfo.openid">
@@ -96,31 +101,12 @@
 				</view>
 			</view>
 
-
-			<!-- 输入评论 -->
-			<view class="cu-bar foot input" :style="[{bottom:InputBottom+'px'}]">
-				<view class="" style="height: 60rpx;width: 700rpx; margin-left: 20rpx;display: flex;">
-					<view class="" style="width: 680rpx;border: darkgrey solid 1rpx ; border-radius: 20rpx;">
-						<input class="solid-bottom" :adjust-position="false" :focus="false" maxlength="300"
-							cursor-spacing="10" confirm-type="send" @confirm="deliverComment" :value="content"
-							placeholder="分享你的观点~" style="margin-top: -6rpx;"></input>
-					</view>
-
-					<view class="">
-						<text class="cuIcon-emojifill text-grey" @click="showemoji"
-							style="font-size: 60rpx; margin-left: 20rpx;"></text>
-					</view>
-
-
-				</view>
-
-				<view class="" style="margin-left: -300rpx;">
-
-				</view>
-
-
+			<view class="" style="height: 100rpx;">
 
 			</view>
+
+
+
 			<view class="emoji-picker" v-if="Showemoj" style="height: 400rpx;">
 
 
@@ -134,7 +120,31 @@
 			</view>
 		</view>
 
+		<!-- 输入评论 -->
+		<view class="cu-bar foot input" :style="[{bottom:InputBottom+'px'}]">
+			<view class="" style="height: 60rpx;width: 700rpx; margin-left: 20rpx;display: flex;">
+				<view class="" style="width: 650rpx;border: darkgrey solid 1rpx ; border-radius: 20rpx;">
+					<input class="solid-bottom" :adjust-position="false" :focus="false" maxlength="300"
+						cursor-spacing="10" confirm-type="send" @confirm="deliverComment" :value="content"
+						placeholder="分享你的观点~" style="margin-top: -6rpx;"></input>
+				</view>
 
+				<view class="">
+					<text class="cuIcon-emojifill text-grey" @click="showemoji"
+						style="font-size: 60rpx; margin-left: 20rpx;"></text>
+
+				</view>
+
+
+			</view>
+
+			<view class="" style="margin-left: -300rpx;">
+
+			</view>
+
+
+
+		</view>
 
 	</view>
 
@@ -165,6 +175,7 @@
 				startX: '', //表情左右滑
 				islongPress: false,
 				timer: null,
+				islike: false
 
 			};
 
@@ -173,8 +184,10 @@
 			this.id = e.id
 			this.getArticlie()
 			this.getallUserInfo()
+
 			this.getData();
 			this.getStorageopenid()
+
 		},
 		computed: {
 			emojiList() { //二维数组 每页58个
@@ -191,6 +204,7 @@
 				const value = uni.getStorageSync('openid');
 
 				this.openid = value
+				this.IsCollect()
 
 			},
 			getArticlie() {
@@ -201,6 +215,7 @@
 					success: (res) => {
 						if (res.data && res.data.data) {
 							that.article = res.data.data;
+
 							this.getAuthor();
 						} else {
 							console.error('No data received or data is undefined:', res.data);
@@ -247,6 +262,51 @@
 					// 这里可以添加错误处理逻辑，比如提示用户文章数据无效或未加载
 				}
 			},
+			// 收藏
+
+
+			Collect() {
+				uni.request({
+					method: 'POST',
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/giveAlike',
+					data: {
+						id: this.id,
+						like: {
+							openid: this.openid,
+							comment: this.content,
+							time: this.nowTime
+						}
+					},
+					success: (res) => {
+						this.getArticlie()
+						this.IsCollect()
+					}
+				})
+
+			},
+
+
+
+			// 判断是否收藏
+			IsCollect() {
+				uni.request({
+					method: 'POST',
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeActivityCollect',
+					data: {
+						openid: this.openid,
+						id: this.id,
+					},
+					success: (res) => {
+						console.log(res.data);
+						if (res.data.length) {
+							this.islike = true
+						} else {
+							this.islike = false
+						}
+					}
+				})
+
+			},
 			//评论
 
 			deliverComment(e) {
@@ -281,7 +341,8 @@
 						this.content = ''; // 清空输入框
 
 
-						this.article = res.data.data[0];
+						this.article = res.data.data;
+						this.comment = res.data.data.comment
 
 						this.Showemoj = false;
 					},

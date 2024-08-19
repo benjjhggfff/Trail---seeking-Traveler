@@ -199,6 +199,11 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -248,6 +253,17 @@ var _default = {
       this.mycity = e.detail.value[1];
       this.getWeather();
       this.getWeatherclass();
+    },
+    returnA: function returnA() {
+      var pages = getCurrentPages(); // 当前页
+      var prevPage = pages[pages.length - 2]; //上个页面
+      uni.navigateBack({
+        delta: 1,
+        success: function success() {
+          // 使用 $vm 监听调用 上一页面的 list() 方法
+          console.log('成功');
+        }
+      });
     }
   }
 };

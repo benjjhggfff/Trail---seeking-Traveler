@@ -366,6 +366,13 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -407,7 +414,9 @@ var _default = {
         color: '#ff00ff',
         time: 3
       }],
-      danmuValue: ''
+      danmuValue: '',
+      mycollect: [],
+      mylike: []
     };
   },
   onLoad: function onLoad(e) {
@@ -416,7 +425,9 @@ var _default = {
     this.getAllcomment();
     console.log(e);
     this.id = e.id;
-
+    this.getAvlog();
+    this.getMylike();
+    this.getMycollect();
     // this.getList()
     var that = this;
     uni.getSystemInfo({
@@ -425,7 +436,6 @@ var _default = {
         that.statusBarHeight = e.statusBarHeight;
       }
     });
-    this.getAvlog();
   },
   // 弹幕需要
   onReady: function onReady() {
@@ -439,14 +449,82 @@ var _default = {
       // console.log(value);
       this.openid = value;
     },
+    returnA: function returnA() {
+      var pages = getCurrentPages(); // 当前页
+      var prevPage = pages[pages.length - 2]; //上个页面
+      uni.navigateBack({
+        delta: 1,
+        success: function success() {
+          // 使用 $vm 监听调用 上一页面的 list() 方法
+          console.log('成功');
+        }
+      });
+    },
+    // 获取我的点赞信息
+    getMylike: function getMylike() {
+      // 点赞时
+
+      var that = this;
+      uni.request({
+        method: 'POST',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgevolglikeson',
+        data: {
+          openid: this.openid
+        },
+        success: function success(res) {
+          // console.log(res);
+          that.mylike = res.data.like;
+          that.videolist.forEach(function (videolist) {
+            // 假设初始状态为未点赞
+            videolist.islike = false;
+
+            // 检查是否存在于 res.data 中的点赞记录
+            var likeExists = that.mylike.some(function (like) {
+              return like.id === videolist._id;
+            });
+            if (likeExists) {
+              videolist.islike = true;
+            }
+          });
+        }
+      });
+    },
+    // 获取我的点赞信息
+    getMycollect: function getMycollect() {
+      var _this = this;
+      // 点赞时
+
+      var that = this;
+      uni.request({
+        method: 'POST',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgevolglikeson',
+        data: {
+          openid: this.openid
+        },
+        success: function success(res) {
+          // console.log(res);
+
+          that.mycollect = res.data.collect;
+          _this.videolist.forEach(function (videolist) {
+            videolist.iscollect = false;
+            var lcollectExists = that.mycollect.some(function (collect) {
+              return collect.id === videolist._id;
+            });
+            if (lcollectExists) {
+              videolist.iscollect = true;
+            }
+          });
+        }
+      });
+    },
     // 获取点击的视频
     getAvlog: function getAvlog() {
-      var _this = this;
+      var _this2 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getAvlog?_id=' + this.id,
         success: function success(res) {
-          _this.videolist = res.data.data;
-          _this.getvlog();
+          _this2.videolist = res.data.data;
+          _this2.getvlog();
         },
         fail: function fail(err) {
           console.log(err);
@@ -454,7 +532,7 @@ var _default = {
       });
     },
     getvlog: function getvlog() {
-      var _this2 = this;
+      var _this3 = this;
       var that = this;
       uni.request({
         method: 'POST',
@@ -463,8 +541,10 @@ var _default = {
           console.log(res);
           // 将获取到的视频数据遍历并添加到 videolist 中
           res.data.forEach(function (video) {
-            if (video._id !== _this2._id) {
+            if (video._id !== _this3.id) {
               that.videolist.push(video);
+              _this3.getMylike();
+              _this3.getMycollect();
             }
           });
         },
@@ -586,18 +666,18 @@ var _default = {
     },
     //获取用户信息
     getuserInfo: function getuserInfo() {
-      var _this3 = this;
+      var _this4 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallvloguser',
         success: function success(res) {
           console.log(res);
-          _this3.alluserInfo = res.data.data.users;
+          _this4.alluserInfo = res.data.data.users;
         }
       });
     },
     //点赞视频
     givelike: function givelike(e) {
-      var _this4 = this;
+      var _this5 = this;
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       if (!timeStr) {
         console.error('Failed to get date time string');
@@ -618,13 +698,14 @@ var _default = {
         },
         success: function success(res) {
           console.log(res);
-          _this4.videolist = res.data.data.vlog.data;
+          _this5.videolist = res.data.data.vlog.data;
+          _this5.getMylike();
         }
       });
     },
     // 收藏
     collectVlog: function collectVlog(e) {
-      var _this5 = this;
+      var _this6 = this;
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       if (!timeStr) {
         console.error('Failed to get date time string');
@@ -642,17 +723,18 @@ var _default = {
         },
         success: function success(res) {
           console.log(res);
-          _this5.videolist = res.data.data.vlog.data;
+          _this6.videolist = res.data.data.vlog.data;
+          _this6.getMycollect();
         }
       });
     },
     // 获取所有评论
     getAllcomment: function getAllcomment() {
-      var _this6 = this;
+      var _this7 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallVlogcomment',
         success: function success(res) {
-          _this6.Comment = res.data.data;
+          _this7.Comment = res.data.data;
         }
       });
     },
@@ -661,7 +743,7 @@ var _default = {
     },
     // 评论
     addcomment: function addcomment(e) {
-      var _this7 = this;
+      var _this8 = this;
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       if (!timeStr) {
         console.error('Failed to get date time string');
@@ -682,9 +764,9 @@ var _default = {
         },
         success: function success(res) {
           console.log(res);
-          _this7.Comment = res.data.data.comment.data;
-          _this7.videolist = res.data.data.vlog.data;
-          _this7.comment = '';
+          _this8.Comment = res.data.data.comment.data;
+          _this8.videolist = res.data.data.vlog.data;
+          _this8.comment = '';
         }
       });
     }

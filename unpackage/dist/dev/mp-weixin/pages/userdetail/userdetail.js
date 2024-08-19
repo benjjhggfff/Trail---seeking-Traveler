@@ -286,10 +286,13 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
+//
 var _default = {
   data: function data() {
     return {
       TabCur: '',
+      show: '',
       avatarUrl: '',
       nickName: '',
       openid: '',
@@ -317,6 +320,7 @@ var _default = {
     this.nickName = e.nickName;
     this.openid = e.openid;
     this.getmydetail();
+    this.judgeflow();
     this.getvlog();
     this.getmyloke();
     this.getmycollect();
@@ -374,6 +378,7 @@ var _default = {
     },
     //关注
     addfirend: function addfirend() {
+      var _this4 = this;
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       if (!timeStr) {
         console.error('Failed to get date time string');
@@ -389,6 +394,8 @@ var _default = {
           time: this.nowTime
         },
         success: function success(res) {
+          _this4.getmydetail();
+          _this4.judgeflow();
           console.log(res);
           uni.showToast({
             icon: 'none',
@@ -397,21 +404,40 @@ var _default = {
         }
       });
     },
+    judgeflow: function judgeflow() {
+      var _this5 = this;
+      uni.request({
+        method: 'POST',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeflow',
+        data: {
+          useropenidB: this.openidB,
+          useropenidA: this.openid
+        },
+        success: function success(res) {
+          console.log("judge", res.data);
+          if (res.data == "关注") {
+            _this5.show = 1;
+          } else {
+            _this5.show = 0;
+          }
+        }
+      });
+    },
     getinfodetail: function getinfodetail() {
-      var _this4 = this;
+      var _this6 = this;
       console.log('hhhhhhh');
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getSingleUser?openid=' + this.openid,
         success: function success(res) {
           console.log(res.data);
-          _this4.UserInfo = res.data.data[0];
-          _this4.avatarUrl = res.data.data[0].avatarUrl;
-          _this4.nickName = res.data.data[0].nickName;
+          _this6.UserInfo = res.data.data[0];
+          _this6.avatarUrl = res.data.data[0].avatarUrl;
+          _this6.nickName = res.data.data[0].nickName;
         }
       });
     },
     startchat: function startchat() {
-      var _this5 = this;
+      var _this7 = this;
       uni.request({
         method: 'POST',
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/createrecorewithfriend',
@@ -421,21 +447,21 @@ var _default = {
         },
         success: function success(res) {
           uni.navigateTo({
-            url: '/pages/chat/chat?nickName=' + _this5.nickName + '&&openid=' + _this5.openid + '&&avatarUrl=' + _this5.avatarUrl
+            url: '/pages/chat/chat?nickName=' + _this7.nickName + '&&openid=' + _this7.openid + '&&avatarUrl=' + _this7.avatarUrl
           });
         }
       });
     },
     getmydetail: function getmydetail() {
-      var _this6 = this;
+      var _this8 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getwholikemyVlog?openid=' + this.openid,
         success: function success(res) {
           console.log(res);
-          _this6.like = res.data.like;
-          _this6.myfollow = res.data.myfollow;
-          _this6.myfun = res.data.myfun;
-          _this6.myfriend = res.data.myfriend;
+          _this8.like = res.data.like;
+          _this8.myfollow = res.data.myfollow;
+          _this8.myfun = res.data.myfun;
+          _this8.myfriend = res.data.myfriend;
         }
       });
     },

@@ -39,7 +39,8 @@
 					截止时间
 				</view>
 				<view class="cu-tag round bg-blue light" style="margin-left: 10rpx;font-size: 30rpx;">
-					{{activity.delinetime}}</view>
+					{{activity.delinetime}}
+				</view>
 
 
 
@@ -49,21 +50,24 @@
 					招募人数
 				</view>
 				<view class="cu-tag round bg-blue  light" style="margin-left: 10rpx;font-size: 30rpx;">
-					{{activity.allpeople}}</view>
+					{{activity.allpeople}}
+				</view>
 			</view>
 			<view class="" style="margin-top: 20rpx;display: flex;margin-top: 20rpx;margin-left: 30rpx;">
 				<view class="delineTime">
 					出游时间
 				</view>
 				<view class="cu-tag round bg-blue  light" style="margin-left: 10rpx;font-size: 30rpx;">
-					{{activity.starttime}}-{{activity.endtime}}</view>
+					{{activity.starttime}}-{{activity.endtime}}
+				</view>
 			</view>
 			<view class="" style="margin-top: 20rpx;display: flex;margin-top: 20rpx;margin-left: 30rpx;">
 				<view class="delineTime" style="margin-top: 5rpx;">
 					人均花销约
 				</view>
 				<view class="cu-tag round bg-blue  light" style="margin-left: 10rpx;font-size: 30rpx;">
-					{{activity.peoplemoney}}</view>
+					{{activity.peoplemoney}}
+				</view>
 			</view>
 			<view class="" style="margin-top: 20rpx;display: flex;margin-top: 60rpx;margin-left: 30rpx;">
 				<view class="delineTime" style="width: 120rpx;">
@@ -95,7 +99,7 @@
 				<button class="" style="background-color:#fff;width: 362rpx;" @tap="showModal"
 					data-target="viewModal">我要报名&nbsp;{{joinpeople.length}}</button>
 				<button class="" @click="collection"
-					style="background-color:#fff ;width: 362rpx;">收藏&nbsp;{{collectionlength}}</button>
+					style="background-color:#fff ;width: 362rpx;">收藏&nbsp;{{activity.collect}}</button>
 			</view>
 
 
@@ -192,7 +196,7 @@
 				sex: '',
 				nowTime: '',
 				joinpeople: [],
-				collectionlength: 0
+				collectionlength: 0,
 
 			};
 		},

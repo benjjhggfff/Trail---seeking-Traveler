@@ -1,5 +1,7 @@
 {
   "navigationBarTitleText": "我的收藏",
   "enablePullDownRefresh": false,
-  "usingComponents": {}
+  "usingComponents": {
+    "pubu": "/components/TPlus-waterfall/TPlus-waterfall"
+  }
 }

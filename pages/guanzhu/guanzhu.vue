@@ -21,7 +21,7 @@
 				</navigator>
 			</view>
 		</view>
-		<view class="myattention" v-if="TabCur==1">
+		<view class="myattention" v-if="TabCur==1" v-for="(mylikeitem,mylikeindex) in mylike" :key="mylikeindex">
 			<view class="title">
 				我的关注
 			</view>
@@ -105,6 +105,7 @@
 				<image src="../../static/images/背景.jpg" mode=""
 					style="height: 400rpx;width: 740rpx; border-radius: 10rpx; margin-left: 5rpx;"></image>
 			</view>
+
 			<view class="myattention" v-if="TabCur==0" v-for="(item,index) in article" :key="index">
 				<!-- 判读是不是我的文章 -->
 				<view class="cu-list menu-avatar" v-if="item.openid===openid">
@@ -151,9 +152,11 @@
 								</view>
 								<view class="text-gray text-sm text-right padding" style="margin-left: 150rpx;">
 
-									<text class="cuIcon-appreciatefill margin-lr-xs" style="font-size: 50rpx;"
-										:data-authoropenid="item.openid" :data-articleid="item._id"
-										@click="givelike"></text> {{item.like}}
+									<text
+										:class="[ 'margin-lr-xs', item.islike? 'cuIcon-appreciatefill' : 'cuIcon-appreciate'  ]"
+										style="font-size: 50rpx;" :data-authoropenid="item.openid"
+										:data-articleid="item._id" @click="givelike(item)"></text>
+									{{item.like}}
 									<text class="cuIcon-messagefill margin-lr-xs"
 										style="font-size: 50rpx;margin-left: 30rpx;"></text> {{item.comment}}
 
@@ -212,7 +215,8 @@
 				<view class="cu-list menu-avatar">
 					<view class="" v-for="(item2,index1) in alluserinfo" :key="index1">
 						<!-- 我的信息 -->
-						<view class="" v-if="item2.openid===item.openid&&item.status===1">
+						<view class="" v-if="item2.openid===item.openid&&item.status===1"
+							v-for="(mylikeitem,mylikeindex) in mylike" :key="mylikeindex">
 							<view style="display: flex;">
 								<navigator
 									:url="`/pages/userdetail/userdetail?openid=${item.openid}&&nickName=${item.nickName}&&avatarUrl=${item.avatarUrl}`">
@@ -257,9 +261,11 @@
 								</view>
 								<view class="text-gray text-sm text-right padding" style="margin-left: 150rpx;">
 
-									<text class="cuIcon-appreciatefill margin-lr-xs" style="font-size: 50rpx;"
-										:data-authoropenid="item.openid" :data-articleid="item._id"
-										@click="givelike"></text> {{item.like}}
+									<text
+										:class="[ 'margin-lr-xs',item.islike? 'cuIcon-appreciatefill' : 'cuIcon-appreciate'  ]"
+										style="font-size: 50rpx;" :data-authoropenid="item.openid"
+										:data-articleid="item._id" @click="givelike"></text>
+									{{item.like}}
 									<text class="cuIcon-messagefill margin-lr-xs"
 										style="font-size: 50rpx;margin-left: 30rpx;"></text> {{item.comment}}
 
@@ -309,6 +315,7 @@
 		data() {
 			return {
 				nowTime: '',
+				mylike: [], //我的点赞信息
 				TabCur: 0,
 				scrollLeft: 0,
 				article: [],
@@ -379,6 +386,7 @@
 					iconColor: '#fff'
 				},
 				is_color_type: false,
+				newarticle: []
 
 
 			}
@@ -389,11 +397,13 @@
 			this.screenHeight = uni.getSystemInfoSync().screenHeight;
 		},
 		onLoad() {
-			this.getData(),
-				this.getalluserinfo()
+			this.getData()
+			this.getalluserinfo()
+
 			this.getStorage()
 			this.getallcomment()
 			this.getnewuser()
+			this.getMylike()
 		},
 		methods: {
 			tabSelect(e) {
@@ -410,6 +420,7 @@
 				const value = uni.getStorageSync('openid');
 				console.log(value);
 				this.openid = value
+
 			},
 			//获取我和所有的动态
 			getData() {
@@ -425,6 +436,7 @@
 						// 请求成功处理
 						console.log('请求成功，返回数据：', response);
 						this.article = response.data
+						this.newarticle = response.data
 					},
 					fail: (error) => {
 						// 请求失败处理
@@ -450,7 +462,42 @@
 			cardSwiper(e) {
 				this.cardCur = e.detail.current
 			},
-			//获取所有用户
+			// 获取我的点赞信息
+			getMylike() {
+				// 点赞时
+
+				let that = this
+				uni.request({
+					method: 'POST',
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeDongtaiLike',
+					data: {
+						openid: this.openid
+					},
+					success: (res) => {
+						// console.log(res);
+						that.mylike = res.data
+
+						that.newarticle.forEach(newarticle => {
+							// 假设初始状态为未点赞
+							newarticle.islike = false;
+
+							// 检查是否存在于 res.data 中的点赞记录
+							const likeExists = that.mylike.some(like => like.id === newarticle._id);
+							if (likeExists) {
+								newarticle.islike = true;
+							}
+						});
+					},
+
+
+				})
+
+				this.article = this.newarticle
+			},
+
+
+			// 遍历 this.article 并设置 islike 属性
+
 			getnewuser() {
 				uni.request({
 					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getuser',
@@ -501,7 +548,13 @@
 				})
 			},
 			//点赞
-			givelike(e) {
+			givelike(article) {
+				// if (article.islike) {
+				// 	this.article.islike = !article.islike
+				// } else {
+				// 	this.article.islike = !article.islike
+				// }
+
 				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
 				if (!timeStr) {
 					console.error('Failed to get date time string');
@@ -509,8 +562,9 @@
 				}
 				this.nowTime = timeStr.split(',')[0];
 
-				var authoropenid = e.target.dataset.authoropenid;
-				var articleid = e.target.dataset.articleid;
+				var authoropenid = article.openid;
+				var articleid = article._id;
+
 
 				uni.request({
 					method: "POST",
@@ -524,7 +578,11 @@
 
 					},
 					success: (res) => {
+						console.log('点赞', res);
 						this.article = res.data.data.article.data
+						this.newarticle = res.data.data.article.data
+						this.getMylike()
+
 					}
 				})
 			},

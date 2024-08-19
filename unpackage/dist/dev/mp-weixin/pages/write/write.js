@@ -279,6 +279,13 @@ var _amapWx2 = _interopRequireDefault(__webpack_require__(/*! @/amap-wx.130.js *
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 // import uniIcons from "@/uni_modules/uni-icons/components/uni-icons/uni-icons.vue";
 var _default = {
   data: function data() {
@@ -431,11 +438,11 @@ var _default = {
           location: loc,
           success: function success(data) {
             //成功回调
-            // console.log('地址解析',data)
+            console.log('地址解析', data);
             that.startPoint.name = data[0].name;
             that.startPoint.address = data[0].desc;
-            console.log(data[0].regeocodeData.addressComponent.city);
             that.mycity = data[0].regeocodeData.addressComponent.city;
+            that.district = data[0].regeocodeData.addressComponent.district;
             that.initMap();
             that.getWeather();
           },

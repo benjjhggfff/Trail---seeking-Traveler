@@ -17,9 +17,11 @@
 				</image>
 				<text
 					style="color: #fff; margin-top: -110rpx; margin-left: 250rpx; font-weight: 700; font-size: 42rpx;">{{nickName}}</text>
-				<view class="" style="margin-top: -100rpx; margin-left: 20rpx; ">
-					<button v-if="openidB!=openid" @click="addfirend" size="mini"
+				<view class="" style="margin-top: -100rpx; margin-left: 20rpx; " v-if="openidB!=openid">
+					<button @click="addfirend" size="mini" v-if="!show"
 						style="height: 45rpx;text-align: center; ">关注</button>
+					<button @click="addfirend" size="mini" style="height: 45rpx;text-align: center; "
+						v-if="show">已关注</button>
 				</view>
 			</view>
 			<view class="inter" style="margin-left: 10rpx; margin-top: 20rpx;">
@@ -147,6 +149,7 @@
 		data() {
 			return {
 				TabCur: '',
+				show: '',
 				avatarUrl: '',
 				nickName: '',
 				openid: '',
@@ -181,6 +184,7 @@
 			this.nickName = e.nickName
 			this.openid = e.openid
 			this.getmydetail()
+			this.judgeflow()
 			this.getvlog()
 			this.getmyloke()
 			this.getmycollect()
@@ -260,6 +264,8 @@
 
 					},
 					success: (res) => {
+						this.getmydetail()
+						this.judgeflow()
 						console.log(res);
 						uni.showToast({
 							icon: 'none',
@@ -269,6 +275,33 @@
 				})
 
 			},
+			judgeflow() {
+
+				uni.request({
+					method: 'POST',
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeflow',
+					data: {
+						useropenidB: this.openidB,
+						useropenidA: this.openid,
+
+
+					},
+					success: (res) => {
+
+						console.log("judge", res.data);
+
+						if (res.data == "关注") {
+							this.show = 1
+						} else {
+							this.show = 0
+						}
+
+
+					}
+				})
+
+			},
+
 			getinfodetail() {
 				console.log('hhhhhhh');
 				uni.request({

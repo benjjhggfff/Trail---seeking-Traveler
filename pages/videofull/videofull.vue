@@ -18,7 +18,12 @@
 						style="width: 750rpx;height: 100vh;align-items: center;" mode="widthFix" id="myVideo"
 						:danmu-list="danmuList" :enable-danmu="true" :danmu-btn='true'>
 						<cover-view @click="isDrawerShow=false" @tap.stop="" style="height: 500rpx;">
-
+							<view class="" @click="returnA"
+								style="margin-top: 0rpx;position: absolute;top: 40rpx;left: 10rpx;">
+								<image src="/static/images/上一步.png" mode=""
+									style="width: 85rpx;height: 85rpx;margin-left: 0rpx;">
+								</image>
+							</view>
 						</cover-view>
 						<cover-view>
 
@@ -47,7 +52,8 @@
 									<!-- 点赞 -->
 									<cover-view @click="givelike" :data-authoropenid="item.openid"
 										:data-vlogid="item._id">
-										<uni-icons type="heart" color="#ff6f43" size="34"></uni-icons>
+										<uni-icons :type="item.islike ? 'hand-up-filled' : 'hand-up'" color="#ff6f43"
+											size="34"></uni-icons>
 										<view class="">
 											{{item.like}}
 										</view>
@@ -63,7 +69,8 @@
 									</cover-view>
 									<!-- 收藏 -->
 									<cover-view @click="collectVlog" :data-vlogid="item._id">
-										<uni-icons type="star" color="#ffbb4c" size="34"></uni-icons>
+										<uni-icons :type="item.iscollect ? 'star-filled' : 'star'" color="#ffbb4c"
+											size="34"></uni-icons>
 										<view class="">
 											{{item.collect}}
 										</view>
@@ -237,6 +244,8 @@
 					}
 				],
 				danmuValue: '',
+				mycollect: [],
+				mylike: [],
 
 			}
 		},
@@ -246,7 +255,9 @@
 			this.getAllcomment()
 			console.log(e);
 			this.id = e.id;
-
+			this.getAvlog();
+			this.getMylike()
+			this.getMycollect()
 			// this.getList()
 			let that = this
 			uni.getSystemInfo({
@@ -265,8 +276,9 @@
 
 				}
 			})
-			this.getAvlog();
+
 		},
+
 		// 弹幕需要
 		onReady() {
 			// #ifndef MP-ALIPAY
@@ -288,6 +300,86 @@
 				const value = uni.getStorageSync('openid');
 				// console.log(value);
 				this.openid = value
+			},
+			returnA() {
+				var pages = getCurrentPages(); // 当前页
+				var prevPage = pages[pages.length - 2]; //上个页面
+				uni.navigateBack({
+					delta: 1,
+					success() {
+						// 使用 $vm 监听调用 上一页面的 list() 方法
+						console.log('成功');
+					}
+				})
+			},
+			// 获取我的点赞信息
+			getMylike() {
+				// 点赞时
+
+				let that = this
+				uni.request({
+					method: 'POST',
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgevolglikeson',
+					data: {
+						openid: this.openid
+					},
+					success: (res) => {
+						// console.log(res);
+						that.mylike = res.data.like
+
+
+						that.videolist.forEach(videolist => {
+							// 假设初始状态为未点赞
+							videolist.islike = false;
+
+							// 检查是否存在于 res.data 中的点赞记录
+							const likeExists = that.mylike.some(like => like.id === videolist._id);
+							if (likeExists) {
+								videolist.islike = true;
+							}
+						});
+
+
+					},
+
+
+				})
+
+
+			},
+			// 获取我的点赞信息
+			getMycollect() {
+				// 点赞时
+
+				let that = this
+				uni.request({
+					method: 'POST',
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgevolglikeson',
+					data: {
+						openid: this.openid
+					},
+					success: (res) => {
+						// console.log(res);
+
+						that.mycollect = res.data.collect
+
+
+
+						this.videolist.forEach(videolist => {
+							videolist.iscollect = false;
+							const lcollectExists = that.mycollect.some(collect => collect.id ===
+								videolist
+								._id);
+							if (lcollectExists) {
+								videolist.iscollect = true;
+							}
+						})
+					},
+
+
+				})
+
+
 			},
 
 			// 获取点击的视频
@@ -313,8 +405,10 @@
 						console.log(res);
 						// 将获取到的视频数据遍历并添加到 videolist 中
 						res.data.forEach(video => {
-							if (video._id !== this._id) {
+							if (video._id !== this.id) {
 								that.videolist.push(video);
+								this.getMylike()
+								this.getMycollect()
 							}
 
 						});
@@ -477,6 +571,7 @@
 					success: (res) => {
 						console.log(res);
 						this.videolist = res.data.data.vlog.data
+						this.getMylike()
 					}
 				})
 			},
@@ -500,6 +595,7 @@
 					success: (res) => {
 						console.log(res);
 						this.videolist = res.data.data.vlog.data
+						this.getMycollect()
 					}
 				})
 			},

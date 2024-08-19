@@ -11,6 +11,9 @@
 
 		<!-- 游记 -->
 		<view class="" v-if="TabCur===0">
+			<view class="">
+				<pubu ref='waterfall' :list='requiredData' :user='alluer'></pubu>
+			</view>
 
 		</view>
 		<!-- 景点 -->
@@ -42,7 +45,13 @@
 </template>
 
 <script>
+	import pubu from '@/components/TPlus-waterfall/TPlus-waterfall.vue';
 	export default {
+		components: {
+
+			pubu
+
+		},
 		data() {
 			return {
 				openid: '',
@@ -59,26 +68,38 @@
 						name: "活动"
 					}
 
-				]
+				],
+				UserInfo: [],
+
+				list: [],
+				imgArr: [],
+				requiredData: [], // 存放模拟加载的数据,
 
 
 			};
 		},
 		onLoad(e) {
 			this.openid = e.openid
-			this.getmyactivity();
+			this.getmyactivity()
+			this.getArtcles(e.openid)
+			setTimeout(() => {
+				this.list = this.requiredData;
+
+			}, 500)
 
 		},
 		methods: {
-			// getArtcles() {
-			// 	uni.request({
-			// 		url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/get/get",
-			// 		success: (res) => {
-			// 			console.log(res);
-			// 			this.Artcles = res.data.data
-			// 		}
-			// 	})
-			// },
+			getArtcles(openid) {
+
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyCollectArticle?openid=' +
+						openid,
+					success: (res) => {
+						console.log(res);
+						this.requiredData = res.data
+					}
+				})
+			},
 			getmyactivity() {
 				uni.request({
 					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyCollectAcivity?openid=' +
@@ -88,6 +109,7 @@
 						this.acivity = res.data
 					}
 				})
+				this.getArtcles(this.openid)
 			},
 			tabSelect(e) {
 				this.TabCur = e.currentTarget.dataset.id;

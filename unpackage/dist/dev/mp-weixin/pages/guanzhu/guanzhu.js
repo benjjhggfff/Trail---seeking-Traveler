@@ -126,50 +126,57 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  var l2 =
-    _vm.TabCur == 1
-      ? _vm.__map(_vm.article, function (item, index) {
-          var $orig = _vm.__get_orig(item)
-          var l1 =
-            _vm.TabCur == 1 && item.openid === _vm.openid
-              ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
-                  var $orig = _vm.__get_orig(item2)
-                  var l0 =
-                    item2.openid === _vm.openid && item.status === 1
-                      ? _vm.__map(item.imgList, function (item3, index2) {
-                          var $orig = _vm.__get_orig(item3)
-                          var g0 = item3.imgList.length
-                          var g1 = !(g0 === 1) ? item3.imgList.length : null
-                          var m0 = _vm.screenWidthHeight(item3.imgList)
-                          return {
-                            $orig: $orig,
-                            g0: g0,
-                            g1: g1,
-                            m0: m0,
-                          }
-                        })
-                      : null
-                  return {
-                    $orig: $orig,
-                    l0: l0,
-                  }
-                })
-              : null
-          return {
-            $orig: $orig,
-            l1: l1,
-          }
-        })
-      : null
-  var l5 =
+  var l3 = _vm.__map(_vm.mylike, function (mylikeitem, mylikeindex) {
+    var $orig = _vm.__get_orig(mylikeitem)
+    var l2 =
+      _vm.TabCur == 1
+        ? _vm.__map(_vm.article, function (item, index) {
+            var $orig = _vm.__get_orig(item)
+            var l1 =
+              _vm.TabCur == 1 && item.openid === _vm.openid
+                ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
+                    var $orig = _vm.__get_orig(item2)
+                    var l0 =
+                      item2.openid === _vm.openid && item.status === 1
+                        ? _vm.__map(item.imgList, function (item3, index2) {
+                            var $orig = _vm.__get_orig(item3)
+                            var g0 = item3.imgList.length
+                            var g1 = !(g0 === 1) ? item3.imgList.length : null
+                            var m0 = _vm.screenWidthHeight(item3.imgList)
+                            return {
+                              $orig: $orig,
+                              g0: g0,
+                              g1: g1,
+                              m0: m0,
+                            }
+                          })
+                        : null
+                    return {
+                      $orig: $orig,
+                      l0: l0,
+                    }
+                  })
+                : null
+            return {
+              $orig: $orig,
+              l1: l1,
+            }
+          })
+        : null
+    return {
+      $orig: $orig,
+      l2: l2,
+    }
+  })
+  var l6 =
     _vm.TabCur == 0
       ? _vm.__map(_vm.article, function (item, index) {
           var $orig = _vm.__get_orig(item)
-          var l4 =
+          var l5 =
             _vm.TabCur == 0 && item.openid === _vm.openid
               ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
                   var $orig = _vm.__get_orig(item2)
-                  var l3 =
+                  var l4 =
                     item2.openid === _vm.openid && item.status === 1
                       ? _vm.__map(item.imgList, function (item3, index2) {
                           var $orig = _vm.__get_orig(item3)
@@ -186,48 +193,58 @@ var render = function () {
                       : null
                   return {
                     $orig: $orig,
-                    l3: l3,
+                    l4: l4,
                   }
                 })
               : null
           return {
             $orig: $orig,
-            l4: l4,
+            l5: l5,
           }
         })
       : null
-  var l8 =
+  var l10 =
     _vm.TabCur == 2
       ? _vm.__map(_vm.article, function (item, index) {
           var $orig = _vm.__get_orig(item)
-          var l7 =
+          var l9 =
             _vm.TabCur == 2
               ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
                   var $orig = _vm.__get_orig(item2)
-                  var l6 =
-                    item2.openid === item.openid && item.status === 1
-                      ? _vm.__map(item.imgList, function (item3, index2) {
-                          var $orig = _vm.__get_orig(item3)
-                          var g4 = item3.imgList.length
-                          var g5 = !(g4 === 1) ? item3.imgList.length : null
-                          var m2 = _vm.screenWidthHeight(item3.imgList)
-                          return {
-                            $orig: $orig,
-                            g4: g4,
-                            g5: g5,
-                            m2: m2,
-                          }
-                        })
-                      : null
+                  var l8 = _vm.__map(
+                    _vm.mylike,
+                    function (mylikeitem, mylikeindex) {
+                      var $orig = _vm.__get_orig(mylikeitem)
+                      var l7 =
+                        item2.openid === item.openid && item.status === 1
+                          ? _vm.__map(item.imgList, function (item3, index2) {
+                              var $orig = _vm.__get_orig(item3)
+                              var g4 = item3.imgList.length
+                              var g5 = !(g4 === 1) ? item3.imgList.length : null
+                              var m2 = _vm.screenWidthHeight(item3.imgList)
+                              return {
+                                $orig: $orig,
+                                g4: g4,
+                                g5: g5,
+                                m2: m2,
+                              }
+                            })
+                          : null
+                      return {
+                        $orig: $orig,
+                        l7: l7,
+                      }
+                    }
+                  )
                   return {
                     $orig: $orig,
-                    l6: l6,
+                    l8: l8,
                   }
                 })
               : null
           return {
             $orig: $orig,
-            l7: l7,
+            l9: l9,
           }
         })
       : null
@@ -235,9 +252,9 @@ var render = function () {
     {},
     {
       $root: {
-        l2: l2,
-        l5: l5,
-        l8: l8,
+        l3: l3,
+        l6: l6,
+        l10: l10,
       },
     }
   )
@@ -585,10 +602,18 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
       nowTime: '',
+      mylike: [],
+      //我的点赞信息
       TabCur: 0,
       scrollLeft: 0,
       article: [],
@@ -653,7 +678,8 @@ var _default = {
         buttonColor: '#a1ccff',
         iconColor: '#fff'
       },
-      is_color_type: false
+      is_color_type: false,
+      newarticle: []
     };
   },
   mounted: function mounted() {
@@ -661,10 +687,12 @@ var _default = {
     this.screenHeight = uni.getSystemInfoSync().screenHeight;
   },
   onLoad: function onLoad() {
-    this.getData(), this.getalluserinfo();
+    this.getData();
+    this.getalluserinfo();
     this.getStorage();
     this.getallcomment();
     this.getnewuser();
+    this.getMylike();
   },
   methods: {
     tabSelect: function tabSelect(e) {
@@ -699,6 +727,7 @@ var _default = {
           // 请求成功处理
           console.log('请求成功，返回数据：', response);
           _this.article = response.data;
+          _this.newarticle = response.data;
         },
         fail: function fail(error) {
           // 请求失败处理
@@ -723,7 +752,37 @@ var _default = {
     cardSwiper: function cardSwiper(e) {
       this.cardCur = e.detail.current;
     },
-    //获取所有用户
+    // 获取我的点赞信息
+    getMylike: function getMylike() {
+      // 点赞时
+
+      var that = this;
+      uni.request({
+        method: 'POST',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeDongtaiLike',
+        data: {
+          openid: this.openid
+        },
+        success: function success(res) {
+          // console.log(res);
+          that.mylike = res.data;
+          that.newarticle.forEach(function (newarticle) {
+            // 假设初始状态为未点赞
+            newarticle.islike = false;
+
+            // 检查是否存在于 res.data 中的点赞记录
+            var likeExists = that.mylike.some(function (like) {
+              return like.id === newarticle._id;
+            });
+            if (likeExists) {
+              newarticle.islike = true;
+            }
+          });
+        }
+      });
+      this.article = this.newarticle;
+    },
+    // 遍历 this.article 并设置 islike 属性
     getnewuser: function getnewuser() {
       var _this2 = this;
       uni.request({
@@ -775,16 +834,22 @@ var _default = {
       });
     },
     //点赞
-    givelike: function givelike(e) {
+    givelike: function givelike(article) {
       var _this4 = this;
+      // if (article.islike) {
+      // 	this.article.islike = !article.islike
+      // } else {
+      // 	this.article.islike = !article.islike
+      // }
+
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       if (!timeStr) {
         console.error('Failed to get date time string');
         return;
       }
       this.nowTime = timeStr.split(',')[0];
-      var authoropenid = e.target.dataset.authoropenid;
-      var articleid = e.target.dataset.articleid;
+      var authoropenid = article.openid;
+      var articleid = article._id;
       uni.request({
         method: "POST",
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getdongtailike',
@@ -796,7 +861,10 @@ var _default = {
           time: this.nowTime
         },
         success: function success(res) {
+          console.log('点赞', res);
           _this4.article = res.data.data.article.data;
+          _this4.newarticle = res.data.data.article.data;
+          _this4.getMylike();
         }
       });
     },

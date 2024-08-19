@@ -99,16 +99,41 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
 var components
+try {
+  components = {
+    uniIcons: function () {
+      return Promise.all(/*! import() | uni_modules/uni-icons/components/uni-icons/uni-icons */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-icons/components/uni-icons/uni-icons")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-icons/components/uni-icons/uni-icons.vue */ 435))
+    },
+  }
+} catch (e) {
+  if (
+    e.message.indexOf("Cannot find module") !== -1 &&
+    e.message.indexOf(".vue") !== -1
+  ) {
+    console.error(e.message)
+    console.error("1. 排查组件名称拼写是否正确")
+    console.error(
+      "2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"
+    )
+    console.error(
+      "3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件"
+    )
+  } else {
+    throw e
+  }
+}
 var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   var l0 = _vm.__map(_vm.article || [], function (item, index) {
     var $orig = _vm.__get_orig(item)
-    var g0 = item.comment.length
+    var g0 = item.like.length
+    var g1 = item.comment.length
     return {
       $orig: $orig,
       g0: g0,
+      g1: g1,
     }
   })
   _vm.$mp.data = Object.assign(
@@ -303,6 +328,16 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 // import emoKeyboard from '@/components/emoKeyboard.vue';
 var _default = {
   data: function data() {
@@ -324,7 +359,8 @@ var _default = {
       startX: '',
       //表情左右滑
       islongPress: false,
-      timer: null
+      timer: null,
+      islike: false
     };
   },
   onLoad: function onLoad(e) {
@@ -349,6 +385,7 @@ var _default = {
     getStorageopenid: function getStorageopenid() {
       var value = uni.getStorageSync('openid');
       this.openid = value;
+      this.IsCollect();
     },
     getArticlie: function getArticlie() {
       var _this = this;
@@ -406,9 +443,49 @@ var _default = {
         // 这里可以添加错误处理逻辑，比如提示用户文章数据无效或未加载
       }
     },
+    // 收藏
+    Collect: function Collect() {
+      var _this4 = this;
+      uni.request({
+        method: 'POST',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/giveAlike',
+        data: {
+          id: this.id,
+          like: {
+            openid: this.openid,
+            comment: this.content,
+            time: this.nowTime
+          }
+        },
+        success: function success(res) {
+          _this4.getArticlie();
+          _this4.IsCollect();
+        }
+      });
+    },
+    // 判断是否收藏
+    IsCollect: function IsCollect() {
+      var _this5 = this;
+      uni.request({
+        method: 'POST',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeActivityCollect',
+        data: {
+          openid: this.openid,
+          id: this.id
+        },
+        success: function success(res) {
+          console.log(res.data);
+          if (res.data.length) {
+            _this5.islike = true;
+          } else {
+            _this5.islike = false;
+          }
+        }
+      });
+    },
     //评论
     deliverComment: function deliverComment(e) {
-      var _this4 = this;
+      var _this6 = this;
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       if (!timeStr) {
         console.error('Failed to get date time string');
@@ -435,10 +512,11 @@ var _default = {
         },
         success: function success(res) {
           console.log(res.data.data[0]);
-          _this4.content = ''; // 清空输入框
+          _this6.content = ''; // 清空输入框
 
-          _this4.article = res.data.data[0];
-          _this4.Showemoj = false;
+          _this6.article = res.data.data;
+          _this6.comment = res.data.data.comment;
+          _this6.Showemoj = false;
         },
         fail: function fail(err) {
           console.error('Failed to deliver comment:', err);
@@ -452,7 +530,7 @@ var _default = {
     },
     // 删除评论//长按事件
     longpress: function longpress(commentID, id) {
-      var _this5 = this;
+      var _this7 = this;
       var commentID = commentID;
       var id = id;
       console.log(id);
@@ -468,7 +546,7 @@ var _default = {
         },
         success: function success(res) {
           console.log(res);
-          _this5.article = res.data.data;
+          _this7.article = res.data.data;
           uni.showToast({
             icon: 'none',
             title: '删除成功'
@@ -477,19 +555,19 @@ var _default = {
       });
     },
     Touchstart: function Touchstart(e) {
-      var _this6 = this;
+      var _this8 = this;
       var commentID = e.currentTarget.dataset.commentid;
       var id = e.currentTarget.dataset.id;
       console.log(e);
       this.timer = setTimeout(function () {
-        _this6.longpress(commentID, id);
+        _this8.longpress(commentID, id);
       }, 2000);
     },
     Touchend: function Touchend() {
-      var _this7 = this;
+      var _this9 = this;
       clearTimeout(this.timer);
       setTimeout(function () {
-        _this7.islongPress = false;
+        _this9.islongPress = false;
       }, 2000);
     },
     // 表情包相关

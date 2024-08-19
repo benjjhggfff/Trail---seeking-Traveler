@@ -9874,22 +9874,7 @@ var S = "development" === "development",
   k = "true" === undefined || !0 === undefined,
   A = I([]),
   P = "h5" === b ? "web" : "app-plus" === b ? "app" : b,
-  T = I({
-    "address": [
-        "127.0.0.1",
-        "192.168.66.1",
-        "192.168.88.1",
-        "192.168.2.218"
-    ],
-    "debugPort": 9000,
-    "initialLaunchType": "local",
-    "servePort": 7000,
-    "skipFiles": [
-        "<node_internals>/**",
-        "D:/uniapp/HBuilderX.3.99.2023122611/HBuilderX/plugins/unicloud/**/*.js"
-    ]
-}
-),
+  T = I(undefined),
   C = I([{"provider":"aliyun","spaceName":"yurenthefirst","spaceId":"mp-edaf35b6-c97c-4883-aade-1991c67b6058","clientSecret":"ixRSF9j4SqmepGs/JPW0Hg==","endpoint":"https://api.next.bspapp.com"}]) || [],
   x = true;
 var O = "";

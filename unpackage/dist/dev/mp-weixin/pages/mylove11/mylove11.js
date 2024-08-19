@@ -140,50 +140,15 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+var pubu = function pubu() {
+  __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
+    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 407));
+  }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
+};
 var _default = {
+  components: {
+    pubu: pubu
+  },
   data: function data() {
     return {
       openid: '',
@@ -196,32 +161,43 @@ var _default = {
         name: "景点"
       }, {
         name: "活动"
-      }]
+      }],
+      UserInfo: [],
+      list: [],
+      imgArr: [],
+      requiredData: [] // 存放模拟加载的数据,
     };
   },
   onLoad: function onLoad(e) {
+    var _this = this;
     this.openid = e.openid;
     this.getmyactivity();
+    this.getArtcles(e.openid);
+    setTimeout(function () {
+      _this.list = _this.requiredData;
+    }, 500);
   },
   methods: {
-    // getArtcles() {
-    // 	uni.request({
-    // 		url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/get/get",
-    // 		success: (res) => {
-    // 			console.log(res);
-    // 			this.Artcles = res.data.data
-    // 		}
-    // 	})
-    // },
+    getArtcles: function getArtcles(openid) {
+      var _this2 = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyCollectArticle?openid=' + openid,
+        success: function success(res) {
+          console.log(res);
+          _this2.requiredData = res.data;
+        }
+      });
+    },
     getmyactivity: function getmyactivity() {
-      var _this = this;
+      var _this3 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyCollectAcivity?openid=' + this.openid,
         success: function success(res) {
           console.log(res);
-          _this.acivity = res.data;
+          _this3.acivity = res.data;
         }
       });
+      this.getArtcles(this.openid);
     },
     tabSelect: function tabSelect(e) {
       this.TabCur = e.currentTarget.dataset.id;
