@@ -205,6 +205,11 @@ var _default = {
   },
   onLoad: function onLoad(e) {
     this.openid = e.openid;
+    if (e.openid) {
+      uni.navigateTo({
+        url: '/pages/login/login'
+      });
+    }
     this.avatarUrl = e.avatarUrl;
     this.nickName = e.nickName;
     this.getallRecore();

@@ -282,6 +282,9 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -321,6 +324,12 @@ var _default = {
   onLoad: function onLoad() {
     this.getscondnav(), this.getswiper(), this.getvlog();
     this.getStorage();
+  },
+  computed: {
+    visibleItems: function visibleItems() {
+      // 返回 videolist 的前 4 个元素
+      return this.videolist.slice(0, 4);
+    }
   },
   mounted: function mounted() {
     var _this = this;

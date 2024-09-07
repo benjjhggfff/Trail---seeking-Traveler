@@ -102,7 +102,13 @@ var components
 try {
   components = {
     uniNoticeBar: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 414))
+      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 424))
+    },
+    uniSection: function () {
+      return __webpack_require__.e(/*! import() | components/uni-section/uni-section */ "components/uni-section/uni-section").then(__webpack_require__.bind(null, /*! @/components/uni-section/uni-section.vue */ 431))
+    },
+    uniBadge: function () {
+      return __webpack_require__.e(/*! import() | uni_modules/uni-badge/components/uni-badge/uni-badge */ "uni_modules/uni-badge/components/uni-badge/uni-badge").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-badge/components/uni-badge/uni-badge.vue */ 438))
     },
   }
 } catch (e) {
@@ -126,8 +132,8 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  var g0 = _vm.mylightcity.length
-  var g1 = _vm.myActivity.length
+  var g0 = _vm.openid != " " ? _vm.mylightcity.length : null
+  var g1 = _vm.openid != " " ? _vm.myActivity.length : null
   _vm.$mp.data = Object.assign(
     {},
     {
@@ -409,6 +415,103 @@ var _vue = __webpack_require__(/*! vue */ 25);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -416,8 +519,22 @@ var _default = {
       mylightcity: [],
       UserInfo: [],
       myActivity: [],
-      myMakeSignNum: ''
+      myMakeSignNum: '',
+      INFO: '',
+      info: ''
     };
+  },
+  onShow: function onShow() {
+    // 如果页面成为活跃的 tab 页面，启动定时器
+    if (this.isCurrentPage()) {
+      this.startInterval();
+    }
+  },
+  onUnload: function onUnload() {
+    clearInterval(this.clearInterval);
+  },
+  onHide: function onHide() {
+    clearInterval(this.clearInterval);
   },
   onLoad: function onLoad() {
     this.getStorageopenid();
@@ -425,8 +542,87 @@ var _default = {
     this.getmylightcity();
     this.getmyactivity();
     this.myMakesign();
+    this.fetchNewMessages(); // 初始获取聊天记录
+    this.startInterval();
+    this.info = uni.getStorageSync('info');
   },
   methods: {
+    login: function login() {
+      uni.navigateTo({
+        url: '/pages/login/login'
+      });
+    },
+    loginout: function loginout() {
+      uni.setStorage({
+        key: 'UserInfo',
+        data: ' '
+      });
+      uni.setStorage({
+        key: 'openid',
+        data: ' '
+      });
+      uni.setStorage({
+        key: 'Token',
+        data: ' '
+      });
+      uni.setStorage({
+        key: 'expiresIn',
+        data: 1
+      });
+      uni.navigateTo({
+        url: '/pages/login/login'
+      });
+    },
+    fetchNewMessages: function fetchNewMessages() {
+      this.get();
+    },
+    get: function get() {
+      var _this = this;
+      uni.request({
+        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallLikeComment?openid=".concat(this.openid),
+        success: function success(res) {
+          console.log(res);
+          _this.INFO = res.data.data.allData.length;
+        },
+        fail: function fail(err) {
+          console.error('请求失败，请检查网络或服务器状态', err);
+          // 根据需要处理错误，例如提示用户
+        }
+      });
+    },
+    startInterval: function startInterval() {
+      var _this2 = this;
+      if (this.intervalId === null) {
+        this.intervalId = setInterval(function () {
+          _this2.fetchNewMessages();
+        }, 2000); // 每5秒刷新一次聊天记录
+      }
+    },
+    // 清除定时器
+    clearInterval: function (_clearInterval) {
+      function clearInterval() {
+        return _clearInterval.apply(this, arguments);
+      }
+      clearInterval.toString = function () {
+        return _clearInterval.toString();
+      };
+      return clearInterval;
+    }(function () {
+      if (this.intervalId) {
+        clearInterval(this.intervalId);
+        this.intervalId = null;
+      }
+    }),
+    isCurrentPage: function isCurrentPage() {
+      var pages = getCurrentPages();
+      return pages[pages.length - 1] === this;
+    },
+    gotomsg: function gotomsg() {
+      this.info = uni.getStorageSync('info');
+      uni.navigateTo({
+        url: '/pages/likeandcomment/likeandcomment?openid=' + this.openid
+      });
+    },
     //下拉刷新
     onPullDownRefresh: function onPullDownRefresh() {
       console.log('refresh');
@@ -435,59 +631,59 @@ var _default = {
       }, 1000);
     },
     getinfodetail: function getinfodetail() {
-      var _this = this;
+      var _this3 = this;
       console.log('hhh');
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getSingleUser?openid=' + this.openid,
         success: function success(res) {
           console.log(res.data);
-          _this.UserInfo = res.data.data[0];
+          _this3.UserInfo = res.data.data[0];
         }
       });
     },
     getStorageopenid: function getStorageopenid() {
-      var _this2 = this;
+      var _this4 = this;
       var value = uni.getStorageSync('openid');
       this.openid = value;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getSingleUser?openid=' + value,
         success: function success(res) {
           console.log(res.data);
-          _this2.UserInfo = res.data.data[0];
+          _this4.UserInfo = res.data.data[0];
         }
       });
     },
     //我的点亮城市总  数
     getmylightcity: function getmylightcity() {
-      var _this3 = this;
+      var _this5 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmylightcity?openid=' + this.openid,
         success: function success(res) {
           console.log(res);
-          _this3.mylightcity = res.data.data;
+          _this5.mylightcity = res.data.data;
         }
       });
     },
     //我的活动
     getmyactivity: function getmyactivity(value) {
-      var _this4 = this;
+      var _this6 = this;
       console.log(value);
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getMyactivity?openid=' + this.openid,
         success: function success(res) {
           console.log(res);
-          _this4.myActivity = res.data.data;
+          _this6.myActivity = res.data.data;
         }
       });
     },
     // 我的打卡
     myMakesign: function myMakesign() {
-      var _this5 = this;
+      var _this7 = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/MyMakeSign?openid=' + this.openid,
         success: function success(res) {
           console.log(res.data.data.length);
-          _this5.myMakeSignNum = res.data.data.length;
+          _this7.myMakeSignNum = res.data.data.length;
         }
       });
     }

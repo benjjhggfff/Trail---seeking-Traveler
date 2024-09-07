@@ -1,7 +1,5 @@
 {
   "navigationBarTitleText": "",
   "enablePullDownRefresh": false,
-  "usingComponents": {
-    "sp-editor": "/uni_modules/sp-editor/components/sp-editor/sp-editor"
-  }
+  "usingComponents": {}
 }

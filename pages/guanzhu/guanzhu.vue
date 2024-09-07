@@ -8,14 +8,16 @@
 			</view>
 		</scroll-view>
 		<view class="padding" v-if="TabCur==1">
-			<view class="avatar-container">
-				<navigator url="/pages/userdetail/userdetail">
-					<view class="cu-avatar round lg margin-left" v-for="(item,index) in avatar" :key="index"
-						:style="[{ backgroundImage:'url(' + avatar[index] + ')' }]">
+			<view class="avatar-container" v-for="(item,index) in myguanzhu" :key="index">
+				<navigator
+					:url="`/pages/userdetail/userdetail?openid=${item.openid}&&nickName=${item.nickName}&&avatarUrl=${item.avatarUrl}`">
+					>
+					<view class="cu-avatar round lg margin-left"
+						:style="[{ backgroundImage:'url(' + item.avatarUrl + ')' }]">
 						<!-- <view class="cu-tag badge" :class="index%2==0?'cuIcon-female bg-pink':'cuIcon-male bg-blue'">
 					</view> -->
 						<view class="username">
-							可乐
+							{{item.nickName}}
 						</view>
 					</view>
 				</navigator>
@@ -121,6 +123,12 @@
 										{{item.time}}
 									</view>
 								</view>
+								<view class="" style="display: flex;margin-left: 5rpx;height: 60rpx;" v-if="!user[0]">
+									<button size="mini" @click="edit" :data-id="item._id" data-type=2
+										style="margin-top: 10rpx;">编辑</button>
+									<button size="mini" @click="delect" :data-id="item._id" data-type=2
+										style=" margin-top: 10rpx;margin-left: 5rpx;">删除</button>
+								</view>
 							</view>
 
 
@@ -184,7 +192,7 @@
 
 		<view v-if="TabCur==2">
 
-			<swiper class="card-swiper" :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true"
+			<!-- 	<swiper class="card-swiper" :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true"
 				:circular="true" :autoplay="true" interval="5000" duration="500" @change="cardSwiper"
 				indicator-color="#8799a3" indicator-active-color="#0081ff">
 				<swiper-item v-for="(item,index) in swiperList" :key="index" :class="cardCur==index?'cur':''">
@@ -194,11 +202,11 @@
 							objectFit="cover" v-if="item.type=='video'"></video>
 					</view>
 				</swiper-item>
-			</swiper>
+			</swiper> -->
 			<view class="title" style="margin-left: 30rpx; ">
 				新用户
 			</view>
-			<view class="padding" v-if="TabCur==2" style="margin-top: -120rpx;">
+			<view class="padding" v-if="TabCur==2" style="margin-top: -150rpx; height: 280rpx;">
 				<view class="avatar-container" v-for="(item,index) in newuser" :key="index">
 					<navigator
 						:url="`/pages/userdetail/userdetail?openid=${item.openid}&&nickName=${item.nickName}&&avatarUrl=${item.avatarUrl}`">
@@ -215,8 +223,7 @@
 				<view class="cu-list menu-avatar">
 					<view class="" v-for="(item2,index1) in alluserinfo" :key="index1">
 						<!-- 我的信息 -->
-						<view class="" v-if="item2.openid===item.openid&&item.status===1"
-							v-for="(mylikeitem,mylikeindex) in mylike" :key="mylikeindex">
+						<view class="" v-if="item2.openid===item.openid&&item.status===1">
 							<view style="display: flex;">
 								<navigator
 									:url="`/pages/userdetail/userdetail?openid=${item.openid}&&nickName=${item.nickName}&&avatarUrl=${item.avatarUrl}`">
@@ -322,6 +329,7 @@
 				alluserinfo: [],
 				openid: '',
 				comment: [],
+				myguanzhu: [],
 				value: '',
 				newuser: [], //新用户
 				Tab: [{
@@ -403,6 +411,7 @@
 			this.getStorage()
 			this.getallcomment()
 			this.getnewuser()
+			this.getmyguanzhu()
 			this.getMylike()
 		},
 		methods: {
@@ -420,6 +429,58 @@
 				const value = uni.getStorageSync('openid');
 				console.log(value);
 				this.openid = value
+
+			}, //删除
+			delect(e) {
+				console.log(e);
+				let _id = e.currentTarget.dataset.id
+				let type = e.currentTarget.dataset.type
+				var that = this
+				console.log(_id, type);
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/delectmany?_id=' +
+						_id + '&&type=' + type,
+					success: (res) => {
+						console.log(res);
+						if (type == 1) {
+							that.getArtcles()
+
+						} else if (type == 3) {
+							that.getvlog()
+						} else if (type == 2) {
+							that.getData()
+							console.log("hhhh");
+						} else if (type == 4) {
+							that.getmyactivity()
+						}
+
+					}
+
+
+				})
+
+			},
+			edit(e) {
+				let _id = e.currentTarget.dataset.id
+				let type = e.currentTarget.dataset.type
+
+				if (type == 1) {
+					uni.navigateTo({
+						url: '/pages/deliverGuide/deliverGuide?_id=' + _id
+					})
+				} else if (type == 2) {
+					uni.navigateTo({
+						url: '/pages/deliverytext/deliverytext?_id=' + _id
+					})
+				} else if (type == 3) {
+					uni.navigateTo({
+						url: '/pages/ShareVlog/ShareVlog?_id=' + _id
+					})
+				} else if (type == 4) {
+					uni.navigateTo({
+						url: '/pages/addactivity/addactivity?_id=' + _id + '&&type=2'
+					})
+				}
 
 			},
 			//获取我和所有的动态
@@ -500,7 +561,8 @@
 
 			getnewuser() {
 				uni.request({
-					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getuser',
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getuser?openid=' +
+						this.openid,
 					success: (res) => {
 						this.newuser = res.data.data
 					}
@@ -612,6 +674,16 @@
 					current: current,
 					urls: urls
 				});
+			},
+			getmyguanzhu() {
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyguanz?openid=' +
+						this.openid,
+					success: (res) => {
+						console.log(res);
+						this.myguanzhu = res.data
+					}
+				})
 			}
 		}
 	}

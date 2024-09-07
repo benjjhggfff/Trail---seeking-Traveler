@@ -1,7 +1,7 @@
 <template>
 	<view>
 
-		<view class="dd" style="display: flex;">
+		<view class="dd" style="display: flex;" v-if="openid!=' '">
 
 
 			<image :src="UserInfo.avatarUrl" mode=""
@@ -80,6 +80,80 @@
 
 
 		</view>
+
+		<view class="dd" style="display: flex;" v-if="openid==' '">
+
+
+
+
+			<view class=""
+				style="width: 130rpx; height: 130rpx;  border-radius: 100rpx; background-color: #eff0ff;margin-top: 200rpx; margin-left: 35rpx;">
+				<view class="" style="margin-left: 28rpx;margin-top: 40rpx;" @click="login">
+					登录
+				</view>
+			</view>
+
+
+
+
+
+
+			<view class="inter" style="position: absolute;top: 440rpx; display: flex;">
+				<view class="">
+					<navigator :url="`/pages/lightcity/lightcity?openid=${openid}&&avatarUrl=${UserInfo.avatarUrl}`">
+						<view class=""
+							style="color: #000; font-weight: 700;margin-right: 20rpx; margin-left: 70rpx;margin-bottom: 15rpx;">
+							0
+						</view>
+						<view class="" style="display: flex;">
+							<text style="margin-left: 20rpx;">&nbsp; &nbsp;点亮城市</text>
+							<image src="../../static/images/向右箭头.png" mode=""
+								style="height: 20rpx;width: 20rpx; margin-left: 8rpx; margin-top: 11rpx;"></image>
+						</view>
+					</navigator>
+				</view>
+
+				<view class="">
+					<navigator :url="`/pages/makeSign/makeSign?openid=${openid}&&avatarUrl=${UserInfo.avatarUrl}`">
+						<view class=""
+							style="color: #000; font-weight: 700;margin-right: 20rpx;margin-left: 100rpx;margin-bottom: 15rpx;text-align: center;">
+							0
+						</view>
+						<text style="margin-left: 90rpx;">&nbsp;打卡点</text>
+						<image src="../../static/images/向右箭头.png" mode=""
+							style="height: 20rpx;width: 20rpx; margin-left: 8rpx;"></image>
+					</navigator>
+
+				</view>
+				<view class="">
+					<navigator :url="`/pages/myActivity/myActivity?openid=${openid}`">
+						<view class=""
+							style="color: #000; font-weight: 700;margin-right: 30rpx; margin-left: 100rpx;margin-bottom: 15rpx;">
+							0
+						</view>
+						<text style="margin-left: 90rpx;">&nbsp;活动</text>
+						<image src="../../static/images/向右箭头.png" mode=""
+							style="height: 20rpx;width: 20rpx; margin-left: 8rpx;"></image>
+					</navigator>
+				</view>
+				<view class="">
+					<view class=""
+						style="color: #000; font-weight: 700;margin-right: 20rpx; margin-left: 100rpx;margin-bottom: 15rpx;">
+						11
+					</view>
+					<text style="margin-left: 70rpx;">&nbsp;历史浏览</text>
+					<image src="../../static/images/向右箭头.png" mode=""
+						style="height: 20rpx;width: 20rpx; margin-left: 8rpx;"></image>
+				</view>
+
+
+
+
+
+			</view>
+
+
+		</view>
 		<view class="tongaolan">
 
 			<uni-notice-bar color="#2979FF" background-color="#EAF2FF" show-icon text="夏日出行,你准备好了吗" />
@@ -104,10 +178,10 @@
 
 
 				<view class="" style="margin-left: 99rpx;">
-					<navigator url="">
+					<navigator :url="`/pages/userlist/userlist?openid=${openid}`">
 						<image src="/static/images/新朋友.png" mode="" style="height: 70rpx; width: 70rpx;"></image>
 						<view class="" style="margin-left: -15rpx;margin-top: 10rpx;text-align: center;">
-							朋友
+							找朋友
 						</view>
 					</navigator>
 				</view>
@@ -121,14 +195,30 @@
 							</view>
 						</navigator>
 					</view>
-					<view class="" style="margin-left: 65rpx;">
-						<navigator :url="`/pages/likeandcomment/likeandcomment?openid=${openid}`">
+					<view class="" style="margin-left: 65rpx;" @click="gotomsg">
+
+						<uni-section v-if='info!=INFO'>
+							<uni-badge class="uni-badge-left-margin" :is-dot="true" :text="value" absolute="rightTop"
+								size="small">
+								<image src="../../static/images/赞或评论.png" mode=""
+									style="height: 70rpx; width: 80rpx;text-align: center;">
+									<view class="cu-tag badge"></view>
+								</image>
+								<view class="" style="margin-left: -15rpx;margin-top: 10rpx;text-align: center;">
+									赞或评论
+								</view>
+							</uni-badge>
+						</uni-section>
+						<view class="" v-if='info===INFO'>
 							<image src="../../static/images/赞或评论.png" mode=""
-								style="height: 70rpx; width: 80rpx;text-align: center;"></image>
+								style="height: 70rpx; width: 80rpx;text-align: center;">
+								<view class="cu-tag badge"></view>
+							</image>
 							<view class="" style="margin-left: -15rpx;margin-top: 10rpx;text-align: center;">
 								赞或评论
 							</view>
-						</navigator>
+						</view>
+
 					</view>
 
 				</view>
@@ -219,6 +309,13 @@
 							联系我们
 						</view>
 					</view>
+					<view class="" style="margin-left: 90rpx;" @click="loginout">
+						<image src="/static/images/退出.png" mode=""
+							style="height: 70rpx; width: 70rpx;text-align: center;"></image>
+						<view class="">
+							退出
+						</view>
+					</view>
 				</view>
 			</view>
 
@@ -243,7 +340,21 @@
 				UserInfo: [],
 				myActivity: [],
 				myMakeSignNum: '',
+				INFO: '',
+				info: ''
 			}
+		},
+		onShow() {
+			// 如果页面成为活跃的 tab 页面，启动定时器
+			if (this.isCurrentPage()) {
+				this.startInterval();
+			}
+		},
+		onUnload() {
+			clearInterval(this.clearInterval);
+		},
+		onHide() {
+			clearInterval(this.clearInterval);
 		},
 		onLoad() {
 
@@ -252,10 +363,85 @@
 			this.getmylightcity();
 			this.getmyactivity();
 			this.myMakesign()
+			this.fetchNewMessages(); // 初始获取聊天记录
+			this.startInterval()
 
+
+
+			this.info = uni.getStorageSync('info');
 
 		},
 		methods: {
+			login() {
+				uni.navigateTo({
+					url: '/pages/login/login'
+				})
+			},
+			loginout() {
+				uni.setStorage({
+					key: 'UserInfo',
+					data: ' '
+				})
+				uni.setStorage({
+					key: 'openid',
+					data: ' '
+				})
+				uni.setStorage({
+					key: 'Token',
+					data: ' '
+				})
+				uni.setStorage({
+					key: 'expiresIn',
+					data: 1
+				})
+				uni.navigateTo({
+					url: '/pages/login/login'
+				})
+			},
+			fetchNewMessages() {
+				this.get();
+			},
+
+			get() {
+				uni.request({
+					url: `https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallLikeComment?openid=${this.openid}`,
+					success: (res) => {
+						console.log(res);
+						this.INFO = res.data.data.allData.length;
+					},
+					fail: (err) => {
+						console.error('请求失败，请检查网络或服务器状态', err);
+						// 根据需要处理错误，例如提示用户
+					}
+				});
+
+			},
+			startInterval() {
+				if (this.intervalId === null) {
+					this.intervalId = setInterval(() => {
+						this.fetchNewMessages();
+					}, 2000); // 每5秒刷新一次聊天记录
+				}
+			},
+			// 清除定时器
+			clearInterval() {
+				if (this.intervalId) {
+					clearInterval(this.intervalId);
+					this.intervalId = null;
+				}
+			},
+			isCurrentPage() {
+				const pages = getCurrentPages();
+				return pages[pages.length - 1] === this;
+
+			},
+			gotomsg() {
+				this.info = uni.getStorageSync('info');
+				uni.navigateTo({
+					url: '/pages/likeandcomment/likeandcomment?openid=' + this.openid,
+
+				})
+			},
 			//下拉刷新
 			onPullDownRefresh() {
 

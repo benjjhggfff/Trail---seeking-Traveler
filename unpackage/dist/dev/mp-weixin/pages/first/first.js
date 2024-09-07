@@ -146,7 +146,7 @@ exports.default = void 0;
 var _request = _interopRequireDefault(__webpack_require__(/*! ../../common/request.js */ 69));
 var pubu = function pubu() {
   __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
-    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 407));
+    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 417));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {
@@ -178,28 +178,18 @@ var _default = {
     getData: function getData() {
       var _this2 = this;
       // 定义请求参数
-      console.log("开始请求");
-      var options = {
-        url: '/classnamelist/get',
-        // 请求的URL
-        method: 'GET',
-        // 请求方法，假设为GET
-        data: {// 请求所需的数据
-          // 根据需要添加查询参数
-        },
+
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/classnamelist/get',
         success: function success(response) {
-          // 请求成功处理
-          // console.log('请求成功，返回数据：', response);
-          _this2.navclass = response.data;
+          console.log("response", response);
+          _this2.navclass = response.data.data;
         },
         fail: function fail(error) {
           // 请求失败处理
           console.error('请求失败：', error);
         }
-      };
-
-      // 调用 request 函数发送请求
-      (0, _request.default)(options);
+      });
     },
     tabSelect: function tabSelect(e) {
       this.currentId = e.currentTarget.dataset.index;

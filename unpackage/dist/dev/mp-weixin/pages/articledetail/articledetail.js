@@ -102,7 +102,7 @@ var components
 try {
   components = {
     uniIcons: function () {
-      return Promise.all(/*! import() | uni_modules/uni-icons/components/uni-icons/uni-icons */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-icons/components/uni-icons/uni-icons")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-icons/components/uni-icons/uni-icons.vue */ 435))
+      return Promise.all(/*! import() | uni_modules/uni-icons/components/uni-icons/uni-icons */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-icons/components/uni-icons/uni-icons")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-icons/components/uni-icons/uni-icons.vue */ 459))
     },
   }
 } catch (e) {
@@ -184,7 +184,117 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _request = _interopRequireDefault(__webpack_require__(/*! ../../common/request.js */ 69));
 var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/getdateTime.js */ 120));
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -342,6 +452,7 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 var _default = {
   data: function data() {
     return {
+      openidA: '',
       cardCur: 0,
       id: '',
       Showemoj: false,
@@ -358,9 +469,22 @@ var _default = {
       curr: 0,
       startX: '',
       //表情左右滑
-      islongPress: false,
+      isLongPress: false,
       timer: null,
-      islike: false
+      modalName: '',
+      value: '',
+      islike: false,
+      checkbox: [{
+        value: 0,
+        name: '回复',
+        checked: false,
+        hot: false
+      }, {
+        value: 1,
+        name: '删除',
+        checked: false,
+        hot: false
+      }]
     };
   },
   onLoad: function onLoad(e) {
@@ -382,20 +506,69 @@ var _default = {
     }
   },
   methods: {
+    likeComment: function likeComment(e) {
+      var _this = this;
+      var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+      if (!timeStr) {
+        console.error('Failed to get date time string');
+        return;
+      }
+      console.log(e);
+      this.nowTime = timeStr.split(',')[0];
+      var commentId = e.currentTarget.dataset.commentid;
+      var authoropenid = e.currentTarget.dataset.authoropenid;
+      var articleId = e.currentTarget.dataset.articleid;
+      console.log(commentId);
+      console.log(authoropenid);
+      console.log(articleId);
+      var like = 0;
+      // 定义请求参数
+      console.log("开始请求");
+      var options = {
+        url: '/likeComment',
+        // 请求的URL
+        method: 'POST',
+        // 请求方法，假设为GET
+        data: {
+          commentId: commentId,
+          //所评论的id
+          articleId: articleId,
+          authoropenid: authoropenid,
+          openid: this.openid,
+          msg: '点赞了你的评论',
+          time: this.nowTime,
+          comment: '',
+          type: 1,
+          like: like
+        },
+        success: function success(response) {
+          console.log(response);
+          _this.getArticlie();
+        },
+        fail: function fail(error) {
+          // 请求失败处理
+          console.error('请求失败：', error);
+        }
+      };
+
+      // 调用 request 函数发送请求
+      (0, _request.default)(options);
+    },
     getStorageopenid: function getStorageopenid() {
       var value = uni.getStorageSync('openid');
       this.openid = value;
       this.IsCollect();
     },
     getArticlie: function getArticlie() {
-      var _this = this;
+      var _this2 = this;
       var that = this;
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getGuideDetail?_id=' + this.id,
         success: function success(res) {
           if (res.data && res.data.data) {
+            console.log("hhh");
             that.article = res.data.data;
-            _this.getAuthor();
+            _this2.getAuthor();
           } else {
             console.error('No data received or data is undefined:', res.data);
             // 这里可以添加一些错误处理逻辑，比如提示用户
@@ -410,7 +583,7 @@ var _default = {
     },
     //获取所有的评论用户信息
     getallUserInfo: function getallUserInfo() {
-      var _this2 = this;
+      var _this3 = this;
       uni.request({
         method: 'POST',
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/allGiveCommentuser',
@@ -419,19 +592,19 @@ var _default = {
         },
         success: function success(res) {
           console.log(res);
-          _this2.UserInfo = res.data.data.users;
+          _this3.UserInfo = res.data.data.users;
         }
       });
     },
     //获取作者的信息
     getAuthor: function getAuthor() {
-      var _this3 = this;
+      var _this4 = this;
       if (this.article && this.article.length > 0 && this.article[0].openid) {
         uni.request({
           url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getSingleUser?openid=' + this.article[0].openid,
           success: function success(ress) {
             console.log(ress);
-            _this3.author = ress.data.data;
+            _this4.author = ress.data.data;
           },
           fail: function fail(error) {
             console.error('Failed to fetch author data:', error);
@@ -445,10 +618,12 @@ var _default = {
     },
     // 收藏
     Collect: function Collect() {
-      var _this4 = this;
-      uni.request({
+      var _this5 = this;
+      var options = {
+        url: '/giveAlike',
+        // 请求的URL
         method: 'POST',
-        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/giveAlike',
+        // 请求方法，假设为GET
         data: {
           id: this.id,
           like: {
@@ -457,15 +632,22 @@ var _default = {
             time: this.nowTime
           }
         },
-        success: function success(res) {
-          _this4.getArticlie();
-          _this4.IsCollect();
+        success: function success(response) {
+          _this5.getArticlie();
+          _this5.IsCollect();
+        },
+        fail: function fail(error) {
+          // 请求失败处理
+          console.error('请求失败：', error);
         }
-      });
+      };
+
+      // 调用 request 函数发送请求
+      (0, _request.default)(options);
     },
     // 判断是否收藏
     IsCollect: function IsCollect() {
-      var _this5 = this;
+      var _this6 = this;
       uni.request({
         method: 'POST',
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeActivityCollect',
@@ -476,16 +658,16 @@ var _default = {
         success: function success(res) {
           console.log(res.data);
           if (res.data.length) {
-            _this5.islike = true;
+            _this6.islike = true;
           } else {
-            _this5.islike = false;
+            _this6.islike = false;
           }
         }
       });
     },
     //评论
     deliverComment: function deliverComment(e) {
-      var _this6 = this;
+      var _this7 = this;
       var timeStr = _getdateTime.default.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
       if (!timeStr) {
         console.error('Failed to get date time string');
@@ -499,76 +681,165 @@ var _default = {
       }
       this.content = e.detail.value;
       console.log(e);
-      uni.request({
-        method: 'POST',
-        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addcomment',
-        data: {
-          id: this.id,
-          comment: {
-            openid: this.openid,
-            comment: this.content,
-            time: this.nowTime
+      if (this.openidA) {
+        this.content = e.detail.value.split(' ')[1];
+        console.log(this.content);
+        var options = {
+          url: '/replyCommentGuide',
+          // 请求的URL
+          method: 'POST',
+          // 请求方法，假设为GET
+          data: {
+            id: this.id,
+            openidA: this.openidA,
+            like: 0,
+            comment: {
+              openid: this.openid,
+              comment: this.content,
+              time: this.nowTime
+            }
+          },
+          success: function success(response) {
+            console.log(response.data.data[0]);
+            _this7.content = ''; // 清空输入框
+            _this7.openidA = '';
+            _this7.getArticlie();
+            _this7.Showemoj = false;
+          },
+          fail: function fail(error) {
+            // 请求失败处理
+            console.error('请求失败：', error);
           }
-        },
-        success: function success(res) {
-          console.log(res.data.data[0]);
-          _this6.content = ''; // 清空输入框
+        };
 
-          _this6.article = res.data.data;
-          _this6.comment = res.data.data.comment;
-          _this6.Showemoj = false;
-        },
-        fail: function fail(err) {
-          console.error('Failed to deliver comment:', err);
-          // 这里可以添加错误处理逻辑，比如提示用户
-        }
-      });
+        // 调用 request 函数发送请求
+        (0, _request.default)(options);
+      } else {
+        var _options = {
+          url: '/addcomment',
+          // 请求的URL
+          method: 'POST',
+          // 请求方法，假设为GET
+          data: {
+            id: this.id,
+            like: 0,
+            comment: {
+              openid: this.openid,
+              comment: this.content,
+              time: this.nowTime
+            }
+          },
+          success: function success(response) {
+            console.log(response.data.data[0]);
+            _this7.content = ''; // 清空输入框
+
+            _this7.getArticlie();
+            _this7.Showemoj = false;
+          },
+          fail: function fail(error) {
+            // 请求失败处理
+            console.error('请求失败：', error);
+          }
+        };
+
+        // 调用 request 函数发送请求
+        (0, _request.default)(_options);
+      }
     },
     // 回复评论
-    reply: function reply() {
-      console.log('reply');
+    reply: function reply(e) {
+      // this.content = e.detail.value.split(' ')[1];
+      // console.log(this.content);
+
+      var openidA = e.currentTarget.dataset.openida;
+      var nickname = e.currentTarget.dataset.nickname;
+      this.value = '@' + nickname;
+      // this.deliverComment(openidA)
+      this.openidA = openidA;
+    },
+    hideModal: function hideModal(e) {
+      this.modalName = null;
+      this.isLongPress = false;
+      console.log(e);
+    },
+    ChooseCheckbox: function ChooseCheckbox(e) {
+      var items = this.checkbox;
+      var values = e.currentTarget.dataset.value;
+      console.log(e);
+      for (var i = 0, lenI = items.length; i < lenI; ++i) {
+        if (items[i].value == values) {
+          items[i].checked = !items[i].checked;
+          break;
+        }
+      }
     },
     // 删除评论//长按事件
-    longpress: function longpress(commentID, id) {
-      var _this7 = this;
-      var commentID = commentID;
-      var id = id;
-      console.log(id);
-      console.log(commentID);
-      this.islongPress = true;
+    longpress: function longpress(modalName) {
       console.log('长按事件');
-      uni.request({
-        method: 'POST',
-        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/delectComment',
-        data: {
-          id: id,
-          commentId: commentID
-        },
-        success: function success(res) {
-          console.log(res);
-          _this7.article = res.data.data;
-          uni.showToast({
-            icon: 'none',
-            title: '删除成功'
-          });
-        }
-      });
+      this.modalName = modalName;
+      this.isLongPress = true; // 标记为长按
+    },
+    makesure: function makesure(e) {
+      var _this8 = this;
+      console.log(e);
+      var value = e.currentTarget.dataset.value;
+      var commentID = e.currentTarget.dataset.commentid;
+      var openidA = e.currentTarget.dataset.openida;
+      var id = e.currentTarget.dataset.id;
+      var nickname = e.currentTarget.dataset.nickname;
+      // 回复
+      if (value === 0) {
+        console.log("回复");
+        this.modalName = '', this.value = '@' + nickname;
+        // this.deliverComment(openidA)
+        this.openidA = openidA;
+      } else {
+        //查看
+        this.hideModal();
+        console.log(id);
+        console.log(commentID);
+        var options = {
+          url: '/delectComment',
+          // 请求的URL
+          method: 'POST',
+          // 请求方法，假设为GET
+          data: {
+            id: id,
+            commentId: commentID,
+            type: 1
+          },
+          success: function success(response) {
+            // console.log(response);
+            _this8.article = response.data.data;
+            uni.showToast({
+              icon: 'none',
+              title: '删除成功'
+            });
+          },
+          fail: function fail(error) {
+            // 请求失败处理
+            console.error('请求失败：', error);
+          }
+        };
+
+        // 调用 request 函数发送请求
+        (0, _request.default)(options);
+      }
     },
     Touchstart: function Touchstart(e) {
-      var _this8 = this;
+      var _this9 = this;
+      var modalName = e.currentTarget.dataset.target;
       var commentID = e.currentTarget.dataset.commentid;
       var id = e.currentTarget.dataset.id;
       console.log(e);
       this.timer = setTimeout(function () {
-        _this8.longpress(commentID, id);
+        _this9.longpress(modalName);
+        _this9.nav = false;
       }, 2000);
     },
     Touchend: function Touchend() {
-      var _this9 = this;
       clearTimeout(this.timer);
-      setTimeout(function () {
-        _this9.islongPress = false;
-      }, 2000);
+      this.nav = true; // 重置导航标志位
     },
     // 表情包相关
     lastpage: function lastpage() {

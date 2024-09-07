@@ -54,6 +54,12 @@
 						console.log(res);
 						this.INFO = res.data.data.user
 						this.allData = res.data.data.allData
+
+						uni.setStorage({
+							key: 'info',
+							data: this.allData.length
+						})
+
 					}
 				})
 			}

@@ -105,6 +105,11 @@
 		},
 		onLoad(e) {
 			this.openidA = e.openid
+			if (e.openid) {
+				uni.navigateTo({
+					url: '/pages/login/login'
+				})
+			}
 			this.avatarUrl = e.avatarUrl
 			this.getData();
 

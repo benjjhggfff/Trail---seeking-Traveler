@@ -99,29 +99,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
 var components
-try {
-  components = {
-    spEditor: function () {
-      return Promise.all(/*! import() | uni_modules/sp-editor/components/sp-editor/sp-editor */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/sp-editor/components/sp-editor/sp-editor")]).then(__webpack_require__.bind(null, /*! @/uni_modules/sp-editor/components/sp-editor/sp-editor.vue */ 450))
-    },
-  }
-} catch (e) {
-  if (
-    e.message.indexOf("Cannot find module") !== -1 &&
-    e.message.indexOf(".vue") !== -1
-  ) {
-    console.error(e.message)
-    console.error("1. 排查组件名称拼写是否正确")
-    console.error(
-      "2. 排查组件是否符合 easycom 规范，文档：https://uniapp.dcloud.net.cn/collocation/pages?id=easycom"
-    )
-    console.error(
-      "3. 若组件不符合 easycom 规范，需手动引入，并在 components 中注册该组件"
-    )
-  } else {
-    throw e
-  }
-}
 var render = function () {
   var _vm = this
   var _h = _vm.$createElement
@@ -275,6 +252,20 @@ var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/r
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -293,7 +284,9 @@ var _default = {
       imgList: [],
       mediaQueryOb: null,
       // 响应式媒体查询
-      id: ''
+      id: '',
+      index: 0,
+      picker: ['自驾游', '自由行', '徒步', '亲子游', '露营', '穷游', '购物', '摄影', '人文', '活动']
     };
   },
   mounted: function mounted() {
@@ -327,6 +320,9 @@ var _default = {
         });
       }
     },
+    PickerChange: function PickerChange(e) {
+      this.index = e.detail.value;
+    },
     gettitle: function gettitle(e) {
       this.title = e.detail.value;
     },
@@ -359,7 +355,9 @@ var _default = {
                       title: _this.title,
                       content: _this.content,
                       status: status,
-                      type: 1
+                      tripcity: _this.tripcity,
+                      type: 1,
+                      style: _this.index
                     },
                     success: function success(res) {
                       console.log(res);
@@ -375,10 +373,12 @@ var _default = {
                       avatar: _this.imgList,
                       title: _this.title,
                       content: _this.content,
-                      status: status
+                      tripcity: _this.tripcity,
+                      status: status,
+                      style: _this.index
                     },
                     success: function success(res) {
-                      console.log();
+                      console.log(res);
                       console.log(res.data.id);
                       _this.LoadModal(res.data.id, status);
                     }
@@ -415,6 +415,11 @@ var _default = {
     // 获取openid
     getStorageopenid: function getStorageopenid() {
       var value = uni.getStorageSync('openid');
+      if (value) {
+        uni.navigateTo({
+          url: '/pages/login/login'
+        });
+      }
       this.openid = value;
     },
     ChooseImage: function ChooseImage() {

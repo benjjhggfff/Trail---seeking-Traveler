@@ -107,13 +107,32 @@
 		</scroll-view>
 		<view class=" video" v-if="TabCur==0">
 
-			<view class="video-item" v-for="(item,index) in vlogList" :key="index">
-				<navigator :url="`/pages/videofull/videofull?id=${item._id}`">
-					<view class="" style="margin-top: 20rpx;">
-						<image :src="item.imgList" style="height: 360rpx;"></image>
+			<view class="video-item" v-for="(item1,index1) in vlogList" :key="index1" @touchstart="Touchstart"
+				@touchend="Touchend" data-target="ChooseModal">
+				<!-- <navigator :url="`/pages/videofull/videofull?id=${item._id}`"> -->
+				<view class="" style="margin-top: 20rpx;" @click="NAv" :data-id='item1._id'>
+					<image :src="item1.imgList" style="height: 360rpx;"></image>
+				</view>
+				<!-- </navigator> -->
+				<view class="cu-modal bottom-modal" :class="modalName=='ChooseModal'?'show':''" @tap="hideModal">
+					<view class="cu-dialog" @tap.stop="">
+						<view class="cu-bar bg-white">
+							<view class="action text-blue" @tap="hideModal">取消</view>
+							<!-- <view class="action text-blue" @tap="hideModal" @click="makesure" >确定</view> -->
+						</view>
+						<view class="grid col-3 padding-sm">
+							<view v-for="(item,index) in checkbox" class="padding-xs" :key="index"
+								style="margin-left: 80rpx;">
+								<button class="cu-btn blue lg block" :class="item.checked?'bg-blue':'line-blue'"
+									@click="makesure" :data-id="item1._id" data-type=3 style="text-align: justify;"
+									@tap="ChooseCheckbox" :data-value="item.value"> {{item.name}}
+									<view class="cu-tag sm round" :class="item.checked?'bg-white text-blue':'bg-blue'"
+										v-if="item.hot">HOT</view>
+								</button>
+							</view>
+						</view>
 					</view>
-				</navigator>
-
+				</view>
 			</view>
 		</view>
 
@@ -139,6 +158,7 @@
 
 			</view>
 		</view>
+
 	</view>
 </template>
 
@@ -175,6 +195,14 @@
 						classname: "收藏"
 					}
 				],
+				checkbox: [{
+					value: 0,
+					name: '删除视频',
+					checked: false,
+					hot: false,
+				}],
+				modalName: null,
+				islongPress: false,
 			};
 
 
@@ -183,6 +211,11 @@
 			this.avatarUrl = e.avatarUrl
 			this.nickName = e.nickName
 			this.openid = e.openid
+			if (e.openid) {
+				uni.navigateTo({
+					url: '/pages/login/login'
+				})
+			}
 			this.getmydetail()
 			this.judgeflow()
 			this.getvlog()
@@ -205,7 +238,12 @@
 
 
 			},
+			hideModal(e) {
+				this.modalName = null
+				this.isLongPress = false;
+				console.log(e);
 
+			},
 			getvlog() {
 				let status = 1;
 				uni.request({
@@ -325,7 +363,8 @@
 					},
 					success: (res) => {
 						uni.navigateTo({
-							url: '/pages/chat/chat?nickName=' + this.nickName + '&&openid=' + this
+							url: '/pages/chat/chat?nickName=' + this.nickName + '&&openid=' +
+								this
 								.openid + '&&avatarUrl=' + this.avatarUrl
 						})
 					}
@@ -357,7 +396,89 @@
 						prevPage.$vm.getinfodetail();
 					}
 				})
-			}
+			},
+			ChooseCheckbox(e) {
+				let items = this.checkbox;
+				let values = e.currentTarget.dataset.value;
+				console.log(e);
+				for (let i = 0, lenI = items.length; i < lenI; ++i) {
+					if (items[i].value == values) {
+						items[i].checked = !items[i].checked;
+						break
+					}
+				}
+			},
+			longpress(modalName) {
+				console.log('长按事件');
+				this.modalName = modalName;
+				this.isLongPress = true; // 标记为长按
+			},
+
+			Touchstart(e) {
+				var modalName = e.currentTarget.dataset.target;
+				var commentID = e.currentTarget.dataset.commentid;
+				var id = e.currentTarget.dataset.id;
+				console.log(e);
+				this.timer = setTimeout(() => {
+					this.longpress(modalName);
+					this.nav = false;
+				}, 2000);
+			},
+
+			Touchend() {
+				clearTimeout(this.timer);
+
+				this.nav = true; // 重置导航标志位
+			},
+			makesure(e) {
+				uni.showLoading({
+					title: '正在删除'
+				})
+				this.getStorageopenid()
+				console.log(e);
+				let _id = e.currentTarget.dataset.id
+				let type = e.currentTarget.dataset.type
+				var that = this
+				console.log(_id, type);
+
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/delectmany?_id=' +
+						_id + '&&type=' + type,
+					success: (res) => {
+						console.log(res);
+						if (type == 1) {
+							that.getArtcles()
+
+
+						} else if (type == 3) {
+							that.getvlog()
+							uni.hideLoading()
+						} else if (type == 2) {
+							that.getData()
+							console.log("hhhh");
+						} else if (type == 4) {
+							that.getmyactivity()
+						}
+
+
+					}
+
+
+				})
+
+
+
+
+			},
+			NAv(e) {
+				var _id = e.currentTarget.dataset.id
+				this.id = e.currentTarget.dataset.id
+				if (!this.isLongPress) { // 只有当不是长按时才执行点击事件
+					uni.navigateTo({
+						url: '/pages/videofull/videofull?id=' + _id
+					});
+				}
+			},
 
 		}
 	}

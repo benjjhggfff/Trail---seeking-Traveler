@@ -134,7 +134,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-
+/* WEBPACK VAR INJECTION */(function(uni) {
 
 Object.defineProperty(exports, "__esModule", {
   value: true
@@ -167,12 +167,56 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
 var _default = {
   data: function data() {
-    return {};
+    return {
+      newuser: [],
+      openid: '',
+      show: ''
+    };
+  },
+  onLoad: function onLoad(e) {
+    this.getnewuser();
+    this.judgeflow();
+    this.openid = e.openid;
+  },
+  methods: {
+    getnewuser: function getnewuser() {
+      var _this = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getuser?openid=' + this.openid,
+        success: function success(res) {
+          _this.newuser = res.data.data;
+        }
+      });
+    },
+    judgeflow: function judgeflow() {
+      var _this2 = this;
+      uni.request({
+        method: 'POST',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/judgeflow',
+        data: {
+          useropenidB: this.openidB,
+          useropenidA: this.openid
+        },
+        success: function success(res) {
+          console.log("judge", res.data);
+          if (res.data == "关注") {
+            _this2.show = 1;
+          } else {
+            _this2.show = 0;
+          }
+        }
+      });
+    }
   }
 };
 exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
 
 /***/ })
 

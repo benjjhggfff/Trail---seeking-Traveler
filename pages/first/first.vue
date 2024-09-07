@@ -13,7 +13,7 @@
 			</view>
 			<view class="row-parent">
 				<view class="row-item " v-for="(item,index) in navclass" :key="index">
-					<navigator :url="`/pages/firstDetail/firstDetail?_id=${item._id}`">
+					<navigator :url="`/pages/firstDetail/firstDetail?type=${index}&&Name=${item.classname}`">
 						<image :src="item.icon.url" mode=""></image>
 						<text>{{item.classname}}</text>
 					</navigator>
@@ -114,26 +114,20 @@
 
 			getData() {
 				// 定义请求参数
-				console.log("开始请求");
-				const options = {
-					url: '/classnamelist/get', // 请求的URL
-					method: 'GET', // 请求方法，假设为GET
-					data: { // 请求所需的数据
-						// 根据需要添加查询参数
-					},
+
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/classnamelist/get',
 					success: (response) => {
-						// 请求成功处理
-						// console.log('请求成功，返回数据：', response);
-						this.navclass = response.data
+						console.log("response", response);
+						this.navclass = response.data.data
 					},
 					fail: (error) => {
 						// 请求失败处理
 						console.error('请求失败：', error);
 					}
-				};
+				})
 
-				// 调用 request 函数发送请求
-				request(options);
+
 			},
 
 

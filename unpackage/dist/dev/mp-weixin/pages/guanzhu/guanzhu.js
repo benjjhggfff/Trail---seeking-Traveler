@@ -102,7 +102,7 @@ var components
 try {
   components = {
     uniFab: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/uni-fab/components/uni-fab/uni-fab */ "uni_modules/uni-fab/components/uni-fab/uni-fab").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-fab/components/uni-fab/uni-fab.vue */ 428))
+      return __webpack_require__.e(/*! import() | uni_modules/uni-fab/components/uni-fab/uni-fab */ "uni_modules/uni-fab/components/uni-fab/uni-fab").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-fab/components/uni-fab/uni-fab.vue */ 452))
     },
   }
 } catch (e) {
@@ -203,48 +203,38 @@ var render = function () {
           }
         })
       : null
-  var l10 =
+  var l9 =
     _vm.TabCur == 2
       ? _vm.__map(_vm.article, function (item, index) {
           var $orig = _vm.__get_orig(item)
-          var l9 =
+          var l8 =
             _vm.TabCur == 2
               ? _vm.__map(_vm.alluserinfo, function (item2, index1) {
                   var $orig = _vm.__get_orig(item2)
-                  var l8 = _vm.__map(
-                    _vm.mylike,
-                    function (mylikeitem, mylikeindex) {
-                      var $orig = _vm.__get_orig(mylikeitem)
-                      var l7 =
-                        item2.openid === item.openid && item.status === 1
-                          ? _vm.__map(item.imgList, function (item3, index2) {
-                              var $orig = _vm.__get_orig(item3)
-                              var g4 = item3.imgList.length
-                              var g5 = !(g4 === 1) ? item3.imgList.length : null
-                              var m2 = _vm.screenWidthHeight(item3.imgList)
-                              return {
-                                $orig: $orig,
-                                g4: g4,
-                                g5: g5,
-                                m2: m2,
-                              }
-                            })
-                          : null
-                      return {
-                        $orig: $orig,
-                        l7: l7,
-                      }
-                    }
-                  )
+                  var l7 =
+                    item2.openid === item.openid && item.status === 1
+                      ? _vm.__map(item.imgList, function (item3, index2) {
+                          var $orig = _vm.__get_orig(item3)
+                          var g4 = item3.imgList.length
+                          var g5 = !(g4 === 1) ? item3.imgList.length : null
+                          var m2 = _vm.screenWidthHeight(item3.imgList)
+                          return {
+                            $orig: $orig,
+                            g4: g4,
+                            g5: g5,
+                            m2: m2,
+                          }
+                        })
+                      : null
                   return {
                     $orig: $orig,
-                    l8: l8,
+                    l7: l7,
                   }
                 })
               : null
           return {
             $orig: $orig,
-            l9: l9,
+            l8: l8,
           }
         })
       : null
@@ -254,7 +244,7 @@ var render = function () {
       $root: {
         l3: l3,
         l6: l6,
-        l10: l10,
+        l9: l9,
       },
     }
   )
@@ -608,6 +598,13 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -620,6 +617,7 @@ var _default = {
       alluserinfo: [],
       openid: '',
       comment: [],
+      myguanzhu: [],
       value: '',
       newuser: [],
       //新用户
@@ -692,6 +690,7 @@ var _default = {
     this.getStorage();
     this.getallcomment();
     this.getnewuser();
+    this.getmyguanzhu();
     this.getMylike();
   },
   methods: {
@@ -709,6 +708,51 @@ var _default = {
       var value = uni.getStorageSync('openid');
       console.log(value);
       this.openid = value;
+    },
+    //删除
+    delect: function delect(e) {
+      console.log(e);
+      var _id = e.currentTarget.dataset.id;
+      var type = e.currentTarget.dataset.type;
+      var that = this;
+      console.log(_id, type);
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/delectmany?_id=' + _id + '&&type=' + type,
+        success: function success(res) {
+          console.log(res);
+          if (type == 1) {
+            that.getArtcles();
+          } else if (type == 3) {
+            that.getvlog();
+          } else if (type == 2) {
+            that.getData();
+            console.log("hhhh");
+          } else if (type == 4) {
+            that.getmyactivity();
+          }
+        }
+      });
+    },
+    edit: function edit(e) {
+      var _id = e.currentTarget.dataset.id;
+      var type = e.currentTarget.dataset.type;
+      if (type == 1) {
+        uni.navigateTo({
+          url: '/pages/deliverGuide/deliverGuide?_id=' + _id
+        });
+      } else if (type == 2) {
+        uni.navigateTo({
+          url: '/pages/deliverytext/deliverytext?_id=' + _id
+        });
+      } else if (type == 3) {
+        uni.navigateTo({
+          url: '/pages/ShareVlog/ShareVlog?_id=' + _id
+        });
+      } else if (type == 4) {
+        uni.navigateTo({
+          url: '/pages/addactivity/addactivity?_id=' + _id + '&&type=2'
+        });
+      }
     },
     //获取我和所有的动态
     getData: function getData() {
@@ -786,7 +830,7 @@ var _default = {
     getnewuser: function getnewuser() {
       var _this2 = this;
       uni.request({
-        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getuser',
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getuser?openid=' + this.openid,
         success: function success(res) {
           _this2.newuser = res.data.data;
         }
@@ -888,6 +932,16 @@ var _default = {
       uni.previewImage({
         current: current,
         urls: urls
+      });
+    },
+    getmyguanzhu: function getmyguanzhu() {
+      var _this5 = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getmyguanz?openid=' + this.openid,
+        success: function success(res) {
+          console.log(res);
+          _this5.myguanzhu = res.data;
+        }
       });
     }
   }

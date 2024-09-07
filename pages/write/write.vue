@@ -326,62 +326,141 @@
 			  longitude	Number	否	目标地经度
 			 }
 			 */
-			openChooseLocation(opt) {
+			openChooseLocation(opt, location) {
 				let that = this
-				uni.chooseLocation({
-					latitude: opt?.latitude || that.startPoint.latitude,
-					longitude: opt?.longitude || that.startPoint.longitude,
-					success: function(res) {
-						// console.log(res)
-						// console.log('位置名称：' + res.name);
-						// console.log('详细地址：' + res.address);
-						// console.log('纬度：' + res.latitude);
-						// console.log('经度：' + res.longitude);
-						if (!res.name) {
-							return uni.showToast({
-								title: '请重新选择位置',
-								icon: 'none'
-							});
-						}
-						//设置终点
-						that.endPoint = {
-							longitude: res.longitude,
-							latitude: res.latitude,
-							name: res.name,
-							address: res.address
-						}
-						//设置终点标记
-						that.markers[1] = {
-							id: 2,
-							latitude: res.latitude, //纬度
-							longitude: res.longitude, //经度
+				if (location) {
+					console.log(location);
+					let start = that.startPoint.longitude + ',' + that.startPoint.latitude
+					let end = location
+					//每次选取位置完成后都会默认 10 策略
+					that.flag = 10
+					//生成规划路线
+					that.getPlanningRoute(start, end, 10)
+				} else {
+					uni.chooseLocation({
+						latitude: opt?.latitude || that.startPoint.latitude,
+						longitude: opt?.longitude || that.startPoint.longitude,
+						success: function(res) {
+							// console.log(res)
+							// console.log('位置名称：' + res.name);
+							// console.log('详细地址：' + res.address);
+							// console.log('纬度：' + res.latitude);
+							// console.log('经度：' + res.longitude);
+							if (!res.name) {
+								return uni.showToast({
+									title: '请重新选择位置',
+									icon: 'none'
+								});
+							}
+							//设置终点
+							that.endPoint = {
+								longitude: res.longitude,
+								latitude: res.latitude,
+								name: res.name,
+								address: res.address
+							}
+							//设置终点标记
+							that.markers[1] = {
+								id: 2,
+								latitude: res.latitude, //纬度
+								longitude: res.longitude, //经度
 
-							rotate: 0, // 旋转度数
-							width: 30, //宽
-							height: 30, //高
-							title: res.name, //标注点名
-							// alpha: 0.5, //透明度
-							joinCluster: true,
-							customCallout: {
-								anchorY: 0,
-								anchorX: 0,
-								display: "ALWAYS"
-							},
-						}
+								rotate: 0, // 旋转度数
+								width: 30, //宽
+								height: 30, //高
+								title: res.name, //标注点名
+								// alpha: 0.5, //透明度
+								joinCluster: true,
+								customCallout: {
+									anchorY: 0,
+									anchorX: 0,
+									display: "ALWAYS"
+								},
+							}
 
-						let start = that.startPoint.longitude + ',' + that.startPoint.latitude
-						let end = res.longitude + ',' + res.latitude
-						//每次选取位置完成后都会默认 10 策略
-						that.flag = 10
-						//生成规划路线
-						that.getPlanningRoute(start, end, 10)
-					},
-					fail: function(info) { //失败回调
-						console.log('调取失败')
-						console.log(info)
-					},
+							let start = that.startPoint.longitude + ',' + that.startPoint.latitude
+							let end = res.longitude + ',' + res.latitude
+							//每次选取位置完成后都会默认 10 策略
+							that.flag = 10
+							//生成规划路线
+							that.getPlanningRoute(start, end, 10)
+						},
+						fail: function(info) { //失败回调
+							console.log('调取失败')
+							console.log(info)
+						},
 
-				})
+					})
+				}
+
+			},
+			openChooseLocation2(location) {
+				let that = this
+				if (location) {
+					console.log(location);
+					let start = that.startPoint.longitude + ',' + that.startPoint.latitude
+					let end = location
+					//每次选取位置完成后都会默认 10 策略
+					that.flag = 10
+					//生成规划路线
+					that.getPlanningRoute(start, end, 10)
+				} else {
+					uni.chooseLocation({
+						latitude: opt?.latitude || that.startPoint.latitude,
+						longitude: opt?.longitude || that.startPoint.longitude,
+						success: function(res) {
+							// console.log(res)
+							// console.log('位置名称：' + res.name);
+							// console.log('详细地址：' + res.address);
+							// console.log('纬度：' + res.latitude);
+							// console.log('经度：' + res.longitude);
+							if (!res.name) {
+								return uni.showToast({
+									title: '请重新选择位置',
+									icon: 'none'
+								});
+							}
+							//设置终点
+							that.endPoint = {
+								longitude: res.longitude,
+								latitude: res.latitude,
+								name: res.name,
+								address: res.address
+							}
+							//设置终点标记
+							that.markers[1] = {
+								id: 2,
+								latitude: res.latitude, //纬度
+								longitude: res.longitude, //经度
+
+								rotate: 0, // 旋转度数
+								width: 30, //宽
+								height: 30, //高
+								title: res.name, //标注点名
+								// alpha: 0.5, //透明度
+								joinCluster: true,
+								customCallout: {
+									anchorY: 0,
+									anchorX: 0,
+									display: "ALWAYS"
+								},
+							}
+
+							let start = that.startPoint.longitude + ',' + that.startPoint.latitude
+							let end = res.longitude + ',' + res.latitude
+							//每次选取位置完成后都会默认 10 策略
+							that.flag = 10
+							//生成规划路线
+							that.getPlanningRoute(start, end, 10)
+						},
+						fail: function(info) { //失败回调
+							console.log('调取失败')
+							console.log(info)
+						},
+
+					})
+				}
+
 			},
 
 

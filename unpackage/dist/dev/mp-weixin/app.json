@@ -44,7 +44,8 @@
     "pages/ShareVlog/ShareVlog",
     "pages/chaogao/chaogao",
     "pages/newAlbum/newAlbum",
-    "pages/photoDetail/photoDetail"
+    "pages/photoDetail/photoDetail",
+    "pages/fujinclassDetail/fujinclassDetail"
   ],
   "subPackages": [],
   "window": {

@@ -102,7 +102,7 @@ var components
 try {
   components = {
     uniRate: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/uni-rate/components/uni-rate/uni-rate */ "uni_modules/uni-rate/components/uni-rate/uni-rate").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-rate/components/uni-rate/uni-rate.vue */ 421))
+      return __webpack_require__.e(/*! import() | uni_modules/uni-rate/components/uni-rate/uni-rate */ "uni_modules/uni-rate/components/uni-rate/uni-rate").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-rate/components/uni-rate/uni-rate.vue */ 445))
     },
   }
 } catch (e) {
@@ -185,7 +185,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var pubu = function pubu() {
   __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
-    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 407));
+    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 417));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {
@@ -249,14 +249,14 @@ var _default = {
     // 搜索
     gotoguiderDetail: function gotoguiderDetail(id) {
       var _this3 = this;
-      var exists = that.record.some(function (item) {
-        return item === that.value;
+      var exists = this.record.some(function (item) {
+        return item === _this3.value;
       });
       if (!exists) {
-        that.record.push(that.value);
+        this.record.push(this.value);
       }
       uni.navigateTo({
-        url: '/pages/articledetail/articledetail?_id=' + id,
+        url: '/pages/articledetail/articledetail?id=' + id,
         success: function success(res) {
           uni.setStorage({
             key: 'record',

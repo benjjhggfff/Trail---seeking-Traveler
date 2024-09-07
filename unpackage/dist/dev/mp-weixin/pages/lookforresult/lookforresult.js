@@ -142,7 +142,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var pubu = function pubu() {
   __webpack_require__.e(/*! require.ensure | components/TPlus-waterfall/TPlus-waterfall */ "components/TPlus-waterfall/TPlus-waterfall").then((function () {
-    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 407));
+    return resolve(__webpack_require__(/*! @/components/TPlus-waterfall/TPlus-waterfall.vue */ 417));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {

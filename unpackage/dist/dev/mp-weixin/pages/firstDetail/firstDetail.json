@@ -1,5 +1,7 @@
 {
   "navigationBarTitleText": "",
   "enablePullDownRefresh": false,
-  "usingComponents": {}
+  "usingComponents": {
+    "pubu": "/components/TPlus-waterfall/TPlus-waterfall"
+  }
 }

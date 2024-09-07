@@ -1,6 +1,9 @@
 <template>
 	<view>
-		<pubu ref='waterfall' :list='requiredData' :user='alluer'></pubu>
+		<pubu ref='waterfall' :list='requiredData' :user='UserInfo'>
+
+		</pubu>
+
 	</view>
 </template>
 
@@ -26,6 +29,11 @@
 		onLoad(e) {
 			this.openid = e.openid
 			this.getArtcles()
+			if (e.openid) {
+				uni.navigateTo({
+					url: '/pages/login/login'
+				})
+			}
 			setTimeout(() => {
 				this.list = this.requiredData;
 
@@ -45,8 +53,12 @@
 				})
 			},
 
-		},
 
+
+
+
+
+		},
 	}
 </script>
 

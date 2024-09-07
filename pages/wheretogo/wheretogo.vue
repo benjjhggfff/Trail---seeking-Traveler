@@ -54,14 +54,17 @@
 			<swiper :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true" :circular="true" :autoplay="true"
 				interval="5000" duration="500" @change="cardSwiper" indicator-color="#8799a3"
 				indicator-active-color="#0081ff" style="margin-left: 10rpx;height: 350rpx;">
-				<swiper-item v-for="(item,index) in swiper" :key="index" :class="cardCur==index?'cur':''"
-					v-if="TabCur===item.classnum-1">
-					<view class="swiper-item">
-						<image :src="item.swiperimg" mode="aspectFill" style="border-radius: 15rpx;margin-top: 10rpx;">
-						</image>
-						<video :src="item.url" autoplay loop muted :show-play-btn="false" :controls="false"
-							objectFit="cover" v-if="item.type=='video'"></video>
-					</view>
+				<swiper-item v-for="(item,index) in visibleItems" :key="index" :class="cardCur==index?'cur':''"
+					v-if="TabCur===item.type">
+					<navigator :url="'/pages/videofull/videofull?id='+item._id">
+						<view class="swiper-item">
+							<image :src="item.imgList[0]" mode="aspectFill"
+								style="border-radius: 15rpx;margin-top: 10rpx;">
+							</image>
+							<video :src="item.url" autoplay loop muted :show-play-btn="false" :controls="false"
+								objectFit="cover" v-if="item.type=='video'"></video>
+						</view>
+					</navigator>
 				</swiper-item>
 			</swiper>
 
@@ -176,6 +179,12 @@
 				this.getswiper(),
 				this.getvlog()
 			this.getStorage()
+		},
+		computed: {
+			visibleItems() {
+				// 返回 videolist 的前 4 个元素
+				return this.videolist.slice(0, 4);
+			}
 		},
 		mounted() {
 			uni.getSystemInfo({

@@ -65,6 +65,11 @@
 		},
 		onLoad(e) {
 			this.openid = e.openid
+			if (e.openid) {
+				uni.navigateTo({
+					url: '/pages/login/login'
+				})
+			}
 			this.fetchNewMessages(); // 初始获取聊天记录
 			this.intervalId = setInterval(() => {
 				this.fetchNewMessages();

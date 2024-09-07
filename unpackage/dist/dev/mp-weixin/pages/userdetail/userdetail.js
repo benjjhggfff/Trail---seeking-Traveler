@@ -288,6 +288,26 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -312,13 +332,26 @@ var _default = {
         classname: "喜欢"
       }, {
         classname: "收藏"
-      }]
+      }],
+      checkbox: [{
+        value: 0,
+        name: '删除视频',
+        checked: false,
+        hot: false
+      }],
+      modalName: null,
+      islongPress: false
     };
   },
   onLoad: function onLoad(e) {
     this.avatarUrl = e.avatarUrl;
     this.nickName = e.nickName;
     this.openid = e.openid;
+    if (e.openid) {
+      uni.navigateTo({
+        url: '/pages/login/login'
+      });
+    }
     this.getmydetail();
     this.judgeflow();
     this.getvlog();
@@ -335,6 +368,11 @@ var _default = {
     getStorageopenid: function getStorageopenid() {
       var value = uni.getStorageSync('openid');
       this.openidB = value;
+    },
+    hideModal: function hideModal(e) {
+      this.modalName = null;
+      this.isLongPress = false;
+      console.log(e);
     },
     getvlog: function getvlog() {
       var _this = this;
@@ -475,6 +513,75 @@ var _default = {
           prevPage.$vm.getinfodetail();
         }
       });
+    },
+    ChooseCheckbox: function ChooseCheckbox(e) {
+      var items = this.checkbox;
+      var values = e.currentTarget.dataset.value;
+      console.log(e);
+      for (var i = 0, lenI = items.length; i < lenI; ++i) {
+        if (items[i].value == values) {
+          items[i].checked = !items[i].checked;
+          break;
+        }
+      }
+    },
+    longpress: function longpress(modalName) {
+      console.log('长按事件');
+      this.modalName = modalName;
+      this.isLongPress = true; // 标记为长按
+    },
+    Touchstart: function Touchstart(e) {
+      var _this9 = this;
+      var modalName = e.currentTarget.dataset.target;
+      var commentID = e.currentTarget.dataset.commentid;
+      var id = e.currentTarget.dataset.id;
+      console.log(e);
+      this.timer = setTimeout(function () {
+        _this9.longpress(modalName);
+        _this9.nav = false;
+      }, 2000);
+    },
+    Touchend: function Touchend() {
+      clearTimeout(this.timer);
+      this.nav = true; // 重置导航标志位
+    },
+    makesure: function makesure(e) {
+      uni.showLoading({
+        title: '正在删除'
+      });
+      this.getStorageopenid();
+      console.log(e);
+      var _id = e.currentTarget.dataset.id;
+      var type = e.currentTarget.dataset.type;
+      var that = this;
+      console.log(_id, type);
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/delectmany?_id=' + _id + '&&type=' + type,
+        success: function success(res) {
+          console.log(res);
+          if (type == 1) {
+            that.getArtcles();
+          } else if (type == 3) {
+            that.getvlog();
+            uni.hideLoading();
+          } else if (type == 2) {
+            that.getData();
+            console.log("hhhh");
+          } else if (type == 4) {
+            that.getmyactivity();
+          }
+        }
+      });
+    },
+    NAv: function NAv(e) {
+      var _id = e.currentTarget.dataset.id;
+      this.id = e.currentTarget.dataset.id;
+      if (!this.isLongPress) {
+        // 只有当不是长按时才执行点击事件
+        uni.navigateTo({
+          url: '/pages/videofull/videofull?id=' + _id
+        });
+      }
     }
   }
 };

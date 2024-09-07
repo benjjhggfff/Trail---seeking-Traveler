@@ -209,12 +209,12 @@
 			// 搜索
 			gotoguiderDetail(id) {
 
-				const exists = that.record.some(item => item === that.value);
+				const exists = this.record.some(item => item === this.value);
 				if (!exists) {
-					that.record.push(that.value)
+					this.record.push(this.value)
 				}
 				uni.navigateTo({
-					url: '/pages/articledetail/articledetail?_id=' + id,
+					url: '/pages/articledetail/articledetail?id=' + id,
 					success: (res) => {
 						uni.setStorage({
 							key: 'record',

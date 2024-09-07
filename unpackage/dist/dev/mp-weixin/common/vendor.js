@@ -1801,7 +1801,7 @@ function initData(vueOptions, context) {
     try {
       data = data.call(context); // 支持 Vue.prototype 上挂的数据
     } catch (e) {
-      if (Object({"VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","NODE_ENV":"development","BASE_URL":"/"}).VUE_APP_DEBUG) {
+      if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
         console.warn('根据 Vue 的 data 函数初始化小程序 data 失败，请尽量确保 data 函数中不访问 vm 对象，否则可能影响首次数据渲染速度。', data);
       }
     }
@@ -8844,7 +8844,7 @@ function type(obj) {
 
 function flushCallbacks$1(vm) {
     if (vm.__next_tick_callbacks && vm.__next_tick_callbacks.length) {
-        if (Object({"VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","NODE_ENV":"development","BASE_URL":"/"}).VUE_APP_DEBUG) {
+        if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
             var mpInstance = vm.$scope;
             console.log('[' + (+new Date) + '][' + (mpInstance.is || mpInstance.route) + '][' + vm._uid +
                 ']:flushCallbacks[' + vm.__next_tick_callbacks.length + ']');
@@ -8865,14 +8865,14 @@ function nextTick$1(vm, cb) {
     //1.nextTick 之前 已 setData 且 setData 还未回调完成
     //2.nextTick 之前存在 render watcher
     if (!vm.__next_tick_pending && !hasRenderWatcher(vm)) {
-        if(Object({"VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","NODE_ENV":"development","BASE_URL":"/"}).VUE_APP_DEBUG){
+        if(Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG){
             var mpInstance = vm.$scope;
             console.log('[' + (+new Date) + '][' + (mpInstance.is || mpInstance.route) + '][' + vm._uid +
                 ']:nextVueTick');
         }
         return nextTick(cb, vm)
     }else{
-        if(Object({"VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","NODE_ENV":"development","BASE_URL":"/"}).VUE_APP_DEBUG){
+        if(Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG){
             var mpInstance$1 = vm.$scope;
             console.log('[' + (+new Date) + '][' + (mpInstance$1.is || mpInstance$1.route) + '][' + vm._uid +
                 ']:nextMPTick');
@@ -8968,7 +8968,7 @@ var patch = function(oldVnode, vnode) {
     });
     var diffData = this.$shouldDiffData === false ? data : diff(data, mpData);
     if (Object.keys(diffData).length) {
-      if (Object({"VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","NODE_ENV":"development","BASE_URL":"/"}).VUE_APP_DEBUG) {
+      if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"mytrip2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
         console.log('[' + (+new Date) + '][' + (mpInstance.is || mpInstance.route) + '][' + this._uid +
           ']差量更新',
           JSON.stringify(diffData));
@@ -18045,6 +18045,12 @@ var _default = {
       "navigationBarTitleText": "",
       "enablePullDownRefresh": false
     }
+  }, {
+    "path": "pages/fujinclassDetail/fujinclassDetail",
+    "style": {
+      "navigationBarTitleText": "",
+      "enablePullDownRefresh": false
+    }
   }],
   "globalStyle": {
     "navigationBarTextStyle": "black",
@@ -18256,7 +18262,7 @@ function normalizeComponent (
 
 /***/ }),
 
-/***/ 440:
+/***/ 464:
 /*!*************************************************************************************************!*\
   !*** C:/uniapp/mytrip2/mytrip2/uni_modules/uni-icons/components/uni-icons/uniicons_file_vue.js ***!
   \*************************************************************************************************/
@@ -18757,99 +18763,6 @@ var fontData = [{
 
 // export const fontData = JSON.parse<IconsDataItem>(fontDataJson)
 exports.fontData = fontData;
-
-/***/ }),
-
-/***/ 455:
-/*!**********************************************************************!*\
-  !*** C:/uniapp/mytrip2/mytrip2/uni_modules/sp-editor/utils/index.js ***!
-  \**********************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.addLink = addLink;
-exports.linkFlag = void 0;
-var _slicedToArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/slicedToArray */ 5));
-var _typeof2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/typeof */ 13));
-// 标识必须独一无二 - 标识是为了使用insertText插入标识文本后，查找到标识所在delta位置的索引
-var linkFlag = '#-*=*-*=*-*=*@-link超链接标识link-@*=*-*=*-*=*-#';
-exports.linkFlag = linkFlag;
-function addLink(editorCtx, attr) {
-  // 先插入一段文本内容
-  editorCtx.insertText({
-    text: linkFlag
-  });
-  // 获取全文delta内容
-  editorCtx.getContents({
-    success: function success(res) {
-      var options = res.delta.ops;
-      var findex = options.findIndex(function (item) {
-        var _item$insert;
-        return item.insert && (0, _typeof2.default)(item.insert) !== 'object' && ((_item$insert = item.insert) === null || _item$insert === void 0 ? void 0 : _item$insert.indexOf(linkFlag)) !== -1;
-      });
-      // 根据标识查找到插入的位置
-      if (findex > -1) {
-        var findOption = options[findex];
-        var findAttributes = findOption.attributes;
-        // 将该findOption分成三部分：前内容 要插入的link 后内容
-        var _findOption$insert$sp = findOption.insert.split(linkFlag),
-          _findOption$insert$sp2 = (0, _slicedToArray2.default)(_findOption$insert$sp, 2),
-          prefix = _findOption$insert$sp2[0],
-          suffix = _findOption$insert$sp2[1];
-        var handleOps = [];
-        // 前内容
-        if (prefix) {
-          var prefixOps = findAttributes ? {
-            insert: prefix,
-            attributes: findAttributes
-          } : {
-            insert: prefix
-          };
-          handleOps.push(prefixOps);
-        }
-        // 插入的link
-        var linkOps = {
-          insert: attr.text,
-          attributes: {
-            link: attr.href,
-            textDecoration: attr.textDecoration || 'none',
-            // 下划线
-            color: attr.color || '#007aff'
-          }
-        };
-        handleOps.push(linkOps);
-        // 后内容
-        if (suffix) {
-          var suffixOps = findAttributes ? {
-            insert: suffix,
-            attributes: findAttributes
-          } : {
-            insert: suffix
-          };
-          handleOps.push(suffixOps);
-        }
-        // 删除原options[findex]并在findex位置插入上述三个ops
-        options.splice(findex, 1);
-        options.splice.apply(options, [findex, 0].concat(handleOps));
-        // 最后重新初始化内容，注意该方法会导致光标重置到最开始位置
-        editorCtx.setContents({
-          delta: {
-            ops: options
-          }
-        });
-        // 所以最后建议使富文本光标失焦，让用户手动聚焦光标
-        editorCtx.blur();
-      }
-    }
-  });
-}
 
 /***/ }),
 
@@ -23071,106 +22984,97 @@ var request = function request() {
       } else {
         // 将 token 放入请求头中
         options.headers['Authorization'] = 'Bearer ' + userToken;
+        options.headers = {
+          'content-type': 'application/json;charset=utf-8'
+        };
+        return uni.request({
+          url: _url.default + options.url,
+          data: options.data,
+          header: options.headers,
+          method: options.method,
+          success: function success(response) {
+            console.log(response, 'response');
+
+            // console.log(response.data)
+            var result = response.data;
+            if (result.code == 500) {
+              uni.showToast({
+                icon: 'none',
+                title: result.message,
+                duration: 1500
+              });
+            } else {
+              options.success(result);
+            }
+          },
+          complete: function complete() {
+            console.log(_url.default + options.url);
+          },
+          fail: function fail(error) {
+            console.log(error, 'error');
+            if (error && error.response) {
+              showError = function showError(error) {
+                var errorMsg = '';
+                switch (error.status) {
+                  case 400:
+                    errorMsg = '请求参数错误';
+                    break;
+                  case 401:
+                    errorMsg = '未授权，请登录';
+                    break;
+                  case 403:
+                    errorMsg = '跨域拒绝访问';
+                    break;
+                  case 404:
+                    errorMsg = "\u8BF7\u6C42\u5730\u5740\u51FA\u9519: ".concat(error.config.url);
+                    break;
+                  case 408:
+                    errorMsg = '请求超时';
+                    break;
+                  case 500:
+                    errorMsg = '服务器内部错误';
+                    break;
+                  case 501:
+                    errorMsg = '服务未实现';
+                    break;
+                  case 502:
+                    errorMsg = '网关错误';
+                    break;
+                  case 503:
+                    errorMsg = '服务不可用';
+                    break;
+                  case 504:
+                    errorMsg = '网关超时';
+                    break;
+                  case 505:
+                    errorMsg = 'HTTP版本不受支持';
+                    break;
+                  default:
+                    errorMsg = error.msg;
+                    break;
+                }
+                uni.showToast({
+                  title: errorMsg,
+                  icon: 'none',
+                  duration: 1000,
+                  complete: function complete() {
+                    setTimeout(function () {
+                      uni.hideToast();
+                    }, 1000);
+                  }
+                });
+              };
+              showError(error.response);
+            }
+          },
+          timeout: 30000
+        });
       }
     }
   }
   // 请求头信息
-  options.headers = {
-    'content-type': 'application/json;charset=utf-8'
-  };
 
   // 如果调用接口不明确不显示 loading
-  if (!options.hideLoading) {
-    uni.showLoading({
-      title: '加载中'
-    });
-  }
-  return uni.request({
-    url: _url.default + options.url,
-    data: options.data,
-    header: options.headers,
-    method: options.method,
-    success: function success(response) {
-      console.log(response, 'response');
-      if (!options.hideLoading) {
-        uni.hideLoading();
-      }
-      // console.log(response.data)
-      var result = response.data;
-      if (result.code == 500) {
-        uni.showToast({
-          icon: 'none',
-          title: result.message,
-          duration: 1500
-        });
-      } else {
-        options.success(result);
-      }
-    },
-    complete: function complete() {
-      console.log(_url.default + options.url);
-      uni.hideLoading();
-    },
-    fail: function fail(error) {
-      console.log(error, 'error');
-      uni.hideLoading();
-      if (error && error.response) {
-        showError = function showError(error) {
-          var errorMsg = '';
-          switch (error.status) {
-            case 400:
-              errorMsg = '请求参数错误';
-              break;
-            case 401:
-              errorMsg = '未授权，请登录';
-              break;
-            case 403:
-              errorMsg = '跨域拒绝访问';
-              break;
-            case 404:
-              errorMsg = "\u8BF7\u6C42\u5730\u5740\u51FA\u9519: ".concat(error.config.url);
-              break;
-            case 408:
-              errorMsg = '请求超时';
-              break;
-            case 500:
-              errorMsg = '服务器内部错误';
-              break;
-            case 501:
-              errorMsg = '服务未实现';
-              break;
-            case 502:
-              errorMsg = '网关错误';
-              break;
-            case 503:
-              errorMsg = '服务不可用';
-              break;
-            case 504:
-              errorMsg = '网关超时';
-              break;
-            case 505:
-              errorMsg = 'HTTP版本不受支持';
-              break;
-            default:
-              errorMsg = error.msg;
-              break;
-          }
-          uni.showToast({
-            title: errorMsg,
-            icon: 'none',
-            duration: 1000,
-            complete: function complete() {
-              setTimeout(function () {
-                uni.hideToast();
-              }, 1000);
-            }
-          });
-        };
-        showError(error.response);
-      }
-    },
-    timeout: 30000
-  });
 };
 var _default = request;
 exports.default = _default;

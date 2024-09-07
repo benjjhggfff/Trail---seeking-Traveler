@@ -146,7 +146,7 @@ exports.default = void 0;
 var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/getdateTime.js */ 120));
 var emoKeyboard = function emoKeyboard() {
   __webpack_require__.e(/*! require.ensure | components/emoKeyboard */ "components/emoKeyboard").then((function () {
-    return resolve(__webpack_require__(/*! @/components/emoKeyboard.vue */ 443));
+    return resolve(__webpack_require__(/*! @/components/emoKeyboard.vue */ 467));
   }).bind(null, __webpack_require__)).catch(__webpack_require__.oe);
 };
 var _default = {
@@ -189,6 +189,11 @@ var _default = {
   onLoad: function onLoad(e) {
     var _this = this;
     this.openidA = e.openid;
+    if (e.openid) {
+      uni.navigateTo({
+        url: '/pages/login/login'
+      });
+    }
     this.avatarUrl = e.avatarUrl;
     this.getData();
     uni.setNavigationBarTitle({

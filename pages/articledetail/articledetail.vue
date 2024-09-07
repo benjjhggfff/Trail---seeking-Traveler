@@ -51,113 +51,224 @@
 						<!-- 判断 -->
 						<view v-if="itemcomment.comment.openid===iteminfo.openid">
 							<!-- 长按点击事件 -->
+							<view class="" v-if="itemcomment.openidA" v-for="(iteminfo2,indexinfo2) in UserInfo || []"
+								:key="indexinfo2">
+								<view class="cu-item" style="display: flex;margin-top: 20rpx; ">
+									<view class="" style="margin-left: 20rpx;">
+										<view class="cu-avatar round lg"
+											:style="[{ backgroundImage:'url(' + iteminfo.avatarUrl+ ')' }]">
 
-							<view class="cu-item" style="display: flex;margin-top: 20rpx; ">
-								<view class="" style="margin-left: 20rpx;">
-									<view class="cu-avatar round lg"
-										:style="[{ backgroundImage:'url(' + iteminfo.avatarUrl+ ')' }]">
+										</view>
+									</view>
+
+									<view class="content" style="width: 100%;">
+										<view class="text-black" style="margin-top: -110rpx;">
+											<view class="text-cut"
+												style="margin-left: 20rpx; color: gray;font-size: 25rpx;">
+												{{iteminfo.nickName}}
+											</view>
+
+										</view>
+
+										<view class="" style="display: flex;margin-top: 15rpx;width: 100%;"
+											v-if="iteminfo2.openid===itemcomment.openidA">
+											<view class="" @click="reply" @touchstart="Touchstart" @touchend="Touchend"
+												data-target="ChooseModal"
+												style="width: 350rpx; margin-left: 15rpx;height: auto;">
+												@{{iteminfo2.nickName}} &nbsp;{{itemcomment.comment.comment}}
+											</view>
+											<view class=""
+												style="color: gainsboro;font-size: 20rpx;margin-left: -10rpx;width: 100rpx;margin-top: 10rpx;">
+												{{itemcomment.comment.time}}
+											</view>
+											<view class=""
+												style="color: gray;margin-left: 0rpx;font-size: 20rpx;width: 60rpx;margin-top: 7rpx;">
+												回复
+											</view>
+											<view class="" style="width: 100rpx;margin-left: 0rpx;" @click="likeComment"
+												:data-commentId="itemcomment._id " :data-articleId="item._id "
+												:data-authoropenid="itemcomment.comment.openid ">
+												<image src="/static/images/点赞.png" mode=""
+													style="width: 50rpx;height: 50rpx;margin-left: 20rpx;margin-top: -15rpx;">
+												</image>{{itemcomment.like}}
+											</view>
+											<view class="cu-modal bottom-modal"
+												:class="modalName=='ChooseModal'?'show':''" @tap="hideModal">
+												<view class="cu-dialog" @tap.stop="">
+													<view class="cu-bar bg-white">
+														<view class="action text-blue" @tap="hideModal">取消</view>
+														<!-- <view class="action text-blue" @tap="hideModal" @click="makesure" >确定</view> -->
+													</view>
+													<view class="grid col-3 padding-sm">
+														<view v-for="(checkbox,index) in checkbox" class="padding-xs"
+															:key="index" style="margin-left: 80rpx;">
+															<button class="cu-btn blue lg block"
+																:class="checkbox.checked?'bg-blue':'line-blue'"
+																@click="makesure" style="text-align: justify;"
+																@tap="ChooseCheckbox" :data-value="checkbox.value"
+																:data-id="item._id" :data-commentid="itemcomment._id"
+																:data-openidA="item.openid">
+																{{checkbox.name}}
+																<view class="cu-tag sm round"
+																	:class="checkbox.checked?'bg-white text-blue':'bg-blue'"
+																	v-if="checkbox.hot">HOT</view>
+															</button>
+														</view>
+													</view>
+												</view>
+											</view>
+
+
+										</view>
+
 
 									</view>
 								</view>
+							</view>
+							<view class="" v-else>
+								<view class="cu-item" style="display: flex;margin-top: 20rpx; ">
+									<view class="" style="margin-left: 20rpx;">
+										<view class="cu-avatar round lg"
+											:style="[{ backgroundImage:'url(' + iteminfo.avatarUrl+ ')' }]">
 
-								<view class="content" style="width: 100%;">
-									<view class="text-black" style="margin-top: -110rpx;">
-										<view class="text-cut"
-											style="margin-left: 20rpx; color: gray;font-size: 25rpx;">
-											{{iteminfo.nickName}}
-										</view>
-
-									</view>
-
-									<view class="" style="display: flex;margin-top: 15rpx;width: 100%;">
-										<view class="" @click="reply" @touchstart="Touchstart" @touchend="Touchend"
-											:data-id="item._id" :data-commentID="itemcomment._id"
-											style="width: 200rpx; margin-left: 15rpx;height: auto;">
-											{{itemcomment.comment.comment}}
-										</view>
-										<view class=""
-											style="color: gainsboro;font-size: 20rpx;margin-left: 0rpx;width: 120rpx;">
-											{{itemcomment.comment.time}}
-										</view>
-										<view class=""
-											style="color: gray;margin-left: 0rpx;font-size: 20rpx;width: 80rpx;">
-											回复
-										</view>
-										<view class="" style="width: 100rpx;margin-left: 30rpx;">
-											<image src="/static/images/点赞.png" mode=""
-												style="width: 50rpx;height: 50rpx;margin-left: 0rpx;margin-top: -15rpx;">
-											</image>
 										</view>
 									</view>
 
+									<view class="content" style="width: 100%;">
+										<view class="text-black" style="margin-top: -110rpx;">
+											<view class="text-cut"
+												style="margin-left: 20rpx; color: gray;font-size: 25rpx;">
+												{{iteminfo.nickName}}
+											</view>
 
+										</view>
+
+										<view class="" style="display: flex;margin-top: 15rpx;width: 100%;">
+											<view class="" @click="reply" @touchstart="Touchstart" @touchend="Touchend"
+												data-target="ChooseModal" :data-openidA="item.openid"
+												:data-nickname="iteminfo.nickName"
+												style="width: 350rpx; margin-left: 15rpx;height: auto;">
+												{{itemcomment.comment.comment}}
+											</view>
+											<view class=""
+												style="color: gainsboro;font-size: 20rpx;margin-left: -10rpx;width: 100rpx;margin-top: 10rpx;">
+												{{itemcomment.comment.time}}
+											</view>
+											<view class=""
+												style="color: gray;margin-left: 0rpx;font-size: 20rpx;width: 60rpx;margin-top: 7rpx;">
+												回复
+											</view>
+											<view class="" style="width: 100rpx;margin-left: 0rpx;" @click="likeComment"
+												:data-commentid="itemcomment._id " :data-articleid="item._id "
+												:data-authoropenid="itemcomment.comment.openid ">
+												<image src="/static/images/点赞.png" mode=""
+													style="width: 50rpx;height: 50rpx;margin-left: 20rpx;margin-top: -15rpx;">
+												</image>{{itemcomment.like}}
+											</view>
+											<view class="cu-modal bottom-modal"
+												:class="modalName=='ChooseModal'?'show':''" @tap="hideModal">
+												<view class="cu-dialog" @tap.stop="">
+													<view class="cu-bar bg-white">
+														<view class="action text-blue" @tap="hideModal">取消</view>
+														<!-- <view class="action text-blue" @tap="hideModal" @click="makesure" >确定</view> -->
+													</view>
+													<view class="grid col-3 padding-sm">
+														<view v-for="(checkbox,index) in checkbox" class="padding-xs"
+															:key="index" style="margin-left: 80rpx;">
+															<button class="cu-btn blue lg block"
+																:class="checkbox.checked?'bg-blue':'line-blue'"
+																@click="makesure" style="text-align: justify;"
+																@tap="ChooseCheckbox" :data-value="checkbox.value"
+																:data-id="item._id" :data-commentid="itemcomment._id"
+																:data-openidA="item.openid"
+																:data-nickname="iteminfo.nickName">
+																{{checkbox.name}}
+																<view class="cu-tag sm round"
+																	:class="checkbox.checked?'bg-white text-blue':'bg-blue'"
+																	v-if="checkbox.hot">HOT</view>
+															</button>
+														</view>
+													</view>
+												</view>
+											</view>
+
+
+										</view>
+
+
+									</view>
 								</view>
 							</view>
 
+
+
+
+
 						</view>
-
-
 					</view>
 				</view>
+
+				<view class="" style="height: 100rpx;">
+
+				</view>
+
+
+
+				<view class="emoji-picker" v-if="Showemoj" style="height: 400rpx;">
+
+
+					<view v-for="(emoji, index) in emojiList[curr] || []" :key="index" @click="selectEmoji(emoji)"
+						v-if="Showemoj">
+						{{ emoji }}
+					</view>
+
+
+
+				</view>
 			</view>
 
-			<view class="" style="height: 100rpx;">
+			<!-- 输入评论 -->
+			<view class="cu-bar foot input" :style="[{bottom:InputBottom+'px'}]">
+				<view class="" style="height: 60rpx;width: 700rpx; margin-left: 20rpx;display: flex;">
+					<view class="" style="width: 650rpx;border: darkgrey solid 1rpx ; border-radius: 20rpx;">
+						<input class="solid-bottom" :adjust-position="false" :focus="false" maxlength="300"
+							cursor-spacing="10" confirm-type="send" @confirm="deliverComment" :value="content"
+							placeholder="分享你的观点~" style="margin-top: -6rpx;"></input>
+					</view>
 
-			</view>
+					<view class="">
+						<text class="cuIcon-emojifill text-grey" @click="showemoji"
+							style="font-size: 60rpx; margin-left: 20rpx;"></text>
+
+					</view>
 
 
+				</view>
 
-			<view class="emoji-picker" v-if="Showemoj" style="height: 400rpx;">
+				<view class="" style="margin-left: -300rpx;">
 
-
-				<view v-for="(emoji, index) in emojiList[curr] || []" :key="index" @click="selectEmoji(emoji)"
-					v-if="Showemoj">
-					{{ emoji }}
 				</view>
 
 
 
 			</view>
+
+
 		</view>
-
-		<!-- 输入评论 -->
-		<view class="cu-bar foot input" :style="[{bottom:InputBottom+'px'}]">
-			<view class="" style="height: 60rpx;width: 700rpx; margin-left: 20rpx;display: flex;">
-				<view class="" style="width: 650rpx;border: darkgrey solid 1rpx ; border-radius: 20rpx;">
-					<input class="solid-bottom" :adjust-position="false" :focus="false" maxlength="300"
-						cursor-spacing="10" confirm-type="send" @confirm="deliverComment" :value="content"
-						placeholder="分享你的观点~" style="margin-top: -6rpx;"></input>
-				</view>
-
-				<view class="">
-					<text class="cuIcon-emojifill text-grey" @click="showemoji"
-						style="font-size: 60rpx; margin-left: 20rpx;"></text>
-
-				</view>
-
-
-			</view>
-
-			<view class="" style="margin-left: -300rpx;">
-
-			</view>
-
-
-
-		</view>
-
 	</view>
 
 
 </template>
 
 <script>
+	import request from '../../common/request.js';
 	import getdateTime from '../../common/getdateTime.js'
 
 	// import emoKeyboard from '@/components/emoKeyboard.vue';
 	export default {
 		data() {
 			return {
+				openidA: '',
 				cardCur: 0,
 				id: '',
 				Showemoj: false,
@@ -173,9 +284,23 @@
 				data: [],
 				curr: 0,
 				startX: '', //表情左右滑
-				islongPress: false,
+				isLongPress: false,
 				timer: null,
-				islike: false
+				modalName: '',
+				value: '',
+				islike: false,
+				checkbox: [{
+					value: 0,
+					name: '回复',
+					checked: false,
+					hot: false,
+				}, {
+					value: 1,
+					name: '删除',
+					checked: false,
+					hot: false,
+				}],
+
 
 			};
 
@@ -200,6 +325,54 @@
 			},
 		},
 		methods: {
+			likeComment(e) {
+				var timeStr = getdateTime.dateTimeStr('y-m-d, h:i:s'); // 确保这个函数返回有效的日期字符串
+				if (!timeStr) {
+					console.error('Failed to get date time string');
+					return;
+				}
+				console.log(e);
+				this.nowTime = timeStr.split(',')[0];
+				var commentId = e.currentTarget.dataset.commentid;
+				var authoropenid = e.currentTarget.dataset.authoropenid;
+				var articleId = e.currentTarget.dataset.articleid
+				console.log(commentId);
+				console.log(authoropenid);
+				console.log(articleId);
+				var like = 0;
+				// 定义请求参数
+				console.log("开始请求");
+				const options = {
+					url: '/likeComment', // 请求的URL
+					method: 'POST', // 请求方法，假设为GET
+					data: {
+						commentId: commentId, //所评论的id
+						articleId: articleId,
+						authoropenid: authoropenid,
+						openid: this.openid,
+						msg: '点赞了你的评论',
+						time: this.nowTime,
+						comment: '',
+						type: 1,
+						like: like
+					},
+					success: (response) => {
+						console.log(response);
+						this.getArticlie()
+					},
+					fail: (error) => {
+						// 请求失败处理
+						console.error('请求失败：', error);
+					}
+				};
+
+				// 调用 request 函数发送请求
+				request(options);
+
+
+
+
+			},
 			getStorageopenid() {
 				const value = uni.getStorageSync('openid');
 
@@ -214,6 +387,7 @@
 						this.id,
 					success: (res) => {
 						if (res.data && res.data.data) {
+							console.log("hhh");
 							that.article = res.data.data;
 
 							this.getAuthor();
@@ -266,22 +440,30 @@
 
 
 			Collect() {
-				uni.request({
-					method: 'POST',
-					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/giveAlike',
+				const options = {
+					url: '/giveAlike', // 请求的URL
+					method: 'POST', // 请求方法，假设为GET
 					data: {
 						id: this.id,
 						like: {
 							openid: this.openid,
 							comment: this.content,
 							time: this.nowTime
-						}
+						},
 					},
-					success: (res) => {
+					success: (response) => {
 						this.getArticlie()
 						this.IsCollect()
+					},
+					fail: (error) => {
+						// 请求失败处理
+						console.error('请求失败：', error);
 					}
-				})
+				};
+
+				// 调用 request 函数发送请求
+				request(options);
+
 
 			},
 
@@ -325,78 +507,187 @@
 				this.content = e.detail.value;
 				console.log(e);
 
-				uni.request({
-					method: 'POST',
-					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/addcomment',
-					data: {
-						id: this.id,
-						comment: {
-							openid: this.openid,
-							comment: this.content,
-							time: this.nowTime
+
+				if (this.openidA) {
+					this.content = e.detail.value.split(' ')[1];
+					console.log(this.content);
+					const options = {
+						url: '/replyCommentGuide', // 请求的URL
+						method: 'POST', // 请求方法，假设为GET
+						data: {
+							id: this.id,
+							openidA: this.openidA,
+							like: 0,
+							comment: {
+								openid: this.openid,
+								comment: this.content,
+								time: this.nowTime
+							}
+						},
+						success: (response) => {
+							console.log(response.data.data[0]);
+							this.content = ''; // 清空输入框
+							this.openidA = ''
+
+							this.getArticlie()
+
+
+							this.Showemoj = false;
+						},
+						fail: (error) => {
+							// 请求失败处理
+							console.error('请求失败：', error);
 						}
-					},
-					success: (res) => {
-						console.log(res.data.data[0]);
-						this.content = ''; // 清空输入框
+					};
+
+					// 调用 request 函数发送请求
+					request(options);
 
 
-						this.article = res.data.data;
-						this.comment = res.data.data.comment
 
-						this.Showemoj = false;
-					},
-					fail: (err) => {
-						console.error('Failed to deliver comment:', err);
-						// 这里可以添加错误处理逻辑，比如提示用户
-					}
-				});
+
+				} else {
+					const options = {
+						url: '/addcomment', // 请求的URL
+						method: 'POST', // 请求方法，假设为GET
+						data: {
+							id: this.id,
+							like: 0,
+							comment: {
+								openid: this.openid,
+								comment: this.content,
+								time: this.nowTime
+							}
+						},
+						success: (response) => {
+							console.log(response.data.data[0]);
+							this.content = ''; // 清空输入框
+
+
+
+
+							this.getArticlie()
+							this.Showemoj = false;
+						},
+						fail: (error) => {
+							// 请求失败处理
+							console.error('请求失败：', error);
+						}
+					};
+
+					// 调用 request 函数发送请求
+					request(options);
+
+				}
 			},
 			// 回复评论
-			reply() {
-				console.log('reply');
+			reply(e) {
+				// this.content = e.detail.value.split(' ')[1];
+				// console.log(this.content);
+
+				var openidA = e.currentTarget.dataset.openida;
+				let nickname = e.currentTarget.dataset.nickname;
+				this.value = '@' + nickname
+				// this.deliverComment(openidA)
+				this.openidA = openidA
+
+			},
+			hideModal(e) {
+				this.modalName = null
+				this.isLongPress = false;
+				console.log(e);
+
+			},
+			ChooseCheckbox(e) {
+				let items = this.checkbox;
+				let values = e.currentTarget.dataset.value;
+				console.log(e);
+				for (let i = 0, lenI = items.length; i < lenI; ++i) {
+					if (items[i].value == values) {
+						items[i].checked = !items[i].checked;
+						break
+					}
+				}
 			},
 			// 删除评论//长按事件
-			longpress(commentID, id) {
-				var commentID = commentID
-				var id = id
-				console.log(id);
-				console.log(commentID);
-				this.islongPress = true;
+			longpress(modalName) {
 				console.log('长按事件');
-				uni.request({
-					method: 'POST',
-					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/delectComment',
-					data: {
-						id: id,
-						commentId: commentID
-					},
-					success: (res) => {
-						console.log(res);
-						this.article = res.data.data
-						uni.showToast({
-							icon: 'none',
-							title: '删除成功',
-
-						})
-					}
-				})
+				this.modalName = modalName;
+				this.isLongPress = true; // 标记为长按
 
 			},
+			makesure(e) {
+				console.log(e);
+				var value = e.currentTarget.dataset.value;
+				var commentID = e.currentTarget.dataset.commentid;
+				var openidA = e.currentTarget.dataset.openida;
+				var id = e.currentTarget.dataset.id;
+				let nickname = e.currentTarget.dataset.nickname;
+				// 回复
+				if (value === 0) {
+					console.log("回复");
+					this.modalName = '',
+						this.value = '@' + nickname
+					// this.deliverComment(openidA)
+					this.openidA = openidA
+				} else {
+					//查看
+					this.hideModal()
+
+					console.log(id);
+					console.log(commentID);
+
+
+
+					const options = {
+						url: '/delectComment', // 请求的URL
+						method: 'POST', // 请求方法，假设为GET
+						data: {
+							id: id,
+							commentId: commentID,
+							type: 1
+						},
+						success: (response) => {
+							// console.log(response);
+							this.article = response.data.data
+							uni.showToast({
+								icon: 'none',
+								title: '删除成功',
+
+							})
+						},
+
+						fail: (error) => {
+							// 请求失败处理
+							console.error('请求失败：', error);
+						}
+					};
+
+					// 调用 request 函数发送请求
+					request(options);
+
+
+				}
+			},
+
+
+
 
 			Touchstart(e) {
-				var commentID = e.currentTarget.dataset.commentid
-				var id = e.currentTarget.dataset.id
+				var modalName = e.currentTarget.dataset.target;
+				var commentID = e.currentTarget.dataset.commentid;
+				var id = e.currentTarget.dataset.id;
 				console.log(e);
 				this.timer = setTimeout(() => {
-					this.longpress(commentID, id)
-				}, 2000)
+					this.longpress(modalName);
+					this.nav = false;
+				}, 2000);
 			},
+
 			Touchend() {
 				clearTimeout(this.timer);
-				setTimeout(() => {
-					this.islongPress = false
-				}, 2000)
+
+				this.nav = true; // 重置导航标志位
 			},
 
 
@@ -424,12 +715,18 @@
 			},
 			getData() { //表情可以去这里复制https://geekerline.com/emoji/
 				this.data = [
-					"😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "😊", "😇", "🙂", "🙃", "😉", "😌", "😍", "🥰",
-					"😘", "😗", "😙", "😚", "😋", "😛", "😝", "😜", "🤪", "🤨", "🧐", "🤓", "😎", "🤩", "🥳", "😏",
-					"😒", "😞", "😔", "😟", "😕", "🙁", "😣", "😖", "😫", "😩", "🥺", "😢", "😭", "😤", "😠", "😡",
-					"🤬", "🤯", "😳", "🥵", "🥶", "😱", "😨", "😰", "😥", "😓", "🤗", "🤔", "🤭", "🤫", "🤥", "😶",
-					"😐", "😑", "😬", "🙄", "😯", "😦", "😧", "😮", "😲", "😴", "🤤", "😪", "😵", "🤐", "🥴", "🤢",
-					"🤮", "🤧", "😷", "🤒", "🤕", "🤑", "🤠", "😈", "👿", "👹", "👺", "🤡", "💩", "👻", "💀", "☠",
+					"😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "😊", "😇", "🙂", "🙃", "😉", "😌", "😍",
+					"🥰",
+					"😘", "😗", "😙", "😚", "😋", "😛", "😝", "😜", "🤪", "🤨", "🧐", "🤓", "😎", "🤩", "🥳",
+					"😏",
+					"😒", "😞", "😔", "😟", "😕", "🙁", "😣", "😖", "😫", "😩", "🥺", "😢", "😭", "😤", "😠",
+					"😡",
+					"🤬", "🤯", "😳", "🥵", "🥶", "😱", "😨", "😰", "😥", "😓", "🤗", "🤔", "🤭", "🤫", "🤥",
+					"😶",
+					"😐", "😑", "😬", "🙄", "😯", "😦", "😧", "😮", "😲", "😴", "🤤", "😪", "😵", "🤐", "🥴",
+					"🤢",
+					"🤮", "🤧", "😷", "🤒", "🤕", "🤑", "🤠", "😈", "👿", "👹", "👺", "🤡", "💩", "👻", "💀",
+					"☠",
 					"👽", "👾", "🤖", "🎃", "😺", "😸", "😹", "😻", "😼", "😽", "🙀", "😿", "😾"
 				];
 			},

@@ -5,40 +5,43 @@
 	display: inline-block;
 	vertical-align: top;
 }
-.img_item image { 
-	
+.img_item image {
+
 	border-radius: 15rpx;
 }
-.userphoto image{ 
-	
+.userphoto image {
+
 	position: absolute;
-	
+
 	width: 70rpx;
 	height: 70rpx;
 	border-radius: 100rpx;
-	margin-left:12rpx ;
+	margin-left: 12rpx;
 	margin-top: -125rpx;
 }
-.username{ 
+.username {
 	position: relative;
 	top: -110rpx;
 	left: 100rpx;
 	color: aliceblue;
 }
-.title{ 
+.title {
 	position: relative;
 	top: -10rpx;
 	margin-left: 14rpx;
-	
+
 	overflow: hidden;
 	text-overflow: ellipsis;
-	text-overflow: ellipsis;  /* 超出部分省略号 */
-	 display: -webkit-box; /** 对象作为伸缩盒子模型显示 **/
-	 -webkit-box-orient: vertical; /** 设置或检索伸缩盒对象的子元素的排列方式 **/
-	 -webkit-line-clamp: 1
+	text-overflow: ellipsis;
+	/* 超出部分省略号 */
+	display: -webkit-box;
+	/** 对象作为伸缩盒子模型显示 **/
+	-webkit-box-orient: vertical;
+	/** 设置或检索伸缩盒对象的子元素的排列方式 **/
+	-webkit-line-clamp: 1
 }
-.dianz image{
-	width:20rpx;
+.dianz image {
+	width: 20rpx;
 	height: 20rpx;
 }
 

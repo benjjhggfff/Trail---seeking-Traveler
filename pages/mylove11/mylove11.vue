@@ -80,6 +80,11 @@
 		},
 		onLoad(e) {
 			this.openid = e.openid
+			if (e.openid) {
+				uni.navigateTo({
+					url: '/pages/login/login'
+				})
+			}
 			this.getmyactivity()
 			this.getArtcles(e.openid)
 			setTimeout(() => {

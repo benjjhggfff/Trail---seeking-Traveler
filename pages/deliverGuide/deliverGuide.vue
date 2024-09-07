@@ -1,13 +1,13 @@
 <template>
 	<view class="home" style="background-color: #FFF; ">
 
-		<view class="" v-if="readOnly" style=" width: 740rpx;height: 1300rpx;">
+		<view class="" v-if="readOnly" style=" width: 740rpx;">
 			<textarea name="" id="" cols="35" rows="18" @input="getconten"
-				style="margin-left: 20rpx; margin-top: 30rpx; width: 660rpx;height: 400rpx;"
+				style="margin-left: 20rpx; margin-top: 30rpx; width: 660rpx;height: 300rpx;"
 				placeholder="说点什么吧"></textarea>
 			<view class="" style="width:740rpx;">
 				<view style=" margin-left: -40rpx;position: absolute;  left: 44px;width:740rpx; ">
-					<view class="grid col-4 grid-square" style="width: 700rpx; height: ">
+					<view class="grid col-4 grid-square" style="width: 700rpx;  ">
 						<view class="bg-img" v-for="(item,index) in imgList" :key="index" @tap="ViewImage"
 							:data-url="imgList[index]" style="height: 230rpx; width: 226rpx; margin-left: -15rpx;">
 							<image :src="imgList[index]" mode="aspectFill"></image>
@@ -55,7 +55,21 @@
 								<input type="text" placeholder="请输入文章标题" @input="gettitle"
 									style="margin-left: 30rpx;margin-top: -5rpx;" />
 							</view>
+
 						</view>
+						<view class="cu-form-group margin-top" style="margin-left: -15rpx;">
+							<view class=""
+								style="background-color: lightsteelblue; width: 20rpx;height: 20rpx;border-radius: 100rpx;margin-left: -20rpx;">
+
+							</view>
+							<view class="title" style="margin-left: 10rpx;">选择类型</view>
+							<picker @change="PickerChange" :value="index" :range="picker">
+								<view class="picker">
+									{{index>-1?picker[index]:'呀呼~'}}
+								</view>
+							</picker>
+						</view>
+
 					</view>
 				</view>
 			</view>
@@ -77,20 +91,20 @@
 
 
 		</view>
-		<view class="editor" v-if="!readOnly">
+		<!-- 		<view class="editor" v-if="!readOnly">
 			<sp-editor :toolbar-config="toolbarConfig" :readOnly="readOnly" @input="inputOver" @upinImage="upinImage"
 				@init="initEditor" @overMax="overMax" @exportHtml="exportHtml" @addLink="addLink"></sp-editor>
 
 
 
-		</view>
-		<view class="footer">
+		</view> -->
+		<!-- <view class="footer">
 			<view>
 				富文本输入
 			</view>
-			<!-- <switch  color="#FFCC33" style="transform:scale(0.7)；"/>// -->
-			<switch color="#FFCC33" style="transform:scale(0.7)" :checked="!readOnly" @change="change" />
-		</view>
+			<! <switch  color="#FFCC33" style="transform:scale(0.7)；"/>// -->
+		<!-- <switch color="#FFCC33" style="transform:scale(0.7)" :checked="!readOnly" @change="change" /> -->
+		<!-- </view> -->
 	</view>
 </template>
 
@@ -112,7 +126,9 @@
 				openid: '',
 				imgList: [],
 				mediaQueryOb: null, // 响应式媒体查询
-				id: ''
+				id: '',
+				index: 0,
+				picker: ['自驾游', '自由行', '徒步', '亲子游', '露营', '穷游', '购物', '摄影', '人文', '活动'],
 			}
 		},
 		mounted() {
@@ -146,6 +162,9 @@
 					})
 				}
 			},
+			PickerChange(e) {
+				this.index = e.detail.value
+			},
 			gettitle(e) {
 				this.title = e.detail.value
 			},
@@ -171,7 +190,9 @@
 							title: this.title,
 							content: this.content,
 							status: status,
-							type: 1
+							tripcity: this.tripcity,
+							type: 1,
+							style: this.index
 						},
 						success: (res) => {
 							console.log(res);
@@ -189,10 +210,12 @@
 							avatar: this.imgList,
 							title: this.title,
 							content: this.content,
-							status: status
+							tripcity: this.tripcity,
+							status: status,
+							style: this.index
 						},
 						success: (res) => {
-							console.log();
+							console.log(res);
 							console.log(res.data.id);
 							this.LoadModal(res.data.id, status)
 						}
@@ -225,7 +248,11 @@
 			// 获取openid
 			getStorageopenid() {
 				const value = uni.getStorageSync('openid');
-
+				if (value) {
+					uni.navigateTo({
+						url: '/pages/login/login'
+					})
+				}
 				this.openid = value
 
 			},
@@ -446,7 +473,7 @@
 	.home {
 		padding: 12px;
 		box-sizing: border-box;
-		height: calc(100vh - var(--window-top));
+		// height: calc(100vh - var(--window-top));
 		height: 100%;
 
 		.header,
@@ -480,6 +507,21 @@
 
 		.cu-form-group {
 			width: 700rpx;
+		}
+
+		.text {
+			font-size: 12px;
+			color: #666;
+			margin-top: 5px;
+		}
+
+		.uni-px-5 {
+			padding-left: 10px;
+			padding-right: 10px;
+		}
+
+		.uni-pb-5 {
+			padding-bottom: 10px;
 		}
 
 	}

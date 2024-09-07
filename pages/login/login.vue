@@ -241,15 +241,20 @@
 
 <style lang="scss">
 	page {
-		background: #d7e2eb;
+
+		background-image: url('https://mp-edaf35b6-c97c-4883-aade-1991c67b6058.cdn.bspapp.com/cloudstorage/2b3f65f0-5749-46ab-ae70-e9473876d840.jpg');
+		background-size: cover;
+		background-repeat: no-repeat;
+
+
 
 	}
 
 	.v1 {
-		background: rgb(230, 236, 243);
+
 		width: 550rpx;
-		padding-top: 40rpx;
-		margin-top: 130rpx;
+		padding-top: 45%;
+
 		margin-left: 95rpx;
 		border: #fff;
 		border-radius: 40rpx;

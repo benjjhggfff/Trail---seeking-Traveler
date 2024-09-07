@@ -196,6 +196,10 @@ var _default = {
           console.log(res);
           _this.INFO = res.data.data.user;
           _this.allData = res.data.data.allData;
+          uni.setStorage({
+            key: 'info',
+            data: _this.allData.length
+          });
         }
       });
     }

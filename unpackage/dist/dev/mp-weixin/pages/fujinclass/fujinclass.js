@@ -206,6 +206,247 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -218,33 +459,44 @@ var _default = {
   },
   onLoad: function onLoad(e) {
     var _this = this;
-    this.getnav();
     console.log(e);
     this.id = e.id;
     this.longitude = e.longitude;
     this.latitude = e.latitude;
+    // 美食
     if (this.id === '661e212c09664cbba0232861') {
       uni.request({
         url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&keywords=&types=050000&radius=1000&offset=20&page=1&extensions=all"),
         success: function success(res) {
           console.log(res);
           _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
-      });
+      }); //酒店
     } else if (this.id === '661e215cbd022087df4c37bd') {
       uni.request({
         url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&radius=10000&types=100000&offset=100"),
         success: function success(res) {
           console.log(res);
-          _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
-      });
-    } else if (this.id === '661e21c9a7c432936bc4ce16') {
+      }); //加油站
+    } else if (e.id === '661e21c9a7c432936bc4ce16') {
       uni.request({
-        url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&radius=30000&types=010100 &offset=100"),
+        url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&radius=20000&types=010100"),
         success: function success(res) {
-          console.log(res);
+          console.log("加油站", res);
           _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
       });
     } else if (this.id === '661e222b21821b6d2bc11cf6') {
@@ -253,6 +505,10 @@ var _default = {
         success: function success(res) {
           console.log(res);
           _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
       });
     } else if (this.id === '661e231a8b0da4a4e4e954cc') {
@@ -261,14 +517,23 @@ var _default = {
         success: function success(res) {
           console.log(res);
           _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
       });
+      //医院
     } else if (this.id === '661e24ce652341ed5eb3840a') {
       uni.request({
-        url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&radius=50000&types=090101&offset=100"),
+        url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&radius=50000&types=090000&offset=100"),
         success: function success(res) {
           console.log(res);
           _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
       });
     } else if (this.id === '661e25b18620667bb40c0270') {
@@ -277,32 +542,27 @@ var _default = {
         success: function success(res) {
           console.log(res);
           _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
       });
     } else {
       uni.request({
-        url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&radius=50000&types=220103&offset=100"),
+        url: "https://restapi.amap.com/v3/place/around?key=eba7030793d179e8fc9f01b39ba1c141&location=".concat(e.longitude, ",").concat(e.latitude, "&radius=50000&types=140100&offset=100"),
         success: function success(res) {
           console.log(res);
           _this.content = res.data.pois;
+          uni.setStorage({
+            key: 'content',
+            data: _this.content
+          });
         }
       });
     }
   },
-  methods: {
-    getnav: function getnav() {
-      var _this2 = this;
-      var that = this;
-      uni.request({
-        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/fujing2/get',
-        method: 'GET',
-        success: function success(res) {
-          console.log(res);
-          _this2.nav = res.data.data;
-        }
-      });
-    }
-  }
+  methods: {}
 };
 exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
