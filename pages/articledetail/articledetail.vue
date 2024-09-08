@@ -217,8 +217,7 @@
 				<view class="emoji-picker" v-if="Showemoj" style="height: 400rpx;">
 
 
-					<view v-for="(emoji, index) in emojiList[curr] || []" :key="index" @click="selectEmoji(emoji)"
-						v-if="Showemoj">
+					<view v-for="(emoji, index) in emojiList[curr] || []" :key="index" @click="selectEmoji(index)">
 						{{ emoji }}
 					</view>
 
@@ -525,7 +524,7 @@
 							}
 						},
 						success: (response) => {
-							console.log(response.data.data[0]);
+							console.log(response.data.data);
 							this.content = ''; // 清空输入框
 							this.openidA = ''
 
@@ -560,7 +559,7 @@
 							}
 						},
 						success: (response) => {
-							console.log(response.data.data[0]);
+							console.log(response.data.data);
 							this.content = ''; // 清空输入框
 
 
@@ -587,7 +586,7 @@
 
 				var openidA = e.currentTarget.dataset.openida;
 				let nickname = e.currentTarget.dataset.nickname;
-				this.value = '@' + nickname
+				this.content = '@' + nickname
 				// this.deliverComment(openidA)
 				this.openidA = openidA
 
@@ -682,6 +681,9 @@
 					this.longpress(modalName);
 					this.nav = false;
 				}, 2000);
+
+
+
 			},
 
 			Touchend() {
@@ -742,8 +744,9 @@
 			InputBlur(e) {
 				this.InputBottom = 0
 			},
-			selectEmoji(emoji) {
-				this.content += emoji; // 在消息中添加选中的表情
+			selectEmoji(index) {
+				console.log(this.data[index]);
+				this.content += this.data[index]; // 在消息中添加选中的表情
 			},
 			toustart(event) {
 				console.log(e);

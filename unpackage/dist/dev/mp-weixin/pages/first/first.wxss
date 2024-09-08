@@ -98,15 +98,15 @@
 .bigimg image {
   margin-left: 10rpx;
   border-radius: 20rpx;
-  width: 536rpx;
-  height: 420rpx;
+  width: 540rpx;
+  height: 540rpx;
 }
 .title {
   font-size: 32rpx;
 }
 .rightimg {
   position: absolute;
-  right: 40rpx;
+  right: 20rpx;
   top: 533rpx;
   background: #F0EFEB;
 }
@@ -114,8 +114,8 @@
   border-radius: 10rpx;
   margin-bottom: 5rpx;
   display: flex;
-  width: 150rpx;
-  height: 100rpx;
+  width: 173rpx;
+  height: 173rpx;
   flex-direction: column;
 }
 

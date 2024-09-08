@@ -81,7 +81,7 @@
 				<navigator
 					:url="'/pages/fujinclass/fujinclass?id='+item._id+'&longitude='+longitude+'&latitude='+latitude">
 					<image :src="item.img.url" mode=""></image>
-					<text>{{item.classname}}</text>
+					<text style="margin-left: -35rpx;">{{item.classname}}</text>
 				</navigator>
 			</view>
 

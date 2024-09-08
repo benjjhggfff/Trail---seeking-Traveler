@@ -174,9 +174,11 @@ var _default = {
     });
     // 获取游记
     uni.request({
-      url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getDiffTypeArticle?style=' + e.type,
+      url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getDiffTypeArticle?style=' + e.style,
       success: function success(res) {
-        _this.requiredData = res.data.data;
+        console.log(res);
+        _this.requiredData = res.data.articles.data;
+        _this.alluer = res.data.user;
       }
     });
     setTimeout(function () {

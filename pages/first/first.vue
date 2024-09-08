@@ -12,11 +12,12 @@
 
 			</view>
 			<view class="row-parent">
-				<view class="row-item " v-for="(item,index) in navclass" :key="index">
-					<navigator :url="`/pages/firstDetail/firstDetail?type=${index}&&Name=${item.classname}`">
-						<image :src="item.icon.url" mode=""></image>
-						<text>{{item.classname}}</text>
-					</navigator>
+				<view class="row-item " v-for="(item,index) in navclass" :key="index" @click="firstDetaill"
+					:data-index="index" :data-name="item.classname">
+
+					<image :src="item.icon.url" mode=""></image>
+					<text>{{item.classname}}</text>
+
 				</view>
 
 			</view>
@@ -39,22 +40,25 @@
 
 			<view>
 				<!-- 左边大图 -->
-				<view class="bigimg">
-					<image src="/static/images/v2-5d4972d2f083d8ee0f52b6c9623774bc_720w.jpg" mode=""></image>
+				<view class="bigimg" @click="tolookfor(recommend[0].tripcity)">
+					<image :src="recommend[0].avatar[index]" mode=""></image>
 				</view>
 
 				<view class="">
-					<p class="title">标题</p>
+					<p class="recommend">游记</p>
 					<view class="userinfo">
-						<image src="/static/images/OIP-C.jpg" mode=""></image>
-						<p class="username">渔人</p>
-						<p class="username">我在&nbsp;丽江</p>
+
+
+						<p class="username" style="margin-top: 90%;margin-left: 30rpx;font-size: 35rpx;">
+							我在&nbsp;{{recommend[0].tripcity}}</p>
 					</view>
 				</view>
 			</view>
 			<!-- 右边 -->
 			<view class="rightimg">
-				<image src="../../static/images/OIP-C.jpg" v-for="(item,index) in 4" mode="" :key="index"></image>
+				<image :src="item" v-for="(item,index) in recommend[0].avatar" mode="" :key="index"
+					@click="changesize(index)">
+				</image>
 			</view>
 
 
@@ -92,13 +96,17 @@
 				imgArr: [], // 存放模拟加载的数据,
 				scondnav: [],
 				Token: ' ',
-				alluer: []
+				alluer: [],
+				recommend: [],
+				index: 0
+
 			};
 
 		},
 		onLoad() {
 			this.getsuershare();
 			this.getData();
+			this.getrecommend()
 			this.getscondnav();
 
 			setTimeout(() => {
@@ -111,7 +119,41 @@
 
 
 		methods: {
+			changesize(index) {
+				this.index = index
+			},
+			tolookfor(value) {
+				uni.navigateTo({
+					url: '/pages/lookforresult/lookforresult?value=' + value
+				})
+			},
+			getrecommend() {
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/Articlerecommend',
+					success: (res) => {
+						console.log(res);
+						this.recommend = res.data.data
 
+					}
+				})
+			},
+
+
+			firstDetaill(e) {
+				console.log(e);
+				var index = e.currentTarget.dataset.index
+				var Name = e.currentTarget.dataset.name
+				if (index != 9) {
+					uni.navigateTo({
+						url: '/pages/firstDetail/firstDetail?style=' + index + '&&Name=' + Name
+					})
+				} else {
+					uni.navigateTo({
+						url: '/pages/activity/activity'
+					})
+				}
+
+			},
 			getData() {
 				// 定义请求参数
 
@@ -283,8 +325,8 @@
 	.bigimg image {
 		margin-left: 10rpx;
 		border-radius: 20rpx;
-		width: 536rpx;
-		height: 420rpx;
+		width: 540rpx;
+		height: 540rpx;
 	}
 
 	.title {
@@ -294,7 +336,7 @@
 
 	.rightimg {
 		position: absolute;
-		right: 40rpx;
+		right: 20rpx;
 		top: 533rpx;
 		background: #F0EFEB;
 	}
@@ -303,8 +345,8 @@
 		border-radius: 10rpx;
 		margin-bottom: 5rpx;
 		display: flex;
-		width: 150rpx;
-		height: 100rpx;
+		width: 173rpx;
+		height: 173rpx;
 		flex-direction: column; //设置布局方向为水平
 
 	}

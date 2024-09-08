@@ -213,7 +213,7 @@ var _default = {
   onLoad: function onLoad(e) {
     var that = this;
     that.openid = e.openid;
-    if (e.openid) {
+    if (!e.openid) {
       uni.navigateTo({
         url: '/pages/login/login'
       });

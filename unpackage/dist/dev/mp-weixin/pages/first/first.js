@@ -162,28 +162,63 @@ var _default = {
       // 存放模拟加载的数据,
       scondnav: [],
       Token: ' ',
-      alluer: []
+      alluer: [],
+      recommend: [],
+      index: 0
     };
   },
   onLoad: function onLoad() {
     var _this = this;
     this.getsuershare();
     this.getData();
+    this.getrecommend();
     this.getscondnav();
     setTimeout(function () {
       _this.list = _this.requiredData;
     }, 500);
   },
   methods: {
-    getData: function getData() {
+    changesize: function changesize(index) {
+      this.index = index;
+    },
+    tolookfor: function tolookfor(value) {
+      uni.navigateTo({
+        url: '/pages/lookforresult/lookforresult?value=' + value
+      });
+    },
+    getrecommend: function getrecommend() {
       var _this2 = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/Articlerecommend',
+        success: function success(res) {
+          console.log(res);
+          _this2.recommend = res.data.data;
+        }
+      });
+    },
+    firstDetaill: function firstDetaill(e) {
+      console.log(e);
+      var index = e.currentTarget.dataset.index;
+      var Name = e.currentTarget.dataset.name;
+      if (index != 9) {
+        uni.navigateTo({
+          url: '/pages/firstDetail/firstDetail?style=' + index + '&&Name=' + Name
+        });
+      } else {
+        uni.navigateTo({
+          url: '/pages/activity/activity'
+        });
+      }
+    },
+    getData: function getData() {
+      var _this3 = this;
       // 定义请求参数
 
       uni.request({
         url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/classnamelist/get',
         success: function success(response) {
           console.log("response", response);
-          _this2.navclass = response.data.data;
+          _this3.navclass = response.data.data;
         },
         fail: function fail(error) {
           // 请求失败处理
@@ -199,12 +234,12 @@ var _default = {
       this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60, this.getNewsData();
     },
     getscondnav: function getscondnav() {
-      var _this3 = this;
+      var _this4 = this;
       uni.request({
         method: 'POST',
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/scondnav/get",
         success: function success(res) {
-          _this3.scondnav = res.data.data;
+          _this4.scondnav = res.data.data;
         }
       });
     },
@@ -214,13 +249,13 @@ var _default = {
       });
     },
     getsuershare: function getsuershare() {
-      var _this4 = this;
+      var _this5 = this;
       uni.request({
         url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallArticle?status=1",
         success: function success(res) {
           console.log(res);
-          _this4.requiredData = res.data.articles;
-          _this4.alluer = res.data.user;
+          _this5.requiredData = res.data.articles;
+          _this5.alluer = res.data.user;
         }
       });
     },

@@ -104,7 +104,7 @@
 		onLoad(e) {
 
 			this.openid = e.openid
-			if (e.openid) {
+			if (!e.openid) {
 				uni.navigateTo({
 					url: '/pages/login/login'
 				})

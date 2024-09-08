@@ -415,7 +415,7 @@ var _default = {
     // 获取openid
     getStorageopenid: function getStorageopenid() {
       var value = uni.getStorageSync('openid');
-      if (value) {
+      if (!value) {
         uni.navigateTo({
           url: '/pages/login/login'
         });

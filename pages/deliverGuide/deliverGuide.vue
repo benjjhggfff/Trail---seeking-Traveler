@@ -248,7 +248,7 @@
 			// 获取openid
 			getStorageopenid() {
 				const value = uni.getStorageSync('openid');
-				if (value) {
+				if (!value) {
 					uni.navigateTo({
 						url: '/pages/login/login'
 					})

@@ -10,22 +10,19 @@
 
 			<view class="name" style="margin-top: 220rpx;margin-left: 30rpx; font-size: 38rpx; font-weight: 600rpx;">
 				{{ UserInfo.nickName}}
-				<view class="zhanghao" style="margin-top: 20rpx;margin-left: 5rpx; font-size: 27rpx;color: darkgrey;">
-					账号:1234567890
-				</view>
+
 
 				<!-- <image src="/static/images/聊天.png" mode="" style="height: 50rpx;width: 50rpx;position: absolute;top: 108rpx; right: 80rpx;"></image> -->
-				<navigator url="/pages/shezhi/shezhi">
-					<image src="../../static/images/icon-sett.png" mode=""
-						style="height: 60rpx;width: 60rpx;position: absolute;top: 100rpx; right: 20rpx;"></image>
-				</navigator>
+
+
+
 			</view>
 
 
 
 
 
-			<view class="inter" style="position: absolute;top: 440rpx; display: flex;">
+			<view class="inter" style="position: absolute;top: 440rpx; display: flex;margin-left: 15rpx;">
 				<view class="">
 					<navigator :url="`/pages/lightcity/lightcity?openid=${openid}&&avatarUrl=${UserInfo.avatarUrl}`">
 						<view class=""
@@ -43,7 +40,7 @@
 				<view class="">
 					<navigator :url="`/pages/makeSign/makeSign?openid=${openid}&&avatarUrl=${UserInfo.avatarUrl}`">
 						<view class=""
-							style="color: #000; font-weight: 700;margin-right: 20rpx;margin-left: 100rpx;margin-bottom: 15rpx;text-align: center;">
+							style="color: #000; font-weight: 700;margin-right: 20rpx;margin-left: 90rpx;margin-bottom: 15rpx;text-align: center;">
 							{{myMakeSignNum}}
 						</view>
 						<text style="margin-left: 90rpx;">&nbsp;打卡点</text>
@@ -69,7 +66,7 @@
 						style="color: #000; font-weight: 700;margin-right: 20rpx; margin-left: 100rpx;margin-bottom: 15rpx;">
 						11
 					</view>
-					<text style="margin-left: 70rpx;">&nbsp;历史浏览</text>
+					<text style="margin-left: 65rpx;">&nbsp;历史浏览</text>
 					<image src="../../static/images/向右箭头.png" mode=""
 						style="height: 20rpx;width: 20rpx; margin-left: 8rpx;"></image>
 				</view>
@@ -305,14 +302,16 @@
 					<view class="" style="margin-left: 90rpx;">
 						<image src="../../static/images/客服.png" mode=""
 							style="height: 70rpx; width: 70rpx;text-align: center;"></image>
-						<view class="">
-							联系我们
+						<view class="" style="margin-left: -38rpx;">
+							<button open-type="contact" bindcontact="handleContact" plain size="mini"
+								style="border-radius: 20rpx;border: #fff;">联系我们</button>
 						</view>
+
 					</view>
-					<view class="" style="margin-left: 90rpx;" @click="loginout">
+					<view class="" style="margin-left: 60rpx;" @click="loginout">
 						<image src="/static/images/退出.png" mode=""
 							style="height: 70rpx; width: 70rpx;text-align: center;"></image>
-						<view class="">
+						<view class="" style="margin-left: 6rpx;">
 							退出
 						</view>
 					</view>

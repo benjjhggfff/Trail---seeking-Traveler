@@ -447,7 +447,6 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
-//
 // import emoKeyboard from '@/components/emoKeyboard.vue';
 var _default = {
   data: function data() {
@@ -700,7 +699,7 @@ var _default = {
             }
           },
           success: function success(response) {
-            console.log(response.data.data[0]);
+            console.log(response.data.data);
             _this7.content = ''; // 清空输入框
             _this7.openidA = '';
             _this7.getArticlie();
@@ -730,7 +729,7 @@ var _default = {
             }
           },
           success: function success(response) {
-            console.log(response.data.data[0]);
+            console.log(response.data.data);
             _this7.content = ''; // 清空输入框
 
             _this7.getArticlie();
@@ -753,7 +752,7 @@ var _default = {
 
       var openidA = e.currentTarget.dataset.openida;
       var nickname = e.currentTarget.dataset.nickname;
-      this.value = '@' + nickname;
+      this.content = '@' + nickname;
       // this.deliverComment(openidA)
       this.openidA = openidA;
     },
@@ -876,8 +875,9 @@ var _default = {
     InputBlur: function InputBlur(e) {
       this.InputBottom = 0;
     },
-    selectEmoji: function selectEmoji(emoji) {
-      this.content += emoji; // 在消息中添加选中的表情
+    selectEmoji: function selectEmoji(index) {
+      console.log(this.data[index]);
+      this.content += this.data[index]; // 在消息中添加选中的表情
     },
     toustart: function toustart(event) {
       console.log(e);

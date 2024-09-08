@@ -162,7 +162,7 @@ var _default = {
     var _this = this;
     this.openid = e.openid;
     this.getArtcles();
-    if (e.openid) {
+    if (!e.openid) {
       uni.navigateTo({
         url: '/pages/login/login'
       });

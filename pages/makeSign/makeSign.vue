@@ -42,7 +42,7 @@
 			var that = this;
 
 			that.openid = e.openid
-			if (e.openid) {
+			if (!e.openid) {
 				uni.navigateTo({
 					url: '/pages/login/login'
 				})
