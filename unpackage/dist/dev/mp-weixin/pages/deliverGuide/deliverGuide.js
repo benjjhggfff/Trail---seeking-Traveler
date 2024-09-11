@@ -312,7 +312,7 @@ var _default = {
       this.readOnly = !this.readOnly;
       if (this.readOnly) {
         uni.setNavigationBarTitle({
-          title: '轮播模式'
+          title: '游记发表'
         });
       } else {
         uni.setNavigationBarTitle({

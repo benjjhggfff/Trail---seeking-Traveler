@@ -54,15 +54,12 @@
 			<swiper :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true" :circular="true" :autoplay="true"
 				interval="5000" duration="500" @change="cardSwiper" indicator-color="#8799a3"
 				indicator-active-color="#0081ff" style="margin-left: 10rpx;height: 350rpx;">
-				<swiper-item v-for="(item,index) in visibleItems" :key="index" :class="cardCur==index?'cur':''"
-					v-if="TabCur===item.type">
-					<navigator :url="'/pages/videofull/videofull?id='+item._id">
+				<swiper-item v-for="(item,index) in swiper" :key="index" :class="cardCur==index?'cur':''">
+					<navigator :url="'/pages/videofull/videofull?id='+item.vlog_id">
 						<view class="swiper-item">
-							<image :src="item.imgList[0]" mode="aspectFill"
-								style="border-radius: 15rpx;margin-top: 10rpx;">
+							<image :src="item.img" mode="aspectFill" style="border-radius: 15rpx;margin-top: 10rpx;">
 							</image>
-							<video :src="item.url" autoplay loop muted :show-play-btn="false" :controls="false"
-								objectFit="cover" v-if="item.type=='video'"></video>
+
 						</view>
 					</navigator>
 				</swiper-item>
@@ -241,13 +238,10 @@
 			getswiper() {
 				uni.request({
 					method: 'POST',
-					url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/swiper/get",
+					url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/vlog/getvlogSwiper",
 					success: (res) => {
-						if (res && res.data && Array.isArray(res.data.data)) {
-							this.swiper = res.data.data
-						} else {
-							console.error('API 返回的数据格式不正确');
-						}
+						console.log(res);
+						this.swiper = res.data
 						// console.log(res);
 
 					}

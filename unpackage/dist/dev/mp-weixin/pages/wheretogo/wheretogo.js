@@ -282,9 +282,6 @@ exports.default = void 0;
 //
 //
 //
-//
-//
-//
 var _default = {
   data: function data() {
     return {
@@ -387,13 +384,10 @@ var _default = {
       var _this4 = this;
       uni.request({
         method: 'POST',
-        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/swiper/get",
+        url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/vlog/getvlogSwiper",
         success: function success(res) {
-          if (res && res.data && Array.isArray(res.data.data)) {
-            _this4.swiper = res.data.data;
-          } else {
-            console.error('API 返回的数据格式不正确');
-          }
+          console.log(res);
+          _this4.swiper = res.data;
           // console.log(res);
         }
       });

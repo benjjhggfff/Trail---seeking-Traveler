@@ -4,7 +4,7 @@
 
 		<view class="" v-if="readOnly" style=" width: 740rpx">
 			<textarea name="" id="" cols="30" @input="getinput" rows="10"
-				style="margin-left: 25rpx; margin-top: 30rpx; width: 700px;" placeholder="说点什么吧"
+				style="margin-left: 20rpx; margin-top: 30rpx; width: 660rpx;height: 300rpx;" placeholder="说点什么吧"
 				@blur="getinput"></textarea>
 			<view class="" style="width:740rpx;">
 				<view style=" margin-left: -40rpx;position: absolute;  left: 44px;width:740rpx; ">
@@ -52,6 +52,18 @@
 								<input type="text" placeholder="请输入标题" @input="getitle"
 									style="margin-left: 30rpx;margin-top: -5rpx;" />
 							</view>
+						</view>
+						<view class="cu-form-group margin-top" style="margin-left: -15rpx;">
+							<view class=""
+								style="background-color: lightsteelblue; width: 20rpx;height: 20rpx;border-radius: 100rpx;margin-left: -20rpx;">
+
+							</view>
+							<view class="title" style="margin-left: 10rpx;">选择类型</view>
+							<picker @change="PickerChange" :value="index" :range="picker">
+								<view class="picker">
+									{{index>-1?picker[index]:'呀呼~'}}
+								</view>
+							</picker>
 						</view>
 
 
@@ -105,6 +117,8 @@
 				imgList: [],
 				id: '',
 				mediaQueryOb: null, // 响应式媒体查询
+				index: 0,
+				picker: ['江南水乡', '古镇漫游', '高山深涧', '革命圣地', ],
 			}
 		},
 		mounted() {
@@ -134,7 +148,9 @@
 				console.log(event.detail);
 				this.content = event.detail.value
 			},
-
+			PickerChange(e) {
+				this.index = e.detail.value
+			},
 			getitle(e) {
 				this.title = e.detail.value
 			},
@@ -170,7 +186,7 @@
 					return new Promise((resolve, reject) => {
 						// 
 						uniCloud.uploadFile({
-							filePath,
+							filePath: filePath,
 							cloudPath: `${Date.now()}.jpg`,
 							success: (res) => {
 								// 更新this.imgList的引用
@@ -246,7 +262,7 @@
 								content: this.content,
 								time: this.nowTime,
 								status: status,
-								type: 3,
+								type: this.index,
 								_id: this.id
 							},
 							success: (res) => {

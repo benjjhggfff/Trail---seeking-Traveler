@@ -242,6 +242,18 @@ var _getdateTime = _interopRequireDefault(__webpack_require__(/*! ../../common/g
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -258,7 +270,10 @@ var _default = {
       vlogURl: '',
       imgList: [],
       id: '',
-      mediaQueryOb: null // 响应式媒体查询
+      mediaQueryOb: null,
+      // 响应式媒体查询
+      index: 0,
+      picker: ['江南水乡', '古镇漫游', '高山深涧', '革命圣地']
     };
   },
   mounted: function mounted() {
@@ -287,6 +302,9 @@ var _default = {
     getinput: function getinput(event) {
       console.log(event.detail);
       this.content = event.detail.value;
+    },
+    PickerChange: function PickerChange(e) {
+      this.index = e.detail.value;
     },
     getitle: function getitle(e) {
       this.title = e.detail.value;
@@ -402,7 +420,7 @@ var _default = {
                         content: _this5.content,
                         time: _this5.nowTime,
                         status: status,
-                        type: 3,
+                        type: _this5.index,
                         _id: _this5.id
                       },
                       success: function success(res) {

@@ -347,7 +347,7 @@ var _default = {
     this.avatarUrl = e.avatarUrl;
     this.nickName = e.nickName;
     this.openid = e.openid;
-    if (e.openid) {
+    if (!e.openid) {
       uni.navigateTo({
         url: '/pages/login/login'
       });
