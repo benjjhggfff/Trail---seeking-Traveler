@@ -414,6 +414,9 @@
 			this.getmyguanzhu()
 			this.getMylike()
 		},
+		onShow() {
+			this.getData()
+		},
 		methods: {
 			tabSelect(e) {
 				this.TabCur = e.currentTarget.dataset.id;

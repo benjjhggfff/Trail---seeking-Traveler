@@ -189,7 +189,7 @@ var _default = {
   onLoad: function onLoad(e) {
     var _this = this;
     this.openidA = e.openid;
-    if (e.openid) {
+    if (!e.openid) {
       uni.navigateTo({
         url: '/pages/login/login'
       });
@@ -291,10 +291,8 @@ var _default = {
       var _this4 = this;
       console.log(e);
       this.tapindex = e.target.dataset.index;
-      var content = e.target.dataset.content;
-      console.log(content);
       uni.request({
-        url: "https://api.oioweb.cn/api/txt/QQFanyi?sourceText=".concat(encodeURIComponent(content)),
+        url: 'https://api.oioweb.cn/api/txt/QQFanyi?sourceText=' + e.currentTarget.dataset.content,
         success: function success(res) {
           console.log(res);
           if (_this4.translateconyent === res.data.result.targetText) {

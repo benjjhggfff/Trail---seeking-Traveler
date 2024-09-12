@@ -167,6 +167,9 @@
 			},
 			// 微信登录
 			getLogin(userInfo) {
+				uni.showLoading({
+					title: '登录中...'
+				})
 				uni.login({
 					provider: 'weixin',
 					success: (res) => {

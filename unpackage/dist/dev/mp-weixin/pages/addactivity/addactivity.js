@@ -380,7 +380,8 @@ var _default = {
           peoplemoney: this.peoplemoney,
           allpeople: this.allpeople,
           authorname: this.authorname,
-          authorphone: this.Myphone
+          authorphone: this.Myphone,
+          statu: 1
         },
         success: function success(res) {
           console.log(res);

@@ -116,6 +116,9 @@
 
 
 		},
+		onShow() {
+			this.getsuershare()
+		},
 
 
 		methods: {
@@ -127,6 +130,7 @@
 					url: '/pages/lookforresult/lookforresult?value=' + value
 				})
 			},
+
 			getrecommend() {
 				uni.request({
 					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/Articlerecommend',

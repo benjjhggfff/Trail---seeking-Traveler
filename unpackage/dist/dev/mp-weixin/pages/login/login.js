@@ -295,6 +295,9 @@ var _default = {
     },
     // 微信登录
     getLogin: function getLogin(userInfo) {
+      uni.showLoading({
+        title: '登录中...'
+      });
       uni.login({
         provider: 'weixin',
         success: function success(res) {

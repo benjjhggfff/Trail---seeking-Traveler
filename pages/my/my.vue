@@ -344,10 +344,12 @@
 			}
 		},
 		onShow() {
-			// 如果页面成为活跃的 tab 页面，启动定时器
-			if (this.isCurrentPage()) {
-				this.startInterval();
-			}
+			this.getmylightcity();
+			this.getmyactivity();
+			this.myMakesign()
+			this.info = uni.getStorageSync('info');
+			this.get();
+
 		},
 		onUnload() {
 			clearInterval(this.clearInterval);

@@ -158,16 +158,24 @@ var _default = {
       openid: '',
       list: [],
       imgArr: [],
-      requiredData: [] // 存放模拟加载的数据,
+      requiredData: [],
+      // 存放模拟加载的数据,
+      videolist: [],
+      type: ''
     };
   },
   onLoad: function onLoad(e) {
     var _this = this;
     this.value = e.value;
-    this.getArtcles();
-    setTimeout(function () {
-      _this.list = _this.allArea;
-    }, 500);
+    this.type = e.type;
+    if (e.type == 1) {
+      this.getArtcles();
+      setTimeout(function () {
+        _this.list = _this.allArea;
+      }, 500);
+    } else {
+      this.getvlog(e.id);
+    }
   },
   methods: {
     getArtcles: function getArtcles() {
@@ -182,6 +190,18 @@ var _default = {
           if (_this2.allNewArea) {
             _this2.autoSearch(_this2.value);
           }
+        }
+      });
+    },
+    getvlog: function getvlog(id) {
+      var _this3 = this;
+      uni.request({
+        url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getAvlog?_id=' + id,
+        success: function success(res) {
+          _this3.videolist = res.data.data;
+        },
+        fail: function fail(err) {
+          console.log(err);
         }
       });
     },

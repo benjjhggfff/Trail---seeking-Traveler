@@ -177,6 +177,9 @@ var _default = {
       _this.list = _this.requiredData;
     }, 500);
   },
+  onShow: function onShow() {
+    this.getsuershare();
+  },
   methods: {
     changesize: function changesize(index) {
       this.index = index;

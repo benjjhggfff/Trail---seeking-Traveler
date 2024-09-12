@@ -204,6 +204,11 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -211,7 +216,8 @@ var _default = {
       mycity: " ",
       Weatherclass: [],
       today: " ",
-      district: ''
+      district: '',
+      array: []
     };
   },
   onLoad: function onLoad(e) {
@@ -246,8 +252,10 @@ var _default = {
         }
       });
     },
+    // 获取省市区
     bindPickerChange: function bindPickerChange(e) {
       console.log('picker发送选择改变，携带值为', e.detail.value);
+      this.array = e.detail.value;
       this.index = e.detail.value;
       this.district = e.detail.value[2];
       this.mycity = e.detail.value[1];

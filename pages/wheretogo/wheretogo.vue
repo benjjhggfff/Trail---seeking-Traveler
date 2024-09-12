@@ -120,7 +120,7 @@
 		</view>
 		<view class="guessyourloke" v-for="(item,index) in allArea" :key="index"
 			style="position: absolute;left: 18%; background-color: #fff;width: 55%; border-radius: 4rpx;border: 1rpx solid darkgrey;margin-top: -10rpx;font-size: 30rpx;">
-			<navigator :url="`/pages/videofull/videofull?id=${item._id}`">
+			<navigator :url="`/pages/lookforresult/lookforresult?id=${item._id}`">
 				<view class="title" v-html="item.addressHtml" style="margin-left: 50rpx;">
 
 					<view class="cu-item" :class="menuArrow?'arrow':''">

@@ -238,6 +238,7 @@
 						allpeople: this.allpeople,
 						authorname: this.authorname,
 						authorphone: this.Myphone,
+						statu: 1
 					},
 					success: (res) => {
 						console.log(res);

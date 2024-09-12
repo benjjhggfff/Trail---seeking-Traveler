@@ -22,14 +22,14 @@
 							</view>
 						</view>
 						<view class="action" @click="tochat" :data-item="item2">
-							<view class="text-grey text-xs">22:20</view>
+
 							<view class="cu-tag round bg-red sm" v-if="item1.isreadopenid===openid">
 								{{item1.isreadnumber}}
 							</view>
 						</view>
 
 						<view class="move">
-							<view class="bg-grey">置顶</view>
+
 							<view class="bg-red" @click="delect" :data-item="item2">删除</view>
 						</view>
 
@@ -62,6 +62,9 @@
 				listTouchStart: 0,
 				listTouchDirection: null,
 			};
+		},
+		onShow() {
+			this.getchatshow()
 		},
 		onLoad(e) {
 			this.openid = e.openid

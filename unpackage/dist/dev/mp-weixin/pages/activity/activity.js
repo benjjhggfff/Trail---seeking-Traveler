@@ -209,6 +209,12 @@ exports.default = void 0;
 //
 //
 //
+//
+//
+//
+//
+//
+//
 var _default = {
   data: function data() {
     return {
@@ -235,11 +241,6 @@ var _default = {
         selectedIconPath: '/static/images/我的111.png',
         text: '我的活动',
         active: false
-      }, {
-        iconPath: '/static/images/查询.png',
-        selectedIconPath: '/static/images/查询.png',
-        text: '报名查询',
-        active: false
       }],
       TabCur: 0,
       scrollLeft: 0,
@@ -252,6 +253,9 @@ var _default = {
     };
   },
   onLoad: function onLoad() {
+    this.getacitivity();
+  },
+  onShow: function onShow() {
     this.getacitivity();
   },
   methods: {

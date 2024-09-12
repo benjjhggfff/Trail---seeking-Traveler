@@ -1,17 +1,17 @@
 <template>
 	<view>
 		<view class="" @click="returnA" style="margin-top: 0rpx;position: absolute;top: 40rpx;left: 10rpx;">
-			<image src="/static/images/上一步.png" mode="" style="width: 85rpx;height: 85rpx;margin-left: 0rpx;">
+			<image src="/static/images/上一步.png" mode="" style="width: 80rpx;height: 80rpx;margin-left: 0rpx;">
 			</image>
 		</view>
-		<picker mode="region" :range="array" @change="bindPickerChange" :value="index">
-			<view>{{array[index]}}</view>
+		<!-- 		<picker mode="region" @change="bindPickerChange" :value="index">
+			<view>{{index}}</view>
 			<view class="">
 
 				<image src="../../static/images/24gl-swapHorizontal3.png" mode=""
 					style="width: 55rpx;height: 55rpx; position: absolute;top: 275rpx;left: 260rpx;"></image>
 			</view>
-		</picker>
+		</picker> -->
 
 
 		<view class="where">
@@ -19,7 +19,12 @@
 			<view class="mycity" style="">
 				{{mycity}}
 			</view>
-			<text>{{district}}</text>
+
+
+
+			<view class="district" style="">
+				{{district}}
+			</view>
 
 
 
@@ -68,7 +73,8 @@
 				mycity: " ",
 				Weatherclass: [],
 				today: " ",
-				district: ''
+				district: '',
+				array: []
 			};
 		},
 		onLoad(e) {
@@ -102,8 +108,13 @@
 					}
 				})
 			},
+			// 获取省市区
+
+
 			bindPickerChange(e) {
+
 				console.log('picker发送选择改变，携带值为', e.detail.value)
+				this.array = e.detail.value
 				this.index = e.detail.value
 				this.district = e.detail.value[2]
 				this.mycity = e.detail.value[1]
@@ -185,6 +196,15 @@
 		margin-left: 30rpx;
 		color: #fff;
 		font-size: 40rpx;
+	}
+
+	.district {
+
+		margin-top: 100rpx;
+		margin-left: 300rpx;
+		color: #fff;
+		font-size: 54rpx;
+
 	}
 
 	.mycity {

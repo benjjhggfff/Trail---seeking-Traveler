@@ -72,6 +72,12 @@ page {
   color: #fff;
   font-size: 40rpx;
 }
+.district {
+  margin-top: 100rpx;
+  margin-left: 300rpx;
+  color: #fff;
+  font-size: 54rpx;
+}
 .mycity {
   margin-top: 100rpx;
   margin-left: 330rpx;

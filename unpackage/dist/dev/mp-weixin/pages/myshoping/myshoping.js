@@ -200,6 +200,9 @@ var _default = {
       listTouchDirection: null
     };
   },
+  onShow: function onShow() {
+    this.getchatshow();
+  },
   onLoad: function onLoad(e) {
     var _this = this;
     this.openid = e.openid;

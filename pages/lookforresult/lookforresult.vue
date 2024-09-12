@@ -1,6 +1,34 @@
 <template>
 	<view>
-		<pubu ref='waterfall' :list='allArea' :user='alluer'></pubu>
+		<view class="" v-if="type==1">
+			<pubu ref='waterfall' :list='allArea' :user='alluer'></pubu>
+		</view>
+		<view class="" v-else>
+
+
+
+
+			<view class="video-item" v-for="(item,index) in videolist" :key="index"
+				style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
+				<view class="">
+					<navigator :url="'/pages/videofull/videofull?id='+item._id">
+						<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
+						<image :src="item.imgList[0]" mode=""
+							style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+						</image>
+
+
+						<view class="title"
+							style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
+							{{item.title}}
+						</view>
+					</navigator>
+				</view>
+
+			</view>
+
+
+		</view>
 	</view>
 </template>
 
@@ -23,19 +51,29 @@
 				list: [],
 				imgArr: [],
 				requiredData: [], // 存放模拟加载的数据,
+				videolist: [],
+				type: ''
 			};
 
 		},
 		onLoad(e) {
 			this.value = e.value
-			this.getArtcles()
-			setTimeout(() => {
-				this.list = this.allArea;
+			this.type = e.type
+			if (e.type == 1) {
+				this.getArtcles()
+				setTimeout(() => {
+					this.list = this.allArea;
 
-			}, 500)
+				}, 500)
+			} else {
+				this.getvlog(e.id)
+			}
+
+
 
 		},
 		methods: {
+
 			getArtcles() {
 				uni.request({
 					url: "https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getallArticle?status=1",
@@ -50,6 +88,18 @@
 						}
 					}
 
+				})
+			},
+			getvlog(id) {
+				uni.request({
+					url: 'https://fc-mp-edaf35b6-c97c-4883-aade-1991c67b6058.next.bspapp.com/getAvlog?_id=' + id,
+					success: (res) => {
+						this.videolist = res.data.data
+
+					},
+					fail: (err) => {
+						console.log(err);
+					}
 				})
 			},
 			autoSearch(value) {

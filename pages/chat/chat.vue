@@ -4,12 +4,26 @@
 			<view class="cu-chat" v-for="(item,index) in recore" :key="index">
 				<view class="cu-item self" v-if="item.openid===openidB">
 					<view class=" main">
-						<view class="content shadow" style="background-color: azure;">
-							<text>{{item.content}}</text>
+						<view class="" v-if="tapindex===index" style="margin-right: 10rpx;">
+							{{translateconyent}}
+
 						</view>
+						<view class="content shadow" style="background-color: azure;" @click="translate"
+							:data-content="item.content" :data-index="index">
+
+							<view class="">
+								<text>{{item.content}}</text>
+							</view>
+
+
+
+						</view>
+
 					</view>
+
 					<view class="cu-avatar radius" :style="[{ backgroundImage:'url(' + avatarUrlB + ')' }]">
 					</view>
+
 					<view class="date">{{item.time}}</view>
 				</view>
 				<view class="cu-item" v-if="item.openid!=openidB">
@@ -18,10 +32,21 @@
 						</image>
 					</view>
 					<view class="main">
-						<view class="content shadow">
+						<view class=" main">
+							<view class="" v-if="tapindex===index" style="margin-left: 10rpx;">
+								{{translateconyent}}
 
-							<text v-if="item.content.data">{{item.content.data}}</text>
-							<text v-if="!item.content.data">{{item.content}}</text>
+							</view>
+							<view class="content shadow" style="background-color: azure;" @click="translate"
+								:data-content="item.content" :data-index="index">
+
+								<view class="">
+									<text>{{item.content}}</text>
+								</view>
+
+
+
+							</view>
 
 						</view>
 						<view class="date">{{item.time}}</view>
@@ -105,7 +130,7 @@
 		},
 		onLoad(e) {
 			this.openidA = e.openid
-			if (e.openid) {
+			if (!e.openid) {
 				uni.navigateTo({
 					url: '/pages/login/login'
 				})
@@ -222,10 +247,10 @@
 
 				console.log(e);
 				this.tapindex = e.target.dataset.index
-				let content = e.target.dataset.content
-				console.log(content);
+
+
 				uni.request({
-					url: `https://api.oioweb.cn/api/txt/QQFanyi?sourceText=${encodeURIComponent(content)}`,
+					url: 'https://api.oioweb.cn/api/txt/QQFanyi?sourceText=' + e.currentTarget.dataset.content,
 					success: (res) => {
 						console.log(res);
 						if (this.translateconyent === res.data.result.targetText) {

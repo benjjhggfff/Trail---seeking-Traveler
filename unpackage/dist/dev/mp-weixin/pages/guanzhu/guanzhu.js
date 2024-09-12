@@ -693,6 +693,9 @@ var _default = {
     this.getmyguanzhu();
     this.getMylike();
   },
+  onShow: function onShow() {
+    this.getData();
+  },
   methods: {
     tabSelect: function tabSelect(e) {
       this.TabCur = e.currentTarget.dataset.id;

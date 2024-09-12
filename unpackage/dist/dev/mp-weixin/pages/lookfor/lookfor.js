@@ -293,7 +293,7 @@ var _default = {
         that.record.push(that.value);
       }
       uni.navigateTo({
-        url: '/pages/lookforresult/lookforresult?value=' + that.value,
+        url: '/pages/lookforresult/lookforresult?value=' + that.value + '&&type=1',
         success: function success() {
           uni.setStorage({
             key: 'record',
