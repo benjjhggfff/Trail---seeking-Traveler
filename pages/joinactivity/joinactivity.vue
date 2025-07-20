@@ -39,7 +39,7 @@
 					截止时间
 				</view>
 				<view class="cu-tag round bg-blue light" style="margin-left: 10rpx;font-size: 30rpx;">
-					{{activity.delinetime}}
+					{{activity.endtime}}
 				</view>
 
 

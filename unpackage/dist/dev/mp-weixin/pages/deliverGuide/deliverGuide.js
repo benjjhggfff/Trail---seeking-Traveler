@@ -294,7 +294,7 @@ var _default = {
   },
   onLoad: function onLoad(e) {
     uni.setNavigationBarTitle({
-      title: '轮播模式'
+      title: '游记发表'
     });
     this.id = e._id;
     if (this.id) {
@@ -308,18 +308,6 @@ var _default = {
     console.log('==== destroyed :');
   },
   methods: {
-    change: function change() {
-      this.readOnly = !this.readOnly;
-      if (this.readOnly) {
-        uni.setNavigationBarTitle({
-          title: '游记发表'
-        });
-      } else {
-        uni.setNavigationBarTitle({
-          title: '富文本模式'
-        });
-      }
-    },
     PickerChange: function PickerChange(e) {
       this.index = e.detail.value;
     },

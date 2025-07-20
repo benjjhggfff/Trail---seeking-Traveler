@@ -186,7 +186,7 @@ var _default = {
     },
     tolookfor: function tolookfor(value) {
       uni.navigateTo({
-        url: '/pages/lookforresult/lookforresult?value=' + value
+        url: '/pages/lookforresult/lookforresult?value=' + value + '&&type=1'
       });
     },
     getrecommend: function getrecommend() {

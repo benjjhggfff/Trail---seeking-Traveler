@@ -93,9 +93,9 @@
 
 
 
-		<view class="" @click="modifyinfo"
-			style="width: 120rpx;border-radius: 20rpx; background-color: lightsteelblue;margin-left: 325rpx;margin-top: 20rpx;text-align: center;">
-			保存
+		<view class="denglu">
+			<button @click="modifyinfo"> 保存</button>
+
 		</view>
 
 	</view>
@@ -292,5 +292,17 @@
 		justify-content: center;
 		border-radius: 25px;
 		border: 3rpx solid #6699FF;
+	}
+
+	.denglu button {
+		margin-top: 100rpx;
+		border-radius: 60rpx;
+		height: 80rpx;
+		width: 300rpx;
+		background: linear-gradient(to right, #f3f0f2, rgb(198, 225, 240));
+		color: #91868d;
+		padding-top: 0rpx;
+		/* padding-bottom: 30rpx; */
+
 	}
 </style>

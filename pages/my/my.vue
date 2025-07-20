@@ -3,11 +3,11 @@
 
 		<view class="dd" style="display: flex;" v-if="openid!=' '">
 
-
-			<image :src="UserInfo.avatarUrl" mode=""
-				style="height: 170rpx; width: 170rpx;border-radius: 100rpx; margin-top: 180rpx;margin-left: 50rpx;">
-			</image>
-
+			<navigator :url="`/pages/modifyinfo/modifyinfo?openid=${openid}`">
+				<image :src="UserInfo.avatarUrl" mode=""
+					style="height: 170rpx; width: 170rpx;border-radius: 100rpx; margin-top: 180rpx;margin-left: 50rpx;">
+				</image>
+			</navigator>
 			<view class="name" style="margin-top: 220rpx;margin-left: 30rpx; font-size: 38rpx; font-weight: 600rpx;">
 				{{ UserInfo.nickName}}
 

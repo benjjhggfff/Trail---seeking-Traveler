@@ -87,26 +87,37 @@
 
 		</view>
 		<!-- //景区展示 -->
-		<view class="" style="margin-top: 530rpx;display: flex; flex-wrap: wrap; width: 750rpx;margin-left: 10rpx;"
-			v-if="!polyline[0]">
 
-			<view class="content" v-for="(item,index) in view" :key="index" style="width:49%;height: 500rpx;">
-				<view class=""
-					style="background-color: #FFF;margin-left: 10rpx;margin-top: 20rpx;width: 95%; height: 500rpx;">
+
+
+		<view class=" video" v-if="!polyline[0]">
+
+
+			<view class="video-item" v-for="(item,index) in view" :key="index"
+				style=" height: 520rpx; width: 380 rpx;margin-left: 10rpx;">
+				<view class="" v-if="item.photos && item.photos.length > 0">
 					<navigator
 						:url="`/pages/viewdetail/viewdetail?id=${item.id}&&latitude=${latitude}&&longitude=${longitude}&&location=${item.location}`">
-						<view class="" style=" display: flex;" v-if="item.photos && item.photos.length > 0">
-							<image :src="item.photos[0].url" mode=""
-								style="width:100% ;height: 400rpx; margin-left: -0rpx;border-radius: 15rpx;"></image>
+						<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
+						<image :src="item.photos[0].url" mode=""
+							style="height: 420rpx;width: 350rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+						</image>
+
+
+						<view class="title"
+							style="text-align: center;overflow: hidden;text-overflow: ellipsis;width: 345rpx;">
+							{{item.name}}
 						</view>
 					</navigator>
-					<view class="name" style="margin-top: 20rpx;">
-						{{item.name}}
-					</view>
 				</view>
 
 			</view>
+
+
+
 		</view>
+
+
 
 
 
@@ -588,10 +599,10 @@
 	}
 
 	.temperature {
-		margin-left: 600rpx;
+		margin-left: 580rpx;
 		position: absolute;
-		width: 70rpx;
-		top: -8rpx;
+		width: 130rpx;
+		top: 8rpx;
 	}
 
 	// 全屏控制
@@ -895,6 +906,31 @@
 		border: 1px solid #ccc;
 		border-radius: 30px;
 		padding: 5px 10px;
+	}
+
+
+	.video {
+		margin-top: 470rpx;
+		display: flex;
+		flex-wrap: wrap;
+		width: 100%;
+		text-align: center;
+		height: 520rpx;
+		margin-bottom: 0rpx;
+		background: #F5F5F5;
+	}
+
+	.video-item {
+
+		// flex: 0 0 calc(50% - 10rpx);/* 将视频容器设置为一行的一半宽度，并留出一些间距 */
+		height: 550rpx;
+		width: 48%;
+		margin-bottom: 10rpx;
+		margin-left: 10rpx;
+		// margin-right: 12rpx;
+		background: #ffffff;
+
+
 	}
 
 	.customCalloutContent {

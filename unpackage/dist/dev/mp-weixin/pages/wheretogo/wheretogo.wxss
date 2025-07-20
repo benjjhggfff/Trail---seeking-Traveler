@@ -62,23 +62,18 @@
 .video {
   display: flex;
   flex-wrap: wrap;
+  width: 100%;
   text-align: center;
-  height: 470rpx;
+  height: 520rpx;
   margin-bottom: 0rpx;
   background: #F5F5F5;
 }
 .video-item {
-  height: 370rpx;
+  height: 550rpx;
+  width: 48%;
   margin-bottom: 10rpx;
-  margin-left: 17rpx;
-  background: #fff;
-  border-radius: 15rpx;
-}
-.video video {
-  width: 350rpx;
-  height: 191rpx;
-  margin-top: 15rpx;
-  border-radius: 17rpx;
+  margin-left: 10rpx;
+  background: #ffffff;
 }
 .title {
   text-align: left;

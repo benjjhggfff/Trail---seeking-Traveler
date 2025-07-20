@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "草稿箱",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "pubu": "/components/TPlus-waterfall/TPlus-waterfall"
+  }
+}

@@ -54,10 +54,10 @@
   top: 8rpx;
 }
 .temperature {
-  margin-left: 600rpx;
+  margin-left: 580rpx;
   position: absolute;
-  width: 70rpx;
-  top: -8rpx;
+  width: 130rpx;
+  top: 8rpx;
 }
 .Mapfullup {
   position: absolute;
@@ -1188,6 +1188,17 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 /* *************************************** */
 .customCallout {
 	box-sizing: border-box;
@@ -1195,6 +1206,26 @@
 	border: 1px solid #ccc;
 	border-radius: 30px;
 	padding: 5px 10px;
+}
+.video {
+	margin-top: 470rpx;
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+	text-align: center;
+	height: 520rpx;
+	margin-bottom: 0rpx;
+	background: #F5F5F5;
+}
+.video-item {
+
+	/* flex: 0 0 calc(50% - 10rpx);/* 将视频容器设置为一行的一半宽度，并留出一些间距 *\/ */
+	height: 550rpx;
+	width: 48%;
+	margin-bottom: 10rpx;
+	margin-left: 10rpx;
+	/* margin-right: 12rpx; */
+	background: #ffffff;
 }
 .customCalloutContent {
 	font-size: 20rpx;

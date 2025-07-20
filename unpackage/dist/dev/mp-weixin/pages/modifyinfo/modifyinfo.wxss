@@ -34,4 +34,14 @@
   border-radius: 25px;
   border: 3rpx solid #6699FF;
 }
+.denglu button {
+  margin-top: 100rpx;
+  border-radius: 60rpx;
+  height: 80rpx;
+  width: 300rpx;
+  background: linear-gradient(to right, #f3f0f2, #c6e1f0);
+  color: #91868d;
+  padding-top: 0rpx;
+  /* padding-bottom: 30rpx; */
+}
 

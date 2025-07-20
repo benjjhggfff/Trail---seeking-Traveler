@@ -103,10 +103,7 @@
 
 
 		<view v-if="TabCur==0">
-			<view class="img">
-				<image src="../../static/images/背景.jpg" mode=""
-					style="height: 400rpx;width: 740rpx; border-radius: 10rpx; margin-left: 5rpx;"></image>
-			</view>
+
 
 			<view class="myattention" v-if="TabCur==0" v-for="(item,index) in article" :key="index">
 				<!-- 判读是不是我的文章 -->
@@ -352,35 +349,7 @@
 				// 视图高度
 				screenHeight: 0,
 
-				swiperList: [{
-					id: 0,
-					type: 'image',
-					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big84000.jpg'
-				}, {
-					id: 1,
-					type: 'image',
-					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big37006.jpg',
-				}, {
-					id: 2,
-					type: 'image',
-					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big39000.jpg'
-				}, {
-					id: 3,
-					type: 'image',
-					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg'
-				}, {
-					id: 4,
-					type: 'image',
-					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big25011.jpg'
-				}, {
-					id: 5,
-					type: 'image',
-					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big21016.jpg'
-				}, {
-					id: 6,
-					type: 'image',
-					url: 'https://ossweb-img.qq.com/images/lol/web201310/skin/big99008.jpg'
-				}],
+
 				title: 'uni-fab',
 				directionStr: '垂直',
 				horizontal: 'right',

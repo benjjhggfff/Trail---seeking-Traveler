@@ -16,8 +16,20 @@
 
 
 				</view>
-			</view>
 
+
+			</view>
+			<view class="guessyourloke" v-for="(item,index) in allArea" :key="index"
+				style="background-color: #fff; margin-left: 2rpx;width: 98%;">
+				<view class="" style="display: flex;margin-top: 2rpx;">
+					<image src="/static/images/搜索2.png" mode="" style="width: 60rpx; height: 60rpx;"></image>
+					<view class="title" v-html="item.addressHtml" @click="gotoguiderDetail(item._id)"
+						style="margin-left: 20rpx;margin-top: 10rpx;">
+					</view>
+				</view>
+
+
+			</view>
 
 			<view class="cu-item" :class="menuArrow?'arrow':''"
 				style=" margin-top: 10rpx; width: 710rpx; margin-left: 20rpx; border-radius: 30rpx; background-color: #fff;height: 230rpx;"
@@ -111,23 +123,6 @@
 
 
 
-		<view class="guessyourloke" v-for="(item,index) in allArea" :key="index">
-
-			<view class="title" v-html="item.addressHtml" @click="gotoguiderDetail(item._id)"
-				style="margin-left: 50rpx;">
-
-				<view class="cu-item" :class="menuArrow?'arrow':''">
-
-					<text class="cuIcon-discoverfill text-orange"></text>
-					<text class="text-grey">{{item.address}}</text>
-
-				</view>
-
-
-				</navigator>
-			</view>
-
-		</view>
 
 
 
@@ -154,16 +149,7 @@
 				id: '',
 				record: [],
 				Gussyoulaike: [],
-				avatar: [
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big10001.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big81005.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big25002.jpg',
-					'https://ossweb-img.qq.com/images/lol/web201310/skin/big91012.jpg',
-				],
+
 				rateValue: 0
 
 			};

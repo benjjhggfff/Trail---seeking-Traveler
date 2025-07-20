@@ -14,7 +14,7 @@
 			<view v-for="(item,index) in requiredData" :key="index">
 				<view class="" style="background-color: #fff;">
 					<view class="" style="margin-top: 20rpx;">
-						<image :src="item.avatar[0]" mode="" style="width: 95%;height: 450rpx;margin-left: 2.5%;">
+						<image :src="item.avatar[0]" mode="" style="width: 95%;height: 550rpx;margin-left: 2.5%;">
 						</image>
 					</view>
 
@@ -181,7 +181,7 @@
 		},
 		onLoad(e) {
 			this.openid = e.openid
-			if (e.openid) {
+			if (!e.openid) {
 				uni.navigateTo({
 					url: '/pages/login/login'
 				})

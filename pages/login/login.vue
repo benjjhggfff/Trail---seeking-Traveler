@@ -16,10 +16,10 @@
 
 				<!-- 密码 -->
 				<view class="" style="margin-left: 150rpx; margin-top: 70rpx;display: flex;" v-if="avatarUrl">
-					<view class="" style="width: 100rpx;margin-top:36rpx ; margin-left: 11rpx;">
+					<view class="" style="width: 100rpx;margin-top:32rpx ; margin-left: 11rpx;font-size: 35rpx;">
 						昵称
 					</view>
-					<view class="">
+					<view class="" style="font-size: 35rpx;">
 						<input type="nickname" placeholder="获取昵称" @focus="onNicknameInput" :value="nickName" />
 					</view>
 
@@ -245,7 +245,7 @@
 <style lang="scss">
 	page {
 
-		background-image: url('https://mp-edaf35b6-c97c-4883-aade-1991c67b6058.cdn.bspapp.com/cloudstorage/2b3f65f0-5749-46ab-ae70-e9473876d840.jpg');
+		background-image: url(' https://mp-edaf35b6-c97c-4883-aade-1991c67b6058.cdn.bspapp.com/cloudstorage/95f8fc1c-0434-4f39-9e91-d901a20c41bd.jpg');
 		background-size: cover;
 		background-repeat: no-repeat;
 

@@ -53,11 +53,12 @@
 		</view> -->
 			<swiper :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true" :circular="true" :autoplay="true"
 				interval="5000" duration="500" @change="cardSwiper" indicator-color="#8799a3"
-				indicator-active-color="#0081ff" style="margin-left: 10rpx;height: 350rpx;">
-				<swiper-item v-for="(item,index) in swiper" :key="index" :class="cardCur==index?'cur':''">
+				indicator-active-color="#0081ff" style="margin-left: 2rpx;height: 500rpx;width: 750rpx;">
+				<swiper-item v-for="(item,index) in swiper" :key="index" style="width: 100%;">
 					<navigator :url="'/pages/videofull/videofull?id='+item.vlog_id">
-						<view class="swiper-item">
-							<image :src="item.img" mode="aspectFill" style="border-radius: 15rpx;margin-top: 10rpx;">
+						<view class="swiper-item" style="width: 100%;">
+							<image :src="item.img" mode="aspectFill"
+								style="border-radius: 10rpx;margin-top: 10rpx;height: 500rpx;width: 746rpx;">
 							</image>
 
 						</view>
@@ -74,12 +75,12 @@
 
 
 				<view class="video-item" v-for="(item,index) in videolist" :key="index"
-					style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
+					style="margin-top: 10rpx; height: 520rpx; width: 380 rpx;margin-left: 10rpx;">
 					<view class="">
 						<navigator :url="'/pages/videofull/videofull?id='+item._id">
 							<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
 							<image :src="item.imgList[0]" mode=""
-								style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+								style="height: 420rpx;width: 350rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
 							</image>
 
 
@@ -96,14 +97,13 @@
 			<view class=" video" v-if="TabCur!=0">
 
 
-
 				<view class="video-item" v-for="(item,index) in typevlog" :key="index"
-					style="margin-top: 10rpx; height: 450rpx; width: 345rpx;margin-left: 23rpx;">
+					style="margin-top: 10rpx; height: 520rpx; width: 380 rpx;margin-left: 10rpx;">
 					<view class="">
 						<navigator :url="'/pages/videofull/videofull?id='+item._id">
 							<!-- <video :src="item.url" :controls=contrl  title="飞行小猪" @click="gotoful" :show-center-play-btn=show object-fit='fil'> -->
 							<image :src="item.imgList[0]" mode=""
-								style="height: 370rpx;width: 310rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
+								style="height: 420rpx;width: 350rpx; border-radius: 20rpx; margin-left: 10rpx; margin-top: 15rpx;">
 							</image>
 
 
@@ -115,6 +115,8 @@
 					</view>
 
 				</view>
+
+
 
 			</view>
 		</view>
@@ -360,9 +362,9 @@
 	.video {
 		display: flex;
 		flex-wrap: wrap;
-
+		width: 100%;
 		text-align: center;
-		height: 470rpx;
+		height: 520rpx;
 		margin-bottom: 0rpx;
 		background: #F5F5F5;
 	}
@@ -370,23 +372,17 @@
 	.video-item {
 
 		// flex: 0 0 calc(50% - 10rpx);/* 将视频容器设置为一行的一半宽度，并留出一些间距 */
-		height: 370rpx;
+		height: 550rpx;
+		width: 48%;
 		margin-bottom: 10rpx;
-		margin-left: 17rpx;
+		margin-left: 10rpx;
 		// margin-right: 12rpx;
-		background: #fff;
-		border-radius: 15rpx;
+		background: #ffffff;
+
 
 	}
 
-	.video video {
-		width: 350rpx;
-		height: 191rpx;
-		margin-top: 15rpx;
 
-		border-radius: 17rpx;
-
-	}
 
 	.title {
 		text-align: left;

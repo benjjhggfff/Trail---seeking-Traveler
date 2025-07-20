@@ -841,8 +841,8 @@
 						success: (res) => {
 
 							this.openidA = ''
-							this.Comment = res.data.data.comment.data
-							this.videolist = res.data.data.vlog.data
+							this.Comment = res.data.comment.data
+							this.videolist = res.data.vlog.data
 							this.comment = ''
 						},
 						fail: (error) => {
@@ -869,8 +869,8 @@
 						},
 						success: (res) => {
 							console.log(res);
-							this.Comment = res.data.data.comment.data
-							this.videolist = res.data.data.vlog.data
+							this.Comment = res.data.comment.data
+							this.videolist = res.data.vlog.data
 							this.comment = ''
 						},
 						fail: (error) => {

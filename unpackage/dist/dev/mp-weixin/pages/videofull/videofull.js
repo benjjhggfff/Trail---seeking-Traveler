@@ -968,8 +968,8 @@ var _default = {
           },
           success: function success(res) {
             _this9.openidA = '';
-            _this9.Comment = res.data.data.comment.data;
-            _this9.videolist = res.data.data.vlog.data;
+            _this9.Comment = res.data.comment.data;
+            _this9.videolist = res.data.vlog.data;
             _this9.comment = '';
           },
           fail: function fail(error) {
@@ -995,8 +995,8 @@ var _default = {
           },
           success: function success(res) {
             console.log(res);
-            _this9.Comment = res.data.data.comment.data;
-            _this9.videolist = res.data.data.vlog.data;
+            _this9.Comment = res.data.comment.data;
+            _this9.videolist = res.data.vlog.data;
             _this9.comment = '';
           },
           fail: function fail(error) {
