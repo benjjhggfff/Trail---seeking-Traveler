@@ -1,0 +1,376 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+
+		{
+			"path": "pages/first/first",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/write/write",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/my/my",
+			"style": {
+				"navigationStyle": "custom"
+
+			}
+		},
+		{
+			"path": "pages/wheretogo/wheretogo",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/lookfor/lookfor",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/lookforresult/lookforresult",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/guanzhu/guanzhu",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/youjidetail/youjidetail",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/videofull/videofull",
+			"style": {
+
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/userdetail/userdetail",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+
+		{
+			"path": "pages/moreWeather/moreWeather",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/chat/chat",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/modifyinfo/modifyinfo",
+			"style": {
+				"navigationBarTitleText": "编辑资料",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/fujinclass/fujinclass",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/userlist/userlist",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/deliverytext/deliverytext",
+			"style": {
+				"navigationBarTitleText": "动态发布",
+				"enablePullDownRefresh": false
+			}
+		},
+
+		{
+			"path": "pages/shezhi/shezhi",
+			"style": {
+				"navigationBarTitleText": "设置",
+				"enablePullDownRefresh": false
+			}
+		},
+
+		{
+			"path": "pages/mylove11/mylove11",
+			"style": {
+				"navigationBarTitleText": "我的收藏",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/likeandcomment/likeandcomment",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "myartcles/myartcles",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/myartickes/myartickes",
+			"style": {
+				"navigationBarTitleText": "我的游记",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/photo/photo",
+			"style": {
+				"navigationBarTitleText": "相册",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/history/history",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/AIchat/AIchat",
+			"style": {
+				"navigationBarTitleText": "小图灵",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/lightcity/lightcity",
+			"style": {
+				"navigationBarTitleText": "点亮城市",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/gotomytrip/gotomytrip",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/activity/activity",
+			"style": {
+				"navigationBarTitleText": "活动",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/articledetail/articledetail",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+			"path": "pages/addactivity/addactivity",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/myActivity/myActivity",
+			"style": {
+				"navigationBarTitleText": "我的活动",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/joinactivity/joinactivity",
+			"style": {
+				"navigationBarTitleText": "活动报名",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/myshoping/myshoping",
+			"style": {
+				"navigationBarTitleText": "我的私信",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/tokephoto/tokephoto",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/tokevideo/tokevideo",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/textpage/textpage",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/out/out",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/deliverGuide/deliverGuide",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/firstDetail/firstDetail",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/makeSign/makeSign",
+			"style": {
+				"navigationBarTitleText": "我的打卡",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/viewdetail/viewdetail",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/ShareVlog/ShareVlog",
+			"style": {
+				"navigationBarTitleText": "vlog分享",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/chaogao/chaogao",
+			"style": {
+				"navigationBarTitleText": "草稿箱",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/newAlbum/newAlbum",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/photoDetail/photoDetail",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path" : "pages/fujinclassDetail/fujinclassDetail",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"enablePullDownRefresh" : false
+			}
+		}
+
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"selectedColor": "#2a7dac",
+
+		"list": [{
+				"pagePath": "pages/first/first",
+				"text": "首页",
+				"iconPath": "/static/images/主页.png",
+				"selectedIconPath": "/static/images/主页.png"
+
+
+
+			},
+			{
+				"pagePath": "pages/wheretogo/wheretogo",
+				"text": "Vlog",
+				"iconPath": "/static/images/目的地.png",
+				"selectedIconPath": "/static/images/目的地.png"
+
+			},
+
+			{
+				"pagePath": "pages/write/write",
+				"text": "周边",
+				"iconPath": "/static/images/写游记.png",
+				"selectedIconPath": "/static/images/写游记.png"
+
+			},
+
+			{
+				"pagePath": "pages/guanzhu/guanzhu",
+				"text": "动态",
+				"iconPath": "/static/images/收藏.png",
+				"selectedIconPath": "/static/images/收藏.png"
+
+			},
+
+			{
+				"pagePath": "pages/my/my",
+				"text": "我的",
+				"iconPath": "/static/images/我的.png",
+				"selectedIconPath": "/static/images/我的.png"
+
+			}
+
+
+
+		]
+	},
+	"uniIdRouter": {}
+}
